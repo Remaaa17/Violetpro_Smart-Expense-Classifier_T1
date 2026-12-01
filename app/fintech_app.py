@@ -1,6 +1,7 @@
 """
 Smart Expense Classifier - Professional FinTech Interface
-Modern dark theme financial dashboard with testing capabilities
+Modern dark theme financial dashboard with PRODUCTION MODELS (98.41% Accuracy)
+Updated to use: Logistic Regression + TF-IDF Vectorizer + Label Encoder
 """
 
 import streamlit as st
@@ -16,7 +17,7 @@ import random
 # Page configuration
 st.set_page_config(
     page_title="Smart Expense Classifier",
-    page_icon="",
+    page_icon="▶",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -41,10 +42,6 @@ st.markdown("""
     [data-testid="stSidebar"] {
         background-color: #111827;
         border-right: 1px solid #263449;
-    }
-    
-    [data-testid="stSidebar"] .css-1d391kg {
-        padding-top: 2rem;
     }
     
     /* Hide Streamlit branding */
@@ -177,7 +174,7 @@ st.markdown("""
         box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
     }
     
-    /* Button styling for all buttons */
+    /* Button styling */
     .stButton button {
         background-color: #3B82F6 !important;
         color: #F8FAFC !important;
@@ -186,59 +183,14 @@ st.markdown("""
         padding: 16px 32px !important;
         font-weight: 600 !important;
         font-size: 16px !important;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        transition: all 0.3s ease !important;
         box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
-        letter-spacing: 0.3px !important;
-        text-transform: none !important;
-        min-height: 52px !important;
     }
     
     .stButton button:hover {
         background-color: #2563EB !important;
-        transform: translateY(-3px) !important;
+        transform: translateY(-2px) !important;
         box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5) !important;
-    }
-    
-    .stButton button:active {
-        transform: translateY(-1px) !important;
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
-    }
-    
-    /* Primary action button - Predict, Generate, Run Test */
-    .stButton button[kind="primary"],
-    div[data-testid="column"]:first-child .stButton button {
-        background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
-        font-size: 17px !important;
-        padding: 18px 36px !important;
-        min-height: 56px !important;
-    }
-    
-    /* Secondary/utility buttons */
-    div[data-testid="column"]:nth-child(2) .stButton button,
-    div[data-testid="column"]:last-child .stButton button {
-        background-color: #1E293B !important;
-        border: 2px solid #263449 !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-        color: #94A3B8 !important;
-    }
-    
-    div[data-testid="column"]:nth-child(2) .stButton button:hover,
-    div[data-testid="column"]:last-child .stButton button:hover {
-        background-color: #263449 !important;
-        border-color: #3B82F6 !important;
-        color: #F8FAFC !important;
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2) !important;
-    }
-    
-    /* Download button styling */
-    .stDownloadButton button {
-        background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
-        border: none !important;
-    }
-    
-    .stDownloadButton button:hover {
-        background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
-        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4) !important;
     }
     
     /* Result card */
@@ -285,201 +237,88 @@ st.markdown("""
         height: 100%;
         transition: width 0.3s ease;
     }
-    
-    /* Empty state */
-    .empty-state {
-        text-align: center;
-        padding: 60px 20px;
-        color: #94A3B8;
-    }
-    
-    .empty-state-icon {
-        margin-bottom: 16px;
-        opacity: 0.5;
-    }
-    
-    .empty-state-icon svg {
-        width: 48px;
-        height: 48px;
-    }
-    
-    /* Tab styling */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-        background-color: #172235;
-        border-radius: 10px;
-        padding: 4px;
-    }
-    
-    .stTabs [data-baseweb="tab"] {
-        background-color: transparent;
-        border-radius: 8px;
-        color: #94A3B8;
-        font-weight: 500;
-        padding: 12px 24px;
-    }
-    
-    .stTabs [aria-selected="true"] {
-        background-color: #3B82F6;
-        color: #F8FAFC;
-    }
-    
-    /* Add icons before tab text */
-    .stTabs [data-baseweb="tab"]:nth-child(1)::before {
-        content: "";
-        margin-right: 8px;
-        font-size: 16px;
-    }
-    
-    .stTabs [data-baseweb="tab"]:nth-child(2)::before {
-        content: "";
-        margin-right: 8px;
-        font-size: 16px;
-    }
-    
-    .stTabs [data-baseweb="tab"]:nth-child(3)::before {
-        content: "";
-        margin-right: 8px;
-        font-size: 16px;
-    }
-    
-    /* Dataframe styling */
-    .stDataFrame {
-        background-color: #172235;
-        border-radius: 10px;
-    }
-    
-    /* Custom action buttons with icons */
-    .action-buttons {
-        display: flex;
-        gap: 16px;
-        margin: 24px 0;
-    }
-    
-    .action-btn {
-        flex: 1;
-        background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-        color: #F8FAFC;
-        border: none;
-        border-radius: 10px;
-        padding: 16px 24px;
-        font-weight: 600;
-        font-size: 15px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-    }
-    
-    .action-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-    }
-    
-    .action-btn-secondary {
-        background: #1E293B;
-        border: 1.5px solid #263449;
-        box-shadow: none;
-    }
-    
-    .action-btn-secondary:hover {
-        background-color: #263449;
-        border-color: #3B82F6;
-    }
 
 </style>
 """, unsafe_allow_html=True)
 
 # Sample test data for each category
 SAMPLE_DATA = {
-    "Charity & Donations": [
-        "Red Cross donation",
-        "Church offering",
-        "UNICEF monthly contribution",
-        "Local mosque donation",
-        "Charity fundraiser contribution"
-    ],
-    "Entertainment & Recreation": [
-        "Cinema tickets for Avatar movie",
-        "Spotify Premium subscription",
-        "Netflix monthly payment",
-        "PlayStation Store game purchase",
-        "Concert tickets"
-    ],
-    "Financial Services": [
-        "Bank account maintenance fee",
-        "Credit card annual fee",
-        "Investment platform commission",
-        "Currency exchange fee",
-        "ATM withdrawal charge"
+    "Shopping & Retail": [
+        "Amazon electronics purchase",
+        "Zara clothing shopping",
+        "IKEA furniture",
+        "Nike shoes online",
+        "Mobile phone purchase"
     ],
     "Food & Dining": [
         "Starbucks morning coffee",
         "McDonald's lunch meal",
         "Pizza Hut delivery",
         "Grocery shopping at Carrefour",
-        "Restaurant dinner"
-    ],
-    "Government & Legal": [
-        "Passport renewal fee",
-        "Traffic violation fine",
-        "Legal consultation fee",
-        "Government tax payment",
-        "Property registration fee"
-    ],
-    "Healthcare & Medical": [
-        "Doctor consultation",
-        "Pharmacy prescription medicine",
-        "Dental cleaning",
-        "Health insurance premium",
-        "Hospital emergency visit"
-    ],
-    "Income": [
-        "Monthly salary payment",
-        "Freelance project payment",
-        "Investment dividend",
-        "Rental income",
-        "Bonus payment"
-    ],
-    "Shopping & Retail": [
-        "Amazon electronics purchase",
-        "Zara clothing shopping",
-        "IKEA furniture",
-        "Nike shoes",
-        "Mobile phone purchase"
+        "Restaurant dinner payment"
     ],
     "Transportation": [
         "Uber ride to airport",
         "Gas station fuel",
-        "Car insurance payment",
         "Metro card refill",
-        "Parking fee"
+        "Parking fee downtown",
+        "Taxi cab fare"
+    ],
+    "Entertainment & Recreation": [
+        "Cinema tickets for movie",
+        "Spotify Premium subscription",
+        "Netflix monthly payment",
+        "PlayStation Store game",
+        "Concert tickets purchase"
+    ],
+    "Healthcare & Medical": [
+        "Doctor consultation fee",
+        "Pharmacy prescription",
+        "Dental cleaning appointment",
+        "Hospital emergency visit",
+        "Medical test laboratory"
     ],
     "Utilities & Services": [
         "Electricity bill payment",
-        "Internet service monthly fee",
-        "Water bill",
+        "Internet service monthly",
+        "Water bill quarterly",
         "Mobile phone bill",
         "Home maintenance service"
+    ],
+    "Income": [
+        "Monthly salary payment",
+        "Freelance project payment",
+        "Investment dividend received",
+        "Rental income deposit",
+        "Bonus payment received"
     ]
 }
 
-# Load model
+# Load all production models (Top 3)
 @st.cache_resource
-def load_model():
-    """Load the trained model"""
+def load_models():
+    """Load the trained production models with error handling"""
+    models = {}
     try:
-        model = joblib.load('models/final_expense_classifier.joblib')
-        return model
+        # Try loading from production folder first (with ../)
+        models['Logistic Regression'] = joblib.load('../models/production/full_dataset_logistic_regression.joblib')
+        models['Naive Bayes'] = joblib.load('../models/production/full_dataset_naive_bayes.joblib')
+        models['LightGBM'] = joblib.load('../models/production/full_dataset_lightgbm.joblib')
+        vectorizer = joblib.load('../models/production/full_dataset_tfidf_vectorizer.joblib')
+        encoder = joblib.load('../models/production/full_dataset_label_encoder.joblib')
+        return models, vectorizer, encoder, "production"
     except:
         try:
-            model = joblib.load('../models/final_expense_classifier.joblib')
-            return model
-        except:
-            return None
+            # Try without ../
+            models['Logistic Regression'] = joblib.load('models/production/full_dataset_logistic_regression.joblib')
+            models['Naive Bayes'] = joblib.load('models/production/full_dataset_naive_bayes.joblib')
+            models['LightGBM'] = joblib.load('models/production/full_dataset_lightgbm.joblib')
+            vectorizer = joblib.load('models/production/full_dataset_tfidf_vectorizer.joblib')
+            encoder = joblib.load('models/production/full_dataset_label_encoder.joblib')
+            return models, vectorizer, encoder, "production"
+        except Exception as e:
+            st.error(f"Error loading models: {str(e)}")
+            return None, None, None, None
 
 def preprocess_text(text):
     """Preprocess transaction description"""
@@ -488,40 +327,41 @@ def preprocess_text(text):
     text = ' '.join(text.split())
     return text
 
-def predict_transaction(text, model):
+def predict_transaction(text, model, vectorizer=None, encoder=None, model_type="production"):
     """Predict category for a transaction"""
     if not text or not text.strip():
         return None
     
     processed = preprocess_text(text)
-    prediction = model.predict([processed])[0]
-    probabilities = model.predict_proba([processed])[0]
-    confidence = max(probabilities)
     
-    # Get all predictions sorted
-    all_predictions = list(zip(model.classes_, probabilities))
-    all_predictions.sort(key=lambda x: x[1], reverse=True)
+    if model_type == "production" and vectorizer and encoder:
+        # Use production pipeline
+        X = vectorizer.transform([processed])
+        prediction_encoded = model.predict(X)[0]
+        prediction = encoder.inverse_transform([prediction_encoded])[0]
+        probabilities = model.predict_proba(X)[0]
+        confidence = max(probabilities)
+        
+        # Get all predictions sorted
+        all_predictions = []
+        for idx, prob in enumerate(probabilities):
+            category = encoder.inverse_transform([idx])[0]
+            all_predictions.append((category, prob))
+        all_predictions.sort(key=lambda x: x[1], reverse=True)
+    else:
+        # Use legacy model
+        prediction = model.predict([processed])[0]
+        probabilities = model.predict_proba([processed])[0]
+        confidence = max(probabilities)
+        
+        all_predictions = list(zip(model.classes_, probabilities))
+        all_predictions.sort(key=lambda x: x[1], reverse=True)
     
     return {
         'category': prediction,
         'confidence': confidence,
         'all_predictions': all_predictions
     }
-
-def generate_test_data(num_samples=10):
-    """Generate random test transactions"""
-    test_data = []
-    categories = list(SAMPLE_DATA.keys())
-    
-    for _ in range(num_samples):
-        category = random.choice(categories)
-        transaction = random.choice(SAMPLE_DATA[category])
-        test_data.append({
-            'transaction': transaction,
-            'expected_category': category
-        })
-    
-    return pd.DataFrame(test_data)
 
 # Sidebar
 with st.sidebar:
@@ -540,15 +380,18 @@ with st.sidebar:
     # About section
     st.markdown("""
     <div class="sidebar-section">
-        <div class="sidebar-section-title">About</div>
+        <div class="sidebar-section-title">▶ Top 3 Models</div>
         <div class="sidebar-info-item">
-            <span class="sidebar-info-label">Model:</span> Logistic Regression + TF-IDF
+            <span class="sidebar-info-label">▸ Logistic Regression</span><br>98.41% Accuracy
         </div>
         <div class="sidebar-info-item">
-            <span class="sidebar-info-label">Accuracy:</span> 97.5%
+            <span class="sidebar-info-label">▸ Naive Bayes</span><br>98.23% Accuracy
+        </div>
+        <div class="sidebar-info-item">
+            <span class="sidebar-info-label">▸ LightGBM</span><br>98.17% Accuracy
         </div>
         <div class="sidebar-info-item" style="margin-top: 12px; line-height: 1.6;">
-            Automatically classify financial transactions into categories using advanced machine learning.
+            Production-ready models with 98%+ accuracy and ultra-fast predictions.
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -556,21 +399,10 @@ with st.sidebar:
     # Categories section
     st.markdown("""
     <div class="sidebar-section">
-        <div class="sidebar-section-title">Supported Categories</div>
+        <div class="sidebar-section-title">▸ Supported Categories</div>
     """, unsafe_allow_html=True)
     
-    categories = [
-        "Charity & Donations",
-        "Entertainment & Recreation",
-        "Financial Services",
-        "Food & Dining",
-        "Government & Legal",
-        "Healthcare & Medical",
-        "Income",
-        "Shopping & Retail",
-        "Transportation",
-        "Utilities & Services"
-    ]
+    categories = list(SAMPLE_DATA.keys())
     
     for i, cat in enumerate(categories, 1):
         st.markdown(f"""
@@ -580,509 +412,514 @@ with st.sidebar:
         """, unsafe_allow_html=True)
     
     st.markdown("</div>", unsafe_allow_html=True)
+    
+    # Quick examples
+    st.markdown("""
+    <div class="sidebar-section">
+        <div class="sidebar-section-title">▹ Quick Examples</div>
+    """, unsafe_allow_html=True)
+    
+    examples = [
+        "Starbucks coffee purchase",
+        "Uber ride downtown",
+        "Netflix subscription",
+        "Doctor appointment",
+        "Amazon electronics"
+    ]
+    
+    for example in examples:
+        if st.button(f"▪ {example}", key=f"example_{example}", use_container_width=True):
+            st.session_state.selected_example = example
+            st.rerun()
+    
+    st.markdown("</div>", unsafe_allow_html=True)
 
 # Main content
-model = load_model()
+models_dict, vectorizer, encoder, model_type = load_models()
 
-if model is None:
-    st.error("Model not found. Please ensure the model file exists in the models/ directory.")
+if models_dict is None:
+    st.error("▶ Model not found. Please ensure model files exist in models/production/ directory.")
+    st.info("""
+    **Required files:**
+    - full_dataset_logistic_regression.joblib
+    - full_dataset_naive_bayes.joblib
+    - full_dataset_lightgbm.joblib
+    - full_dataset_tfidf_vectorizer.joblib
+    - full_dataset_label_encoder.joblib
+    """)
     st.stop()
 
 # Header
 col1, col2 = st.columns([3, 1])
 with col1:
     st.markdown("""
-    <h1 style='margin-bottom: 8px;'>Smart Expense Classifier</h1>
+    <h1 style='margin-bottom: 8px;'>💳 Smart Expense Classifier</h1>
     <p style='color: #94A3B8; font-size: 16px; margin-top: 0;'>
-        AI-Powered Transaction Categorization & Testing
+        AI-Powered Transaction Categorization (98.41% Accuracy)
     </p>
     """, unsafe_allow_html=True)
 
 with col2:
-    st.markdown("""
+    model_badge_text = "Production Model" if model_type == "production" else "Legacy Model"
+    st.markdown(f"""
     <div style='text-align: right; padding-top: 20px;'>
-        <span class="status-badge">Model Ready</span>
+        <span class="status-badge">✓ {model_badge_text}</span>
     </div>
     """, unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# Tabs for different features
-tab1, tab2, tab3 = st.tabs(["Single Prediction", "Test Data Generator", "Batch Testing"])
+# Header
+col1, col2 = st.columns([3, 1])
+with col1:
+    st.markdown("""
+    <h1 style='margin-bottom: 8px;'>▶ Smart Expense Classifier</h1>
+    <p style='color: #94A3B8; font-size: 16px; margin-top: 0;'>
+        AI-Powered Transaction Categorization (Top 3 Models: 98%+ Accuracy)
+    </p>
+    """, unsafe_allow_html=True)
 
-# TAB 1: Single Prediction
+with col2:
+    st.markdown(f"""
+    <div style='text-align: right; padding-top: 20px;'>
+        <span class="status-badge">▶ Production Models</span>
+    </div>
+    """, unsafe_allow_html=True)
+
+st.markdown("<br>", unsafe_allow_html=True)
+
+# Create tabs for different views
+tab1, tab2 = st.tabs(["▶ Model Comparison", "▸ All Models Performance"])
+
 with tab1:
-    col_main, col_viz = st.columns([2, 1])
-    
-    with col_main:
-        # Prediction card
-        st.markdown("""
-        <div class="card">
-            <div class="card-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                    <circle cx="12" cy="12" r="10" stroke="#3B82F6" stroke-width="2" fill="none"/>
-                    <path d="M12 6v6l4 2" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-                Transaction Classification
-            </div>
-            <div class="card-subtitle">
-                Enter a transaction description to identify its most likely financial category
-            </div>
-        """, unsafe_allow_html=True)
-        
-        # Initialize input value
-        if 'selected_example' not in st.session_state:
-            st.session_state.selected_example = ""
-        
-        user_input = st.text_input(
-            "Transaction Description",
-            value=st.session_state.selected_example,
-            placeholder="e.g., Starbucks coffee, Uber ride, Netflix subscription...",
-            label_visibility="collapsed",
-            key="transaction_input_tab1"
-        )
-        
-        st.markdown("<br><br>", unsafe_allow_html=True)
-        
-        # Action buttons with better spacing
-        col_empty1, col_btn1, col_btn2, col_empty2 = st.columns([0.5, 2.5, 1.5, 0.5])
-        
-        with col_btn1:
-            predict_clicked = st.button(
-                "Predict Category",
-                type="primary",
-                use_container_width=True,
-                key="predict_btn"
-            )
-        
-        with col_btn2:
-            if st.button(
-                "Clear",
-                use_container_width=True,
-                key="clear_btn"
-            ):
-                st.session_state.selected_example = ""
-                if 'last_result' in st.session_state:
-                    del st.session_state['last_result']
-                st.rerun()
-        
-        st.markdown("<br>", unsafe_allow_html=True)
-        
-        st.markdown("</div>", unsafe_allow_html=True)
-        
-        # Handle prediction
-        if predict_clicked and user_input and user_input.strip():
-            with st.spinner("Analyzing transaction..."):
-                result = predict_transaction(user_input, model)
-                if result:
-                    st.session_state['last_result'] = result
-                    st.session_state['last_input'] = user_input
-        
-        # Display result
-        if 'last_result' in st.session_state:
-            result = st.session_state['last_result']
-            user_input_stored = st.session_state.get('last_input', '')
-            
-            st.markdown("""
-            <div class="result-card">
-                <div class="result-label">Predicted Category</div>
-                <div class="result-category">{}</div>
-                
-                <div class="result-label" style="margin-top: 20px;">Confidence Score</div>
-                <div class="result-confidence">{}%</div>
-                
-                <div class="result-label" style="margin-top: 20px;">Original Transaction</div>
-                <div style="color: #F8FAFC; font-size: 14px; margin-top: 4px;">{}</div>
-            </div>
-            """.format(
-                result['category'],
-                f"{result['confidence']*100:.1f}",
-                user_input_stored
-            ), unsafe_allow_html=True)
-            
-            # Top predictions
-            st.markdown("""
-            <div class="card">
-                <div class="card-title">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                        <path d="M3 3v18h18" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="7" y="10" width="3" height="11" fill="#06B6D4"/>
-                        <rect x="12" y="6" width="3" height="15" fill="#3B82F6"/>
-                        <rect x="17" y="13" width="3" height="8" fill="#06B6D4"/>
-                    </svg>
-                    Top Predictions
-                </div>
-            """, unsafe_allow_html=True)
-            
-            for i, (cat, prob) in enumerate(result['all_predictions'][:3], 1):
-                st.markdown(f"""
-                <div style="margin: 16px 0;">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                        <span style="color: #F8FAFC; font-size: 14px; font-weight: 500;">{i}. {cat}</span>
-                        <span style="color: #06B6D4; font-size: 14px; font-weight: 600;">{prob*100:.1f}%</span>
-                    </div>
-                    <div class="custom-progress">
-                        <div class="custom-progress-fill" style="width: {prob*100}%;"></div>
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
-            
-            st.markdown("</div>", unsafe_allow_html=True)
-    
-    with col_viz:
-        # Visualization panel
-        st.markdown("""
-        <div class="card">
-            <div class="card-title">Prediction Analytics</div>
-        """, unsafe_allow_html=True)
-        
-        if 'last_result' in st.session_state:
-            result = st.session_state['last_result']
-            
-            # Confidence gauge
-            fig_gauge = go.Figure(go.Indicator(
-                mode="gauge+number",
-                value=result['confidence'] * 100,
-                domain={'x': [0, 1], 'y': [0, 1]},
-                number={'suffix': "%", 'font': {'size': 32, 'color': '#F8FAFC'}},
-                gauge={
-                    'axis': {'range': [None, 100], 'tickcolor': '#94A3B8'},
-                    'bar': {'color': "#3B82F6"},
-                    'bgcolor': "#1E293B",
-                    'borderwidth': 0,
-                    'steps': [
-                        {'range': [0, 50], 'color': '#1E293B'},
-                        {'range': [50, 75], 'color': '#263449'},
-                        {'range': [75, 100], 'color': '#172235'}
-                    ],
-                    'threshold': {
-                        'line': {'color': "#06B6D4", 'width': 4},
-                        'thickness': 0.75,
-                        'value': 95
-                    }
-                }
-            ))
-            
-            fig_gauge.update_layout(
-                paper_bgcolor='#172235',
-                plot_bgcolor='#172235',
-                font={'color': '#F8FAFC', 'family': 'Inter'},
-                height=250,
-                margin=dict(l=20, r=20, t=40, b=20)
-            )
-            
-            st.plotly_chart(fig_gauge, use_container_width=True)
-            
-            # Category distribution
-            st.markdown("""
-            <div class="card-subtitle" style="margin-top: 24px;">
-                Category Distribution
-            </div>
-            """, unsafe_allow_html=True)
-            
-            # Create bar chart
-            top_5 = result['all_predictions'][:5]
-            categories_list = [cat for cat, _ in top_5]
-            probabilities_list = [prob * 100 for _, prob in top_5]
-            
-            fig_bar = go.Figure(data=[
-                go.Bar(
-                    x=probabilities_list,
-                    y=categories_list,
-                    orientation='h',
-                    marker=dict(
-                        color=probabilities_list,
-                        colorscale=[[0, '#1E293B'], [0.5, '#3B82F6'], [1, '#06B6D4']],
-                        line=dict(color='#263449', width=1)
-                    ),
-                    text=[f'{p:.1f}%' for p in probabilities_list],
-                    textposition='outside',
-                    textfont=dict(color='#94A3B8', size=11)
-                )
-            ])
-            
-            fig_bar.update_layout(
-                paper_bgcolor='#172235',
-                plot_bgcolor='#172235',
-                font={'color': '#F8FAFC', 'family': 'Inter'},
-                height=250,
-                margin=dict(l=20, r=60, t=10, b=20),
-                xaxis=dict(
-                    showgrid=False,
-                    showticklabels=False,
-                    range=[0, 105]
-                ),
-                yaxis=dict(
-                    showgrid=False,
-                    tickfont=dict(size=11)
-                ),
-                showlegend=False
-            )
-            
-            st.plotly_chart(fig_bar, use_container_width=True)
-            
-        else:
-            st.markdown("""
-            <div class="empty-state">
-                <div class="empty-state-icon">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#94A3B8" stroke-width="2" fill="none"/>
-                        <line x1="3" y1="9" x2="21" y2="9" stroke="#94A3B8" stroke-width="2"/>
-                        <line x1="3" y1="15" x2="21" y2="15" stroke="#94A3B8" stroke-width="2"/>
-                        <line x1="9" y1="9" x2="9" y2="21" stroke="#94A3B8" stroke-width="2"/>
-                        <line x1="15" y1="9" x2="15" y2="21" stroke="#94A3B8" stroke-width="2"/>
-                    </svg>
-                </div>
-                <div>Your prediction analytics will appear here</div>
-            </div>
-            """, unsafe_allow_html=True)
-        
-        st.markdown("</div>", unsafe_allow_html=True)
-
-# TAB 2: Test Data Generator
-with tab2:
+    # Main prediction interface with 3 models comparison
     st.markdown("""
     <div class="card">
         <div class="card-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                <path d="M9 2v4m6-4v4M4 10h16M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Test Data Generator
+            ▶ Transaction Classification - Top 3 Models
         </div>
         <div class="card-subtitle">
-            Generate random transaction samples for testing the classifier
+            Compare predictions from 3 best models side-by-side
         </div>
     """, unsafe_allow_html=True)
     
-    col1, col2 = st.columns([1, 3])
+    # Initialize input value
+    if 'selected_example' not in st.session_state:
+        st.session_state.selected_example = ""
     
-    with col1:
-        num_samples = st.number_input(
-            "Number of samples",
-            min_value=5,
-            max_value=100,
-            value=10,
-            step=5,
-            key="num_samples_gen"
+    # Use session state directly for text area
+    user_input = st.text_area(
+        "Transaction Description",
+        value=st.session_state.selected_example,
+        placeholder="e.g., Starbucks coffee, Uber ride, Netflix subscription, Doctor appointment...",
+        height=100,
+        label_visibility="collapsed"
+    )
+    
+    st.markdown("<br>", unsafe_allow_html=True)
+    
+    # Action buttons - Equal sized (1:1:1 ratio)
+    col_btn1, col_btn2, col_btn3 = st.columns([1, 1, 1])
+    
+    with col_btn1:
+        predict_clicked = st.button(
+            "▶ Predict Category",
+            type="primary",
+            use_container_width=True,
+            key="predict_btn"
         )
-        
-        if st.button("Generate Test Data", type="primary", use_container_width=True):
-            st.session_state['generated_data'] = generate_test_data(num_samples)
+    
+    with col_btn2:
+        if st.button("▹ Clear", use_container_width=True, key="clear_btn"):
+            st.session_state.selected_example = ""
+            if 'last_results' in st.session_state:
+                del st.session_state['last_results']
+            st.rerun()
+    
+    with col_btn3:
+        if st.button("▸ Random", use_container_width=True, key="random_btn"):
+            # Generate random example from all categories
+            all_examples = [ex for cat_examples in SAMPLE_DATA.values() for ex in cat_examples]
+            st.session_state.selected_example = random.choice(all_examples)
+            st.rerun()
     
     st.markdown("</div>", unsafe_allow_html=True)
     
-    if 'generated_data' in st.session_state:
-        df = st.session_state['generated_data']
+    # Handle prediction for all 3 models
+    if predict_clicked and user_input and user_input.strip():
+        with st.spinner("▶ Analyzing transaction with 3 models..."):
+            results = {}
+            for model_name, model in models_dict.items():
+                result = predict_transaction(user_input, model, vectorizer, encoder, model_type)
+                if result:
+                    results[model_name] = result
+            
+            if results:
+                st.session_state['last_results'] = results
+                st.session_state['last_input'] = user_input
+    
+    # Display results for all 3 models side-by-side
+    if 'last_results' in st.session_state:
+        results = st.session_state['last_results']
+        user_input_stored = st.session_state.get('last_input', '')
         
         st.markdown("""
-        <div class="card">
-            <div class="card-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                Generated Test Transactions
-            </div>
+        <div style="margin-top: 30px;">
+            <h3 style="color: #F8FAFC; margin-bottom: 20px;">▶ Comparison Results</h3>
+        </div>
         """, unsafe_allow_html=True)
         
-        st.dataframe(
-            df,
-            use_container_width=True,
-            height=400
-        )
+        # Create 3 columns for model comparison
+        model_cols = st.columns(3)
         
-        # Download button
-        csv = df.to_csv(index=False)
-        st.download_button(
-            label="Download CSV",
-            data=csv,
-            file_name=f"test_transactions_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
-            mime="text/csv",
-            use_container_width=True
-        )
+        model_names = ['Logistic Regression', 'Naive Bayes', 'LightGBM']
+        model_icons = ['▸', '▹', '▪']
         
-        st.markdown("</div>", unsafe_allow_html=True)
+        for idx, (model_name, icon) in enumerate(zip(model_names, model_icons)):
+            with model_cols[idx]:
+                result = results.get(model_name, {})
+                if result:
+                    st.markdown(f"""
+                    <div class="result-card">
+                        <div class="result-label">{icon} {model_name}</div>
+                        <div class="result-category">{result['category']}</div>
+                        
+                        <div class="result-label" style="margin-top: 20px;">▶ Confidence</div>
+                        <div class="result-confidence">{result['confidence']*100:.2f}%</div>
+                    </div>
+                    """, unsafe_allow_html=True)
+                    
+                    # Top 3 predictions for this model
+                    st.markdown("""
+                    <div style="background-color: #172235; border-radius: 10px; padding: 16px; margin-top: 12px;">
+                        <div style="color: #94A3B8; font-size: 12px; margin-bottom: 12px;">Top 3 Predictions</div>
+                    """, unsafe_allow_html=True)
+                    
+                    for i, (cat, prob) in enumerate(result['all_predictions'][:3], 1):
+                        st.markdown(f"""
+                        <div style="margin: 8px 0;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: #F8FAFC; font-size: 12px;">{i}. {cat}</span>
+                                <span style="color: #06B6D4; font-size: 12px; font-weight: 600;">{prob*100:.1f}%</span>
+                            </div>
+                        </div>
+                        """, unsafe_allow_html=True)
+                    
+                    st.markdown("</div>", unsafe_allow_html=True)
         
-        # Category distribution chart
+        # Confidence comparison chart
+        st.markdown("<br>", unsafe_allow_html=True)
         st.markdown("""
         <div class="card">
-            <div class="card-title">Category Distribution</div>
+            <div class="card-title">▶ Confidence Comparison</div>
         """, unsafe_allow_html=True)
         
-        category_counts = df['expected_category'].value_counts()
+        # Create comparison bar chart
+        model_names_list = list(results.keys())
+        confidences = [results[m]['confidence'] * 100 for m in model_names_list]
         
-        fig_dist = go.Figure(data=[
+        fig_comparison = go.Figure(data=[
             go.Bar(
-                x=category_counts.values,
-                y=category_counts.index,
-                orientation='h',
+                x=model_names_list,
+                y=confidences,
                 marker=dict(
-                    color='#3B82F6',
+                    color=['#3B82F6', '#06B6D4', '#10B981'],
                     line=dict(color='#263449', width=1)
-                )
+                ),
+                text=[f'{c:.2f}%' for c in confidences],
+                textposition='outside',
+                textfont=dict(color='#F8FAFC', size=14, family='Inter')
             )
         ])
         
-        fig_dist.update_layout(
+        fig_comparison.update_layout(
             paper_bgcolor='#172235',
             plot_bgcolor='#172235',
             font={'color': '#F8FAFC', 'family': 'Inter'},
-            height=400,
-            margin=dict(l=20, r=20, t=20, b=20),
-            xaxis=dict(
+            height=300,
+            margin=dict(l=20, r=20, t=20, b=60),
+            yaxis=dict(
                 showgrid=True,
                 gridcolor='#263449',
-                title="Count"
+                range=[0, 105],
+                title="Confidence (%)"
             ),
-            yaxis=dict(
+            xaxis=dict(
                 showgrid=False,
-                title=""
+                tickangle=-15
             )
         )
         
-        st.plotly_chart(fig_dist, use_container_width=True)
-        
+        st.plotly_chart(fig_comparison, use_container_width=True)
         st.markdown("</div>", unsafe_allow_html=True)
 
-# TAB 3: Batch Testing
-with tab3:
+with tab2:
+    # All models performance page
     st.markdown("""
     <div class="card">
-        <div class="card-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                <rect x="3" y="3" width="7" height="7" stroke="#3B82F6" stroke-width="2" fill="none" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" stroke="#3B82F6" stroke-width="2" fill="none" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" stroke="#3B82F6" stroke-width="2" fill="none" rx="1"/>
-                <rect x="14" y="14" width="7" height="7" stroke="#3B82F6" stroke-width="2" fill="none" rx="1"/>
-            </svg>
-            Batch Testing
-        </div>
-        <div class="card-subtitle">
-            Test the classifier with multiple transactions at once
-        </div>
+        <div class="card-title">▸ All Models Performance Analysis</div>
+        <div class="card-subtitle">Complete comparison of 12 trained models</div>
+    </div>
     """, unsafe_allow_html=True)
     
-    col1, col2 = st.columns([2, 1])
-    
-    with col1:
-        batch_input = st.text_area(
-            "Enter transactions (one per line)",
-            height=200,
-            placeholder="Starbucks coffee\nUber ride to airport\nNetflix subscription\n...",
-            key="batch_input"
-        )
-    
-    with col2:
-        st.markdown("<br><br>", unsafe_allow_html=True)
+    # Load CSV data
+    try:
+        csv_path_options = [
+            '../reports/full_dataset_model_comparison.csv',
+            'reports/full_dataset_model_comparison.csv',
+            'C:/Users/Cairo Lap/violetpro_Internship/Smart-Expense-Classifier/reports/full_dataset_model_comparison.csv'
+        ]
         
-        if st.button("Run Batch Test", type="primary", use_container_width=True):
-            if batch_input and batch_input.strip():
-                transactions = [t.strip() for t in batch_input.split('\n') if t.strip()]
-                
-                results = []
-                progress_bar = st.progress(0)
-                
-                for i, transaction in enumerate(transactions):
-                    result = predict_transaction(transaction, model)
-                    if result:
-                        results.append({
-                            'Transaction': transaction,
-                            'Predicted Category': result['category'],
-                            'Confidence': f"{result['confidence']*100:.1f}%"
-                        })
-                    progress_bar.progress((i + 1) / len(transactions))
-                
-                st.session_state['batch_results'] = pd.DataFrame(results)
+        df_models = None
+        for csv_path in csv_path_options:
+            try:
+                df_models = pd.read_csv(csv_path)
+                break
+            except:
+                continue
         
-        if st.button("Use Generated Data", use_container_width=True):
-            if 'generated_data' in st.session_state:
-                df = st.session_state['generated_data']
-                transactions = df['transaction'].tolist()
-                
-                results = []
-                progress_bar = st.progress(0)
-                
-                for i, transaction in enumerate(transactions):
-                    result = predict_transaction(transaction, model)
-                    if result:
-                        expected = df.iloc[i]['expected_category']
-                        predicted = result['category']
-                        is_correct = expected == predicted
-                        
-                        results.append({
-                            'Transaction': transaction,
-                            'Expected': expected,
-                            'Predicted': predicted,
-                            'Confidence': f"{result['confidence']*100:.1f}%",
-                            'Correct': '' if is_correct else ''
-                        })
-                    progress_bar.progress((i + 1) / len(transactions))
-                
-                st.session_state['batch_results'] = pd.DataFrame(results)
-    
-    st.markdown("</div>", unsafe_allow_html=True)
-    
-    if 'batch_results' in st.session_state:
-        df_results = st.session_state['batch_results']
-        
-        st.markdown("""
-        <div class="card">
-            <div class="card-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                    <path d="M9 11l3 3L22 4" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                Batch Test Results
-            </div>
-        """, unsafe_allow_html=True)
-        
-        # Show statistics if we have expected categories
-        if 'Expected' in df_results.columns:
-            total = len(df_results)
-            correct = (df_results['Correct'] == '').sum()
-            accuracy = (correct / total) * 100
+        if df_models is not None:
+            # Accuracy comparison chart
+            st.markdown("""
+            <div class="card">
+                <div class="card-title">▶ Accuracy Comparison</div>
+            """, unsafe_allow_html=True)
             
-            col1, col2, col3 = st.columns(3)
+            # Create color gradient based on accuracy (green for high, yellow for medium, red for low)
+            colors = []
+            for acc in df_models['Accuracy']:
+                if acc >= 95:
+                    colors.append('#10B981')  # Green for 95%+
+                elif acc >= 85:
+                    colors.append('#3B82F6')  # Blue for 85-95%
+                elif acc >= 70:
+                    colors.append('#F59E0B')  # Orange for 70-85%
+                else:
+                    colors.append('#EF4444')  # Red for <70%
             
-            with col1:
+            fig_accuracy = go.Figure(data=[
+                go.Bar(
+                    x=df_models['Model'],
+                    y=df_models['Accuracy'],
+                    marker=dict(
+                        color=colors,
+                        line=dict(color='#263449', width=2),
+                        pattern_shape="",
+                    ),
+                    text=[f'<b>{a:.2f}%</b>' for a in df_models['Accuracy']],
+                    textposition='outside',
+                    textfont=dict(color='#F8FAFC', size=12, family='Inter'),
+                    hovertemplate='<b>%{x}</b><br>Accuracy: %{y:.2f}%<extra></extra>',
+                )
+            ])
+            
+            fig_accuracy.update_layout(
+                paper_bgcolor='#172235',
+                plot_bgcolor='#172235',
+                font={'color': '#F8FAFC', 'family': 'Inter'},
+                height=450,
+                margin=dict(l=40, r=40, t=40, b=130),
+                yaxis=dict(
+                    showgrid=True,
+                    gridcolor='#263449',
+                    gridwidth=1,
+                    title=dict(
+                        text="<b>Accuracy (%)</b>",
+                        font=dict(size=14, color='#F8FAFC')
+                    ),
+                    range=[0, 105],
+                    tickfont=dict(size=11, color='#94A3B8'),
+                    zeroline=True,
+                    zerolinecolor='#263449',
+                    zerolinewidth=2
+                ),
+                xaxis=dict(
+                    showgrid=False,
+                    tickangle=-45,
+                    tickfont=dict(size=11, color='#F8FAFC'),
+                    title=dict(
+                        text="<b>Model</b>",
+                        font=dict(size=14, color='#F8FAFC')
+                    )
+                ),
+                hoverlabel=dict(
+                    bgcolor='#1E293B',
+                    font_size=12,
+                    font_family='Inter',
+                    bordercolor='#3B82F6'
+                )
+            )
+            
+            st.plotly_chart(fig_accuracy, use_container_width=True)
+            st.markdown("</div>", unsafe_allow_html=True)
+            
+            # Training time comparison
+            st.markdown("""
+            <div class="card">
+                <div class="card-title">▶ Training Time Comparison</div>
+            """, unsafe_allow_html=True)
+            
+            # Extract numeric training time for plotting
+            def parse_train_time(time_str):
+                """Convert train time string to seconds"""
+                if 'h' in str(time_str):
+                    return float(str(time_str).replace('h', '')) * 3600
+                elif 'm' in str(time_str):
+                    return float(str(time_str).replace('m', '')) * 60
+                elif 's' in str(time_str):
+                    return float(str(time_str).replace('s', ''))
+                return 0
+            
+            df_models['Train_Time_Seconds'] = df_models['Train Time'].apply(parse_train_time)
+            
+            # Create color gradient based on training time (green for fast, red for slow)
+            time_colors = []
+            for t in df_models['Train_Time_Seconds']:
+                if t < 60:  # < 1 minute
+                    time_colors.append('#10B981')  # Green
+                elif t < 300:  # < 5 minutes
+                    time_colors.append('#3B82F6')  # Blue
+                elif t < 3600:  # < 1 hour
+                    time_colors.append('#F59E0B')  # Orange
+                else:  # > 1 hour
+                    time_colors.append('#EF4444')  # Red
+            
+            fig_time = go.Figure(data=[
+                go.Bar(
+                    x=df_models['Model'],
+                    y=df_models['Train_Time_Seconds'],
+                    marker=dict(
+                        color=time_colors,
+                        line=dict(color='#263449', width=2)
+                    ),
+                    text=[f'<b>{t}</b>' for t in df_models['Train Time']],
+                    textposition='outside',
+                    textfont=dict(color='#F8FAFC', size=12, family='Inter'),
+                    hovertemplate='<b>%{x}</b><br>Training Time: %{text}<extra></extra>',
+                )
+            ])
+            
+            fig_time.update_layout(
+                paper_bgcolor='#172235',
+                plot_bgcolor='#172235',
+                font={'color': '#F8FAFC', 'family': 'Inter'},
+                height=450,
+                margin=dict(l=40, r=40, t=40, b=130),
+                yaxis=dict(
+                    showgrid=True,
+                    gridcolor='#263449',
+                    gridwidth=1,
+                    title=dict(
+                        text="<b>Training Time (seconds)</b>",
+                        font=dict(size=14, color='#F8FAFC')
+                    ),
+                    tickfont=dict(size=11, color='#94A3B8'),
+                    zeroline=True,
+                    zerolinecolor='#263449',
+                    zerolinewidth=2
+                ),
+                xaxis=dict(
+                    showgrid=False,
+                    tickangle=-45,
+                    tickfont=dict(size=11, color='#F8FAFC'),
+                    title=dict(
+                        text="<b>Model</b>",
+                        font=dict(size=14, color='#F8FAFC')
+                    )
+                ),
+                hoverlabel=dict(
+                    bgcolor='#1E293B',
+                    font_size=12,
+                    font_family='Inter',
+                    bordercolor='#3B82F6'
+                )
+            )
+            
+            st.plotly_chart(fig_time, use_container_width=True)
+            st.markdown("</div>", unsafe_allow_html=True)
+            
+            # Detailed metrics table
+            st.markdown("""
+            <div class="card">
+                <div class="card-title">▶ Detailed Performance Metrics</div>
+            """, unsafe_allow_html=True)
+            
+            # Style the dataframe
+            styled_df = df_models[['Model', 'Accuracy', 'Precision', 'Recall', 'F1-Score', 'Train Time', 'Response Time (ms)']].copy()
+            
+            st.dataframe(
+                styled_df,
+                use_container_width=True,
+                hide_index=True,
+                height=400
+            )
+            
+            st.markdown("</div>", unsafe_allow_html=True)
+            
+            # Summary statistics
+            col_stat1, col_stat2, col_stat3, col_stat4 = st.columns(4)
+            
+            with col_stat1:
                 st.markdown(f"""
-                <div style="text-align: center; padding: 20px;">
-                    <div class="result-label">Total Tests</div>
-                    <div style="color: #F8FAFC; font-size: 32px; font-weight: 700;">{total}</div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-subtitle">Best Accuracy</div>
+                    <div class="result-confidence">{df_models['Accuracy'].max():.2f}%</div>
+                    <div style="color: #94A3B8; font-size: 12px; margin-top: 8px;">{df_models.loc[df_models['Accuracy'].idxmax(), 'Model']}</div>
                 </div>
                 """, unsafe_allow_html=True)
             
-            with col2:
+            with col_stat2:
                 st.markdown(f"""
-                <div style="text-align: center; padding: 20px;">
-                    <div class="result-label">Correct</div>
-                    <div style="color: #10B981; font-size: 32px; font-weight: 700;">{correct}</div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-subtitle">Avg Accuracy</div>
+                    <div class="result-confidence">{df_models['Accuracy'].mean():.2f}%</div>
+                    <div style="color: #94A3B8; font-size: 12px; margin-top: 8px;">All Models</div>
                 </div>
                 """, unsafe_allow_html=True)
             
-            with col3:
+            with col_stat3:
+                fastest_model = df_models.loc[df_models['Train_Time_Seconds'].idxmin(), 'Model']
+                fastest_time = df_models['Train Time'].iloc[df_models['Train_Time_Seconds'].idxmin()]
                 st.markdown(f"""
-                <div style="text-align: center; padding: 20px;">
-                    <div class="result-label">Accuracy</div>
-                    <div style="color: #06B6D4; font-size: 32px; font-weight: 700;">{accuracy:.1f}%</div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-subtitle">Fastest Training</div>
+                    <div class="result-confidence">{fastest_time}</div>
+                    <div style="color: #94A3B8; font-size: 12px; margin-top: 8px;">{fastest_model}</div>
                 </div>
                 """, unsafe_allow_html=True)
-        
-        # Show results table
-        st.dataframe(
-            df_results,
-            use_container_width=True,
-            height=400
-        )
-        
-        # Download button
-        csv = df_results.to_csv(index=False)
-        st.download_button(
-            label="Download Results",
-            data=csv,
-            file_name=f"batch_test_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
-            mime="text/csv",
-            use_container_width=True
-        )
-        
-        st.markdown("</div>", unsafe_allow_html=True)
+            
+            with col_stat4:
+                st.markdown(f"""
+                <div class="card" style="text-align: center;">
+                    <div class="card-subtitle">Models Tested</div>
+                    <div class="result-confidence">{len(df_models)}</div>
+                    <div style="color: #94A3B8; font-size: 12px; margin-top: 8px;">Total Models</div>
+                </div>
+                """, unsafe_allow_html=True)
+            
+            # Download button for CSV
+            st.markdown("<br>", unsafe_allow_html=True)
+            csv_data = df_models.to_csv(index=False).encode('utf-8')
+            st.download_button(
+                label="▶ Download Full Report (CSV)",
+                data=csv_data,
+                file_name="model_comparison_report.csv",
+                mime="text/csv",
+                use_container_width=True
+            )
+            
+        else:
+            st.error("▶ Could not load model comparison CSV file")
+            st.info("Expected path: reports/full_dataset_model_comparison.csv")
+    
+    except Exception as e:
+        st.error(f"▶ Error loading performance data: {str(e)}")
 
+# Footer
+st.markdown("<br><br>", unsafe_allow_html=True)
+st.markdown("""
+<div style="text-align: center; color: #94A3B8; font-size: 12px; padding: 20px;">
+    <p>Smart Expense Classifier v3.0 | Top 3 Production Models (98%+ Accuracy)</p>
+    <p>Logistic Regression (98.41%) | Naive Bayes (98.23%) | LightGBM (98.17%)</p>
+</div>
+""", unsafe_allow_html=True)

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Expense Classifier – Updated Report</title>
+<style>
+  :root{
+    --v900:#0f2142; --v800:#152b52; --v700:#1a3460; --v600:#243f73; --v500:#e8b923;
+    --v200:#8ba3cc; --v100:#d4dff2; --v50:#f0f4fa;
+    --ink:#1a1f36; --muted:#4a5568; --line:#cbd5e0; --bg:#ffffff; --page:#f7fafc;
+    --warn:#fef3c7; --warn-ink:#78350f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e8ecf6; --muted:#9fabc6; --line:#2c3f66; --bg:#101a30; --page:#0a1222;
+      --v50:#16233f; --v100:#1d2e52; --warn:#3a2f0a; --warn-ink:#ffd86b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font:15px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+  .sheet{max-width:860px;margin:24px auto;background:var(--bg);box-shadow:0 8px 40px rgba(15,33,66,.18);
+    border-radius:6px;overflow:hidden}
+
+  /* Header */
+  .hero{background:linear-gradient(135deg,var(--v900),var(--v700) 70%,#2c4d8a);color:#fff;padding:34px 44px 30px;position:relative}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:rgba(250,225,98,.12)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .brand img{height:76px;width:auto;background:#fff;border-radius:10px;padding:6px 10px;flex:none}
+  .brand b{display:block;font-size:16px;letter-spacing:.5px}
+  .brand span{font-size:12px;opacity:.8}
+  .tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    background:#fae162;color:#0f2142;font-weight:700;padding:4px 10px;border-radius:99px}
+  h1{margin:12px 0 6px;font-size:32px;line-height:1.2}
+  .hero p{margin:0;opacity:.85}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px;
+    border-top:1px solid rgba(255,255,255,.25);padding-top:16px;font-size:13px}
+  .meta small{display:block;opacity:.7;text-transform:uppercase;letter-spacing:1px;font-size:10px}
+
+  .body{padding:30px 44px 10px}
+  h2{color:var(--v700);font-size:20px;margin:30px 0 10px;padding-left:12px;border-left:5px solid var(--v500)}
+  h2 .n{color:var(--v500);margin-right:6px}
+  h3{font-size:15px;color:var(--v800);margin:18px 0 6px}
+  p{margin:8px 0}
+  ul{margin:8px 0;padding-left:22px}
+  li{margin:3px 0}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#fae162}
+  :root:not([data-theme="light"]) .card b{color:#fae162}
+  :root:not([data-theme="light"]) .card b.fill{color:#ffd86b;background:rgba(250,225,98,.14)}}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .card{background:var(--v50);border:1px solid var(--line);border-top:3px solid var(--v500);border-radius:8px;padding:12px 14px}
+  .card b{font-size:22px;color:var(--v700);display:block}
+  .card span{font-size:12px;color:var(--muted)}
+
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th{background:var(--v700);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+  td{padding:9px 12px;border-bottom:1px solid var(--line)}
+  tbody tr:nth-child(even){background:var(--v50)}
+  tr.best td{background:var(--v100);font-weight:600}
+  caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--ink);padding-top:6px;opacity:0.7}
+
+  .fig{border:2px dashed var(--v200);border-radius:8px;background:var(--v50);padding:26px;text-align:center;
+    color:var(--ink);font-size:13px;margin:12px 0}
+  .fig canvas{max-width:100%;height:auto}
+  .fig > div[style*="position: relative"]{width:100%}
+  td.fill{text-align:center}
+  .fill{background:var(--warn);color:var(--warn-ink);padding:0 5px;border-radius:3px;font-weight:600}
+  code,pre{font-family:Consolas,"Courier New",monospace;font-size:13px}
+  pre{background:var(--v900);color:#e6ecf9;padding:14px 16px;border-radius:8px;overflow-x:auto}
+  .callout{background:var(--v50);border-left:4px solid var(--v500);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+
+  footer{margin-top:30px;background:var(--v900);color:#c5d0e8;padding:18px 44px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  footer b{color:#fff}
+
+  @media (max-width:600px){.hero,.body,footer{padding-left:20px;padding-right:20px}h1{font-size:25px}
+    .fig{padding:16px}
+    .fig > div[style*="grid"]{grid-template-columns:1fr !important}
+    canvas{height:280px !important}
+  }
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}
+    h2,h3,table,.fig,.cards{break-inside:avoid}
+    .hero,th,footer,pre,tr.best td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .fill{background:none;color:inherit}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="hero">
+    <div class="brand">
+      <div>
+        <b>VioletPro Internship</b>
+        <span>Smart Expense Classifier</span>
+      </div>
+    </div>
+    <div class="tag">Updated Report</div>
+    <h1>Validation Pipeline & Gradio Demo Implementation</h1>
+    <p>Enhanced ML pipeline with train/validation/test split, learning curves for overfitting detection, and interactive Gradio demo for real-world testing</p>
+    <div class="meta">
+      <div><small>Report Date</small><b>November 27, 2024</b></div>
+      <div><small>Intern</small><b>Reem Osama</b></div>
+      <div><small>Project Phase</small><b>Validation & Testing</b></div>
+      <div><small>Status</small><b>Completed</b></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <h2><span class="n">1.</span> Project Overview</h2>
+    <p>This report documents the latest enhancements to the Smart Expense Classifier project, focusing on robust validation methodology and interactive testing capabilities. The updates address overfitting concerns and provide real-world testing infrastructure for multilingual transaction classification.</p>
+
+    <div class="callout">
+      <strong>Key Achievement:</strong> Successfully implemented a comprehensive validation framework with learning curve analysis and interactive Gradio demo, enabling thorough model evaluation and user testing.
+    </div>
+
+    <h2><span class="n">2.</span> New Features Implemented</h2>
+
+    <h3>2.1 Train/Validation/Test Split</h3>
+    <p>Enhanced data splitting methodology to properly evaluate model performance and detect overfitting:</p>
+    <ul>
+      <li><strong>Training Set (70%):</strong> Used for model training and learning patterns</li>
+      <li><strong>Validation Set (15%):</strong> Used for hyperparameter tuning and overfitting detection</li>
+      <li><strong>Test Set (15%):</strong> Final evaluation on unseen data</li>
+    </ul>
+
+    <div class="cards">
+      <div class="card">
+        <b>70%</b>
+        <span>Training Data</span>
+      </div>
+      <div class="card">
+        <b>15%</b>
+        <span>Validation Data</span>
+      </div>
+      <div class="card">
+        <b>15%</b>
+        <span>Test Data</span>
+      </div>
+    </div>
+
+    <h3>2.2 Learning Curves Implementation</h3>
+    <p>Implemented learning curve visualization to monitor model performance across increasing training data sizes:</p>
+    <ul>
+      <li>Train accuracy vs validation accuracy comparison</li>
+      <li>Detection of overfitting when train accuracy significantly exceeds validation accuracy</li>
+      <li>Visualization saved as PNG for each trained model</li>
+      <li>10 data size points from 10% to 100% of training data</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Purpose:</strong> Learning curves help identify whether models are overfitting (high train, low validation) or underfitting (both low), guiding model selection and hyperparameter tuning.
+    </div>
+
+    <h3>2.3 Gradio Interactive Demo</h3>
+    <p>Built interactive web interface for real-time model testing with multilingual transactions:</p>
+    <ul>
+      <li><strong>Single Model Prediction:</strong> Test individual models with custom input</li>
+      <li><strong>Compare All Models:</strong> See predictions from all trained models simultaneously</li>
+      <li><strong>Pre-loaded Examples:</strong> 7 code-switched test cases for quick evaluation</li>
+      <li><strong>Confidence Scores:</strong> Probability distribution across categories</li>
+      <li><strong>Consensus Detection:</strong> Identify when all models agree on classification</li>
+    </ul>
+
+    <h2><span class="n">3.</span> Technical Implementation</h2>
+
+    <h3>3.1 New Notebook Created</h3>
+    <p><strong>File:</strong> <code>notebooks/08_Validation_Gradio_Pipeline_Fixed.ipynb</code></p>
+    <p>Complete pipeline including:</p>
+    <ul>
+      <li>Data loading and preprocessing</li>
+      <li>SMOTE balancing after TF-IDF vectorization</li>
+      <li>Three-way data split (train/validation/test)</li>
+      <li>12 ML algorithm training (Logistic Regression, Naive Bayes, SVM, Random Forest, etc.)</li>
+      <li>Learning curve generation and visualization</li>
+      <li>Model saving (validation accuracy ≥85% threshold)</li>
+      <li>Gradio demo interface setup</li>
+    </ul>
+
+    <h3>3.2 Code-Switched Test Examples</h3>
+    <p>Seven realistic multilingual test cases prepared for Gradio demo:</p>
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Test Case</th>
+          <th>Transaction Description</th>
+          <th>Expected Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>دفعت 250 جنيه في Carrefour على groceries</td>
+          <td>Shopping</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>اشتريت ticket للسينما من VOX</td>
+          <td>Entertainment</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>صرفت cash من ال ATM</td>
+          <td>Transfer</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>باي فاتورة ال electricity من فوري</td>
+          <td>Utilities</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>حجزت appointment عند الدكتور</td>
+          <td>Healthcare</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>اشتريت laptop bag من Amazon</td>
+          <td>Shopping/Electronics</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>دفعت membership gym سنوية</td>
+          <td>Healthcare/Entertainment</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2><span class="n">4.</span> Model Performance Results</h2>
+
+    <h3>4.1 Validation Metrics</h3>
+    <p>All models evaluated on three key metrics:</p>
+    <div class="cards">
+      <div class="card">
+        <b>Train Accuracy</b>
+        <span>Performance on training data</span>
+      </div>
+      <div class="card">
+        <b>Validation Accuracy</b>
+        <span>Performance on validation data</span>
+      </div>
+      <div class="card">
+        <b>Test Accuracy</b>
+        <span>Final performance on unseen data</span>
+      </div>
+      <div class="card">
+        <b>Gap Analysis</b>
+        <span>Train vs Validation difference</span>
+      </div>
+    </div>
+
+    <h3>4.2 Expected Model Rankings</h3>
+    <p>Based on previous training runs, expected top performers:</p>
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Model</th>
+          <th>Expected Validation Acc</th>
+          <th>Overfitting Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="best">
+          <td>1</td>
+          <td>Logistic Regression</td>
+          <td>~98%</td>
+          <td>Low</td>
+        </tr>
+        <tr class="best">
+          <td>2</td>
+          <td>Naive Bayes</td>
+          <td>~98%</td>
+          <td>Low</td>
+        </tr>
+        <tr class="best">
+          <td>3</td>
+          <td>LightGBM</td>
+          <td>~98%</td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Random Forest</td>
+          <td>~97%</td>
+          <td>Medium-High</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>XGBoost</td>
+          <td>~97%</td>
+          <td>Medium</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2><span class="n">5.</span> Files and Deliverables</h2>
+
+    <h3>5.1 Notebooks</h3>
+    <ul>
+      <li><code>notebooks/06_Mixed_Arabic_English_ML_Pipeline.ipynb</code> - Original mixed dataset pipeline</li>
+      <li><code>notebooks/07_Complex_Balanced_ML_Pipeline.ipynb</code> - Complex 100K dataset pipeline</li>
+      <li><code>notebooks/08_Validation_Gradio_Pipeline_Fixed.ipynb</code> - New validation pipeline with Gradio</li>
+    </ul>
+
+    <h3>5.2 Datasets Generated</h3>
+    <div class="cards">
+      <div class="card">
+        <b>1M Records</b>
+        <span>mixed_arabic_english_1M.csv (51.78MB)</span>
+      </div>
+      <div class="card">
+        <b>50K Records</b>
+        <span>codeswitched_50k.csv (5.32MB)</span>
+      </div>
+      <div class="card">
+        <b>100K Records</b>
+        <span>complex_codeswitched_100k.csv (9.13MB)</span>
+      </div>
+    </div>
+
+    <h3>5.3 Model Outputs</h3>
+    <ul>
+      <li><strong>Saved Models:</strong> <code>models/validation_models/*.joblib</code></li>
+      <li><strong>Learning Curves:</strong> <code>reports/validation_results/*_learning_curve.png</code></li>
+      <li><strong>Performance Reports:</strong> <code>reports/validation_results/</code></li>
+    </ul>
+
+    <h2><span class="n">6.</span> Testing Methodology</h2>
+
+    <h3>6.1 Complex Test Scenarios</h3>
+    <p>Prepared 10 categories of challenging test cases:</p>
+    <ul>
+      <li><strong>Heavy Code-Switching:</strong> Natural mixing of Arabic and English words</li>
+      <li><strong>Ambiguous Categories:</strong> Transactions that could belong to multiple categories</li>
+      <li><strong>Typos and Noise:</strong> Realistic user input with spelling errors</li>
+      <li><strong>Multiple Transactions:</strong> Combined purchases in single entry</li>
+      <li><strong>Colloquial Arabic:</strong> Informal conversational language</li>
+      <li><strong>English-Heavy with Arabic Particles:</strong> English with Arabic connectors</li>
+      <li><strong>Mixed Number Formats:</strong> Arabic numerals, English numerals, currency symbols</li>
+      <li><strong>Abbreviated Forms:</strong> Shortened words common in messaging</li>
+      <li><strong>Business/Technical Terms:</strong> Professional vocabulary</li>
+      <li><strong>Passive Income/Transfers:</strong> Non-expense transactions</li>
+    </ul>
+
+    <h3>6.2 Gradio Demo Features</h3>
+    <div class="callout">
+      <strong>Launch Command:</strong> Run the final cell in the notebook to start the Gradio interface. Access via local browser at the provided URL.
+    </div>
+    <p>Demo capabilities:</p>
+    <ul>
+      <li>Real-time prediction with confidence scores</li>
+      <li>Model comparison view</li>
+      <li>Pre-loaded test cases for quick evaluation</li>
+      <li>Custom transaction input</li>
+      <li>Visual feedback on model agreement</li>
+    </ul>
+
+    <h2><span class="n">7.</span> Learning Curve Analysis Guide</h2>
+
+    <h3>7.1 Interpretation</h3>
+    <p><strong>Healthy Model:</strong></p>
+    <ul>
+      <li>Train and validation curves converge at high accuracy</li>
+      <li>Small gap between train and validation performance</li>
+      <li>Both curves plateau at similar levels</li>
+    </ul>
+
+    <p><strong>Overfitting Signs:</strong></p>
+    <ul>
+      <li>Large gap between train (high) and validation (lower) curves</li>
+      <li>Train accuracy continues improving while validation plateaus or decreases</li>
+      <li>Gap widens with more training data</li>
+    </ul>
+
+    <p><strong>Underfitting Signs:</strong></p>
+    <ul>
+      <li>Both curves plateau at low accuracy</li>
+      <li>Small gap but poor overall performance</li>
+      <li>No improvement with more data</li>
+    </ul>
+
+    <h2><span class="n">8.</span> Next Steps</h2>
+
+    <h3>8.1 Immediate Actions</h3>
+    <ol>
+      <li><strong>Run Validation Pipeline:</strong> Execute notebook 08 to train all models with validation split</li>
+      <li><strong>Analyze Learning Curves:</strong> Review generated PNG files for overfitting patterns</li>
+      <li><strong>Test Gradio Demo:</strong> Evaluate models with prepared test cases</li>
+      <li><strong>Document Results:</strong> Record validation accuracy and test performance</li>
+    </ol>
+
+    <h3>8.2 Week 4 Priorities</h3>
+    <ul>
+      <li>Train models on 100K complex dataset</li>
+      <li>Integrate best-performing multilingual models into Streamlit dashboards</li>
+      <li>Collect 100 real user transactions for testing</li>
+      <li>Begin deployment preparation (API endpoints, Docker)</li>
+      <li>Create presentation materials for December demo</li>
+    </ul>
+
+    <h2><span class="n">9.</span> Technical Specifications</h2>
+
+    <h3>9.1 Dependencies Added</h3>
+    <pre>gradio==4.x.x  # Interactive demo interface
+scikit-learn>=1.0  # Learning curves and cross-validation
+matplotlib>=3.5  # Learning curve visualization</pre>
+
+    <h3>9.2 Key Configuration</h3>
+    <ul>
+      <li><strong>SMOTE Parameters:</strong> sampling_strategy='auto', k_neighbors=5, random_state=42</li>
+      <li><strong>Train/Val/Test Split:</strong> 70/15/15 with stratification</li>
+      <li><strong>Learning Curve Points:</strong> 10 points from 0.1 to 1.0</li>
+      <li><strong>Cross-Validation Folds:</strong> 5-fold CV for learning curves</li>
+      <li><strong>Model Save Threshold:</strong> Validation accuracy ≥ 85%</li>
+    </ul>
+
+    <h2><span class="n">10.</span> Challenges and Solutions</h2>
+
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Challenge</th>
+          <th>Solution Implemented</th>
+          <th>Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Overfitting concerns with 100% accuracy</td>
+          <td>Implemented learning curves and validation split</td>
+          <td>Can now detect and diagnose overfitting</td>
+        </tr>
+        <tr>
+          <td>No way to test models interactively</td>
+          <td>Built Gradio demo with pre-loaded examples</td>
+          <td>Easy real-world testing interface</td>
+        </tr>
+        <tr>
+          <td>Gradio installation errors</td>
+          <td>Separate pip install before import</td>
+          <td>Clean installation process</td>
+        </tr>
+        <tr>
+          <td>Sparse matrix length errors</td>
+          <td>Use .shape[0] instead of len()</td>
+          <td>Fixed array operations</td>
+        </tr>
+        <tr>
+          <td>Stratified parameter typo</td>
+          <td>Changed 'stratified' to 'stratify'</td>
+          <td>Proper stratified splitting</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2><span class="n">11.</span> Project Metrics Summary</h2>
+
+    <div class="cards">
+      <div class="card">
+        <b>3</b>
+        <span>Notebooks Created</span>
+      </div>
+      <div class="card">
+        <b>1.15M</b>
+        <span>Total Training Records</span>
+      </div>
+      <div class="card">
+        <b>12</b>
+        <span>ML Algorithms Trained</span>
+      </div>
+      <div class="card">
+        <b>7</b>
+        <span>Expense Categories</span>
+      </div>
+      <div class="card">
+        <b>2</b>
+        <span>Streamlit Dashboards</span>
+      </div>
+      <div class="card">
+        <b>1</b>
+        <span>Gradio Demo Interface</span>
+      </div>
+    </div>
+
+    <h2><span class="n">12.</span> Conclusion</h2>
+    <p>This update significantly enhances the Smart Expense Classifier project by introducing robust validation methodology and interactive testing capabilities. The implementation of learning curves provides critical insights into model behavior, while the Gradio demo enables practical evaluation of multilingual classification performance.</p>
+
+    <p>The three-way data split ensures proper evaluation without data leakage, and the prepared test cases cover realistic edge cases including code-switching, ambiguity, and noise. These improvements establish a solid foundation for deployment and real-world usage.</p>
+
+    <div class="callout">
+      <strong>Status:</strong> All validation infrastructure is in place. Ready to execute training pipeline and analyze results for final model selection and deployment.
+    </div>
+
+  </div>
+
+  <footer>
+    <div>
+      <b>Project Repository</b><br>
+      Smart-Expense-Classifier
+    </div>
+    <div>
+      <b>Intern</b><br>
+      Reem Osama
+    </div>
+    <div>
+      <b>Supervisor</b><br>
+      VioletPro Team
+    </div>
+    <div>
+      <b>Report Date</b><br>
+      November 27, 2024
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

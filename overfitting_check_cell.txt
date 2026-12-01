@@ -1,0 +1,236 @@
+# ============================================================================
+# OVERFITTING DETECTION & VALIDATION
+# ============================================================================
+
+print("\n" + "="*70)
+print("OVERFITTING DETECTION")
+print("="*70)
+
+from sklearn.model_selection import cross_val_score, learning_curve
+
+# Check which models were saved (accuracy >= 90%)
+print(f"\nModels saved: {len(trained_models)}")
+print(f"Model names: {list(trained_models.keys())}\n")
+
+# 1. Train vs Test Accuracy Comparison with Cross-Validation
+overfitting_results = []
+
+for model_name, model_obj in trained_models.items():
+    print(f"\n{model_name}:")
+    print("-" * 70)
+    
+    # Train accuracy
+    train_pred = model_obj.predict(X_train)
+    train_acc = accuracy_score(y_train, train_pred) * 100
+    
+    # Test accuracy
+    test_pred = model_obj.predict(X_test)
+    test_acc = accuracy_score(y_test, test_pred) * 100
+    
+    # 5-fold cross-validation on training set
+    cv_scores = cross_val_score(model_obj, X_train, y_train, cv=5, scoring='accuracy', n_jobs=-1)
+    cv_mean = cv_scores.mean() * 100
+    cv_std = cv_scores.std() * 100
+    
+    print(f"  Train Accuracy:  {train_acc:.2f}%")
+    print(f"  Test Accuracy:   {test_acc:.2f}%")
+    print(f"  CV Mean (5-fold): {cv_mean:.2f}% (±{cv_std:.2f}%)")
+    
+    # Calculate gap
+    gap = train_acc - test_acc
+    
+    # Overfitting analysis
+    if gap > 5:
+        status = "⚠️ OVERFITTING DETECTED"
+        print(f"  {status}: {gap:.2f}% gap between train and test")
+    elif gap < -2:
+        status = "⚠️ UNDERFITTING"
+        print(f"  {status}: Test accuracy {abs(gap):.2f}% higher than train")
+    else:
+        status = "✓ Good Generalization"
+        print(f"  {status} (gap: {gap:.2f}%)")
+    
+    # Check if CV score is similar to test score
+    cv_test_diff = abs(cv_mean - test_acc)
+    if cv_test_diff < 2:
+        print(f"  ✓ CV and Test scores are consistent (diff: {cv_test_diff:.2f}%)")
+    else:
+        print(f"  ⚠️ CV-Test difference: {cv_test_diff:.2f}% (may indicate variance)")
+    
+    overfitting_results.append({
+        'Model': model_name,
+        'Train Acc': train_acc,
+        'Test Acc': test_acc,
+        'CV Mean': cv_mean,
+        'CV Std': cv_std,
+        'Gap': gap,
+        'Status': status
+    })
+
+# Summary table
+print("\n" + "="*70)
+print("OVERFITTING SUMMARY")
+print("="*70)
+overfit_df = pd.DataFrame(overfitting_results)
+print(overfit_df.to_string(index=False))
+
+# 2. Learning Curves for Top 3 Models
+print("\n" + "="*70)
+print("LEARNING CURVES (Top 3 Models)")
+print("="*70)
+
+# Select top 3 by test accuracy
+top_3_models = overfit_df.nlargest(3, 'Test Acc')['Model'].tolist()
+
+for model_name in top_3_models:
+    if model_name in trained_models:
+        print(f"\nGenerating learning curve for {model_name}...")
+        
+        model_obj = trained_models[model_name]
+        
+        # Generate learning curve
+        train_sizes, train_scores, val_scores = learning_curve(
+            model_obj, X_train, y_train,
+            cv=5,
+            n_jobs=-1,
+            train_sizes=np.linspace(0.1, 1.0, 10),
+            scoring='accuracy',
+            random_state=42
+        )
+        
+        # Calculate mean and std
+        train_mean = np.mean(train_scores, axis=1) * 100
+        train_std = np.std(train_scores, axis=1) * 100
+        val_mean = np.mean(val_scores, axis=1) * 100
+        val_std = np.std(val_scores, axis=1) * 100
+        
+        # Plot
+        plt.figure(figsize=(10, 6))
+        
+        plt.plot(train_sizes, train_mean, 'o-', color='navy', label='Training score', linewidth=2)
+        plt.plot(train_sizes, val_mean, 'o-', color='crimson', label='Cross-validation score', linewidth=2)
+        
+        plt.fill_between(train_sizes, train_mean - train_std, train_mean + train_std, 
+                         alpha=0.15, color='navy')
+        plt.fill_between(train_sizes, val_mean - val_std, val_mean + val_std, 
+                         alpha=0.15, color='crimson')
+        
+        plt.xlabel('Training Set Size', fontsize=12)
+        plt.ylabel('Accuracy (%)', fontsize=12)
+        plt.title(f'Learning Curve: {model_name}', fontsize=14, fontweight='bold')
+        plt.legend(loc='best', fontsize=10)
+        plt.grid(True, alpha=0.3)
+        plt.ylim([min(val_mean.min(), train_mean.min()) - 5, 100])
+        
+        plt.tight_layout()
+        plt.savefig(f'../reports/mixed_dataset/figures/learning_curve_{model_name.replace(" ", "_").lower()}.png', 
+                    dpi=300, bbox_inches='tight')
+        plt.show()
+        
+        # Analysis
+        final_train = train_mean[-1]
+        final_val = val_mean[-1]
+        final_gap = final_train - final_val
+        
+        print(f"  Final Training Score: {final_train:.2f}%")
+        print(f"  Final CV Score: {final_val:.2f}%")
+        print(f"  Gap: {final_gap:.2f}%")
+        
+        if final_gap > 5:
+            print(f"  ⚠️ Overfitting detected: {final_gap:.2f}% gap at full training size")
+        elif abs(final_gap) < 2:
+            print(f"  ✓ Well-balanced model (gap: {final_gap:.2f}%)")
+        
+        if final_val > 95:
+            print(f"  ✓ High performance: {final_val:.2f}% CV accuracy")
+
+# 3. Confusion Matrices
+print("\n" + "="*70)
+print("CONFUSION MATRICES (Top 3 Models)")
+print("="*70)
+
+for model_name in top_3_models[:3]:
+    if model_name in trained_models:
+        print(f"\n{model_name}:")
+        
+        model_obj = trained_models[model_name]
+        y_pred = model_obj.predict(X_test)
+        
+        # Confusion matrix
+        cm = confusion_matrix(y_test, y_pred)
+        
+        # Plot
+        plt.figure(figsize=(10, 8))
+        sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', 
+                    xticklabels=le.classes_, yticklabels=le.classes_,
+                    cbar_kws={'label': 'Count'})
+        plt.title(f'Confusion Matrix: {model_name}', fontsize=14, fontweight='bold')
+        plt.ylabel('True Label', fontsize=12)
+        plt.xlabel('Predicted Label', fontsize=12)
+        plt.xticks(rotation=45, ha='right')
+        plt.yticks(rotation=0)
+        
+        plt.tight_layout()
+        plt.savefig(f'../reports/mixed_dataset/figures/confusion_matrix_{model_name.replace(" ", "_").lower()}.png', 
+                    dpi=300, bbox_inches='tight')
+        plt.show()
+        
+        # Analysis
+        diagonal_sum = np.trace(cm)
+        total = np.sum(cm)
+        errors = total - diagonal_sum
+        
+        if diagonal_sum == total:
+            print(f"  ⚠️ Perfect classification ({diagonal_sum}/{total})")
+            print(f"     This may indicate:")
+            print(f"     - Dataset is highly separable")
+            print(f"     - Possible data leakage")
+            print(f"     - Need to test on completely new data")
+        else:
+            error_rate = (errors / total) * 100
+            print(f"  Errors: {errors}/{total} ({error_rate:.2f}%)")
+            print(f"  Correct: {diagonal_sum}/{total} ({(diagonal_sum/total)*100:.2f}%)")
+            
+            # Find most confused classes
+            cm_norm = cm.copy()
+            np.fill_diagonal(cm_norm, 0)
+            if cm_norm.max() > 0:
+                confused_idx = np.unravel_index(cm_norm.argmax(), cm_norm.shape)
+                print(f"  Most confused: {le.classes_[confused_idx[0]]} → {le.classes_[confused_idx[1]]} ({cm_norm[confused_idx]} times)")
+
+# 4. Final Recommendation
+print("\n" + "="*70)
+print("OVERFITTING ANALYSIS CONCLUSION")
+print("="*70)
+
+perfect_count = sum(1 for r in overfitting_results if r['Test Acc'] == 100.0)
+high_gap_count = sum(1 for r in overfitting_results if r['Gap'] > 5)
+
+if perfect_count == len(trained_models):
+    print("\n⚠️ ALL MODELS ACHIEVED 100% ACCURACY")
+    print("\nPossible reasons:")
+    print("  1. Dataset is highly separable (good news)")
+    print("  2. Balanced classes made the problem easier")
+    print("  3. TF-IDF features are very discriminative")
+    print("  4. Code-switched patterns are distinct per category")
+    print("\nRecommendations:")
+    print("  ✓ Test on completely new data (not from same generation)")
+    print("  ✓ Check if real-world transactions perform similarly")
+    print("  ✓ Consider adding noise or more variation to training data")
+    print("  ✓ Validate with real user transactions")
+elif high_gap_count > 0:
+    print(f"\n⚠️ {high_gap_count} model(s) show overfitting (>5% gap)")
+    print("\nRecommendations:")
+    print("  - Use regularization (L1/L2)")
+    print("  - Reduce model complexity")
+    print("  - Increase training data")
+    print("  - Apply early stopping")
+else:
+    print("\n✓ Models show good generalization")
+    print("\nAll models have acceptable train-test gaps (<5%)")
+    print("Cross-validation scores are consistent")
+    print("Models are ready for deployment")
+
+print("\n" + "="*70)
+print("Analysis complete! Check the generated plots.")
+print("="*70)

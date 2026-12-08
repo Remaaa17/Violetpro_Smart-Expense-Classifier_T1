@@ -1,329 +1,482 @@
 {
-	"info": {
-		"name": "Smart Expense Classifier API",
-		"description": "Complete API collection for testing Smart Expense Classifier with English, Arabic, and code-switched text",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-	},
-	"item": [
-		{
-			"name": "Health & Info",
-			"item": [
-				{
-					"name": "Health Check",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8000/api/v1/health",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "health"]
-						}
-					}
-				},
-				{
-					"name": "Get Categories",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8000/api/v1/categories",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "categories"]
-						}
-					}
-				},
-				{
-					"name": "Get Models Info",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8000/api/v1/models",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "models"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Single Predictions",
-			"item": [
-				{
-					"name": "Default Prediction",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"bought coffee for 50 riyals\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict"]
-						}
-					}
-				},
-				{
-					"name": "English Prediction",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"paid 50 dollars for taxi\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict/english",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict", "english"]
-						}
-					}
-				},
-				{
-					"name": "Arabic Prediction",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json; charset=utf-8"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"دفعت 100 ريال في مطعم\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict/arabic",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict", "arabic"]
-						}
-					}
-				},
-				{
-					"name": "Mixed Language Prediction",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json; charset=utf-8"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"دفعت فلوس في McDonald's\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict/mixed",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict", "mixed"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Batch Predictions",
-			"item": [
-				{
-					"name": "Batch Predict",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json; charset=utf-8"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"transactions\": [\n    {\"id\": \"txn_001\", \"text\": \"bought coffee\"},\n    {\"id\": \"txn_002\", \"text\": \"دفعت taxi\"},\n    {\"id\": \"txn_003\", \"text\": \"paid electricity bill\"},\n    {\"id\": \"txn_004\", \"text\": \"watched movie\"},\n    {\"id\": \"txn_005\", \"text\": \"اشتريت groceries\"}\n  ],\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict/batch",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict", "batch"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Spelling Correction",
-			"item": [
-				{
-					"name": "With Spelling Correction",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"bought coffe at starbcks\",\n  \"enable_spelling_correction\": true\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Test Examples",
-			"item": [
-				{
-					"name": "Food & Dining - English",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"paid 25 riyals at McDonald's\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict"]
-						}
-					}
-				},
-				{
-					"name": "Transportation - Arabic",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json; charset=utf-8"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"دفعت 50 ريال تاكسي\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict"]
-						}
-					}
-				},
-				{
-					"name": "Shopping - Mixed",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json; charset=utf-8"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"اشتريت clothes من Zara\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict"]
-						}
-					}
-				},
-				{
-					"name": "Utilities - English",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"paid electricity bill 300 riyals\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict"]
-						}
-					}
-				},
-				{
-					"name": "Entertainment - English",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"text\": \"watched movie at cinema\",\n  \"enable_spelling_correction\": false\n}"
-						},
-						"url": {
-							"raw": "http://localhost:8000/api/v1/predict",
-							"protocol": "http",
-							"host": ["localhost"],
-							"port": "8000",
-							"path": ["api", "v1", "predict"]
-						}
-					}
-				}
-			]
-		}
-	]
+  "info": {
+    "name": "Smart Expense Classifier API",
+    "description": "Complete API collection for testing Smart Expense Classifier with English, Arabic, and code-switched text",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "categories"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Models Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/models",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "models"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Single Predictions",
+      "item": [
+        {
+          "name": "Default Prediction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"bought coffee for 50 riyals\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict"
+              ]
+            }
+          }
+        },
+        {
+          "name": "English Prediction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"paid 50 dollars for taxi\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict/english",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict",
+                "english"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Arabic Prediction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"دفعت 100 ريال في مطعم\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict/arabic",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict",
+                "arabic"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mixed Language Prediction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"دفعت فلوس في McDonald's\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict/mixed",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict",
+                "mixed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Batch Predictions",
+      "item": [
+        {
+          "name": "Batch Predict",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactions\": [\n    {\"id\": \"txn_001\", \"text\": \"bought coffee\"},\n    {\"id\": \"txn_002\", \"text\": \"دفعت taxi\"},\n    {\"id\": \"txn_003\", \"text\": \"paid electricity bill\"},\n    {\"id\": \"txn_004\", \"text\": \"watched movie\"},\n    {\"id\": \"txn_005\", \"text\": \"اشتريت groceries\"}\n  ],\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict/batch",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict",
+                "batch"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spelling Correction",
+      "item": [
+        {
+          "name": "With Spelling Correction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"bought coffe at starbcks\",\n  \"enable_spelling_correction\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Examples",
+      "item": [
+        {
+          "name": "Food & Dining - English",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"paid 25 riyals at McDonald's\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Transportation - Arabic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"دفعت 50 ريال تاكسي\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Shopping - Mixed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"اشتريت clothes من Zara\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Utilities - English",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"paid electricity bill 300 riyals\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Entertainment - English",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"watched movie at cinema\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_KEY",
+      "value": "Kic0s82g5tYObWueoPCr4qf9TSZGH1vjMJLA3yXd"
+    }
+  ]
 }

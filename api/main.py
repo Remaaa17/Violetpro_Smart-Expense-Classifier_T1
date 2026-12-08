@@ -9,11 +9,13 @@ from pathlib import Path
 # Add parent directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from fastapi import FastAPI, HTTPException, Request, status
+from fastapi import FastAPI, HTTPException, Request, status, Depends, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.security import APIKeyHeader
 from contextlib import asynccontextmanager
 import time
+import secrets as _secrets
 from datetime import datetime
 
 from api.config import settings
@@ -113,6 +115,25 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# API Key security - protect all endpoints
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+async def require_api_key(api_key: str = Security(api_key_header)):
+    """
+    Require X-API-Key header when APP_API_KEY / API_KEYS is configured.
+    If no keys are configured, the API runs open (local development).
+    """
+    if not settings.API_KEYS:
+        return None
+    if not api_key or api_key not in settings.API_KEYS:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing API key. Send it as X-API-Key header."
+        )
+    return api_key
 
 
 # Request timing middleware
@@ -250,28 +271,28 @@ async def _predict_with_pipeline(request: PredictRequest, model_name: str = "def
 
 
 # API 1: Default prediction (current model)
-@app.post("/api/v1/predict", response_model=PredictResponse, tags=["Prediction"])
+@app.post("/api/v1/predict", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict(request: PredictRequest):
     """Default prediction - uses current best model"""
     return await _predict_with_pipeline(request, "default")
 
 
 # API 2: English-optimized
-@app.post("/api/v1/predict/english", response_model=PredictResponse, tags=["Prediction"])
+@app.post("/api/v1/predict/english", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict_english(request: PredictRequest):
     """Optimized for English text (99.8% accuracy on English)"""
     return await _predict_with_pipeline(request, "english")
 
 
 # API 3: Arabic-optimized  
-@app.post("/api/v1/predict/arabic", response_model=PredictResponse, tags=["Prediction"])
+@app.post("/api/v1/predict/arabic", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict_arabic(request: PredictRequest):
     """Optimized for Arabic text (92% accuracy on Arabic)"""
     return await _predict_with_pipeline(request, "arabic")
 
 
 # API 4: Code-switching optimized
-@app.post("/api/v1/predict/mixed", response_model=PredictResponse, tags=["Prediction"])
+@app.post("/api/v1/predict/mixed", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict_mixed(request: PredictRequest):
     """Optimized for mixed Arabic-English text (99.7% accuracy)"""
     return await _predict_with_pipeline(request, "mixed")
@@ -282,6 +303,7 @@ async def predict_mixed(request: PredictRequest):
     "/api/v1/predict/batch",
     response_model=BatchPredictResponse,
     tags=["Prediction"],
+    dependencies=[Depends(require_api_key)],
     summary="Classify multiple transactions",
     description="Classify multiple transactions in a single request (max 100)"
 )

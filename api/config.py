@@ -6,6 +6,13 @@ import os
 from typing import Optional
 from pathlib import Path
 
+# Load .env before reading environment variables
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).parent.parent / ".env")
+except ImportError:
+    pass  # dotenv optional; env vars must be set externally
+
 class Settings:
     """Application settings"""
     

@@ -1,0 +1,39 @@
+==========================================================================================
+MODEL BENCHMARK - 3 KEY MODELS
+==========================================================================================
+
+Model         : English - Linear SVM
+Reported Acc  : 98%
+File size     : 105.7 KB
+Response time : avg 1.791 ms  |  min 1.218 ms  |  max 5.603 ms  (100 reps)
+Training time : 91.5 s  (from complex_cs report) / 1.5 min (full_dataset report)
+Created by    : 08_Validation_Gradio_Pipeline_Fixed.ipynb
+Trained on    : codeswitched validation split
+
+Model         : Arabic - Logistic Regression
+Reported Acc  : 96%
+File size     : 177.9 KB
+Response time : avg 3.478 ms  |  min 1.628 ms  |  max 67.882 ms  (100 reps)
+Training time : not recorded in reports (run via train_arabic_pipeline.py ~Nov 16 2026)
+Created by    : 02_Arabic_ML_Pipeline.ipynb / train_arabic_pipeline.py
+Trained on    : arabic_only_transactions.csv (8k train)
+
+Model         : Mixed - Naive Bayes
+Reported Acc  : 82-83%
+File size     : 99.9 KB
+Response time : avg 2.035 ms  |  min 1.287 ms  |  max 10.672 ms  (100 reps)
+Training time : 0.12 s (from complex_cs model_comparison.csv)
+Created by    : scripts/train_complex_codeswitched_models.py
+Trained on    : complex_codeswitched_100k.csv (SMOTE balanced to 138k)
+
+==========================================================================================
+SUMMARY TABLE
+==========================================================================================
+Model                               Acc  Size KB   Avg ms Train time
+------------------------------------------------------------------------------------------
+English - Linear SVM                98%    105.7    1.892 91.5 s
+Arabic - Logistic Regression        96%    177.9    2.691 not recorded in reports
+Mixed - Naive Bayes              82-83%     99.9    1.881 0.12 s
+==========================================================================================
+
+Saved: C:\Users\Cairo Lap\violetpro_Internship\Smart-Expense-Classifier\reports\BENCHMARK_3MODELS.csv

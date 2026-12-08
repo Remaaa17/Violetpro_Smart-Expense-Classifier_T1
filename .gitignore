@@ -2,8 +2,6 @@
 data/huggingface_full_dataset.csv
 data/raw/huggingface_full_dataset.csv
 
-# Exclude src folder
-src/
 
 # Python
 __pycache__/
@@ -65,3 +63,7 @@ desktop.ini
 # data/*.csv
 # !data/*sample*.csv
 # !data/*10k*.csv
+
+# Exceed GitHub 100MB limit - worst-performing models (see MODEL_AUDIT_REPORT.md)
+models/backup_filtered/full_dataset_voting_classifier.joblib
+models/backup_filtered/full_dataset_soft_voting_classifier.joblib

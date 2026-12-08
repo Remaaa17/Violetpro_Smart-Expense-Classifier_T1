@@ -315,7 +315,10 @@
 
       <!-- query input -->
       <div class="form-row">
-        <label>Transaction Text</label>
+        <label style="display:flex; justify-content:space-between; align-items:center;">
+          Transaction Text
+          <span id="randomBtn" onclick="randomText()" style="color:#a78bfa; font-size:11px; cursor:pointer; font-weight:600; letter-spacing:.3px; padding:3px 10px; border:1px solid #3b3550; border-radius:4px; background:#1e1a2e; transition:all .15s;" onmouseover="this.style.borderColor='#a78bfa'" onmouseout="this.style.borderColor='#3b3550'">Random</span>
+        </label>
         <textarea id="queryText" placeholder="Type a transaction in English, Arabic, or mixed..."></textarea>
       </div>
 
@@ -584,6 +587,66 @@
   document.getElementById('queryText').addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.ctrlKey) sendRequest();
   });
+
+  // ── random text generation ──
+  const randomPool = [
+    // English
+    { text: 'paid for coffee at Starbucks',              lang: 'EN' },
+    { text: 'bought lunch at a restaurant downtown',     lang: 'EN' },
+    { text: 'took an Uber ride to the airport',          lang: 'EN' },
+    { text: 'paid the electricity bill online',          lang: 'EN' },
+    { text: 'purchased new shoes from Nike store',       lang: 'EN' },
+    { text: 'watched a movie at the cinema',             lang: 'EN' },
+    { text: 'bought medicine from the pharmacy',         lang: 'EN' },
+    { text: 'received monthly salary payment',           lang: 'EN' },
+    { text: 'paid the internet subscription fee',        lang: 'EN' },
+    { text: 'donated to a local charity',                lang: 'EN' },
+    { text: 'grocery shopping at the supermarket',       lang: 'EN' },
+    { text: 'booked a taxi to the train station',        lang: 'EN' },
+    { text: 'paid the water bill this month',            lang: 'EN' },
+    { text: 'bought a concert ticket online',            lang: 'EN' },
+    { text: 'visited the doctor and paid consultation',  lang: 'EN' },
+    // Arabic
+    { text: 'دفعت فاتورة الكهرباء هذا الشهر',           lang: 'AR' },
+    { text: 'اشتريت قهوة من المقهى',                    lang: 'AR' },
+    { text: 'ركبت تاكسي الى المطار',                    lang: 'AR' },
+    { text: 'اشتريت ملابس جديدة من المول',              lang: 'AR' },
+    { text: 'دفعت فاتورة الماء الشهرية',                lang: 'AR' },
+    { text: 'اشتريت ادوية من الصيدلية',                 lang: 'AR' },
+    { text: 'استلمت الراتب الشهري',                     lang: 'AR' },
+    { text: 'تصدقت على الجمعية الخيرية',                lang: 'AR' },
+    { text: 'شاهدت فيلم في السينما',                    lang: 'AR' },
+    { text: 'دفعت اشتراك الانترنت',                     lang: 'AR' },
+    { text: 'زارة الطبيب ودفعت الكشف',                  lang: 'AR' },
+    { text: 'اشتريت الخضروات من السوق',                 lang: 'AR' },
+    // Mixed
+    { text: "دفعت فلوس في McDonald's",                  lang: 'MIX' },
+    { text: 'اشتريت coffee من Starbucks',               lang: 'MIX' },
+    { text: 'paid 200 ريال for shopping',               lang: 'MIX' },
+    { text: 'took uber الى المطار',                     lang: 'MIX' },
+    { text: 'اشتريت clothes من Zara',                   lang: 'MIX' },
+    { text: 'paid فاتورة الكهرباء online',              lang: 'MIX' },
+    { text: 'bought ادوية من pharmacy',                 lang: 'MIX' },
+    { text: 'دفعت taxi fare للداون تاون',               lang: 'MIX' },
+    { text: 'received salary وحولت فلوس',               lang: 'MIX' },
+    { text: 'اشتريت new phone من المتجر',               lang: 'MIX' },
+    { text: 'watched فيلم في cinema مع friends',        lang: 'MIX' },
+    { text: 'donated للجمعية الخيرية online',           lang: 'MIX' },
+  ];
+
+  let lastRandom = -1;
+
+  function randomText() {
+    let idx;
+    do { idx = Math.floor(Math.random() * randomPool.length); } while (idx === lastRandom);
+    lastRandom = idx;
+    const item = randomPool[idx];
+    const ta = document.getElementById('queryText');
+    ta.value = item.text;
+    // flash the textarea border to signal change
+    ta.style.borderColor = '#a78bfa';
+    setTimeout(() => { ta.style.borderColor = ''; }, 600);
+  }
 </script>
 
 </body>

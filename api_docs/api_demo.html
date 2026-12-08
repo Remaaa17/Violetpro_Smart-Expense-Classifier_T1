@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Expense Classifier — API Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f1117;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  /* ── header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #a78bfa;
+    letter-spacing: .5px;
+  }
+  .header p {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  /* ── model info bar ── */
+  .model-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .model-pill {
+    background: #1e1a2e;
+    border: 1px solid #3b3550;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #c4b5fd;
+  }
+  .model-pill span { color: #a78bfa; font-weight: 700; }
+
+  /* ── layout ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  @media (max-width: 750px) { .layout { grid-template-columns: 1fr; } }
+
+  /* ── panels ── */
+  .panel {
+    background: #161b27;
+    border: 1px solid #2d2d3d;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #2d2d3d;
+    padding-bottom: 10px;
+  }
+
+  /* ── form elements ── */
+  label { font-size: 12px; color: #9ca3af; display: block; margin-bottom: 5px; }
+
+  textarea, select, input[type="text"] {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #2d2d3d;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  textarea:focus, select:focus, input:focus { border-color: #a78bfa; }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { margin-bottom: 14px; }
+
+  /* endpoint tabs */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #2d2d3d;
+    background: #0f1117;
+    color: #6b7280;
+    transition: all .15s;
+  }
+  .tab:hover { border-color: #a78bfa; color: #c4b5fd; }
+  .tab.active { background: #1e1a2e; border-color: #a78bfa; color: #a78bfa; }
+
+  /* send button */
+  .btn-send {
+    width: 100%;
+    padding: 12px;
+    background: #a78bfa;
+    color: #0f1117;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+    margin-top: 4px;
+  }
+  .btn-send:hover { background: #c4b5fd; }
+  .btn-send:disabled { background: #3b3550; color: #6b7280; cursor: not-allowed; }
+
+  /* quick examples */
+  .examples { display: flex; flex-direction: column; gap: 6px; }
+  .ex-btn {
+    background: #0f1117;
+    border: 1px solid #2d2d3d;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #9ca3af;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ex-btn:hover { border-color: #a78bfa; color: #e0e0e0; }
+  .ex-lang {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .lang-en  { background: #1e3a5f; color: #60a5fa; }
+  .lang-ar  { background: #1a3a2a; color: #34d399; }
+  .lang-mix { background: #3b2a1f; color: #fb923c; }
+
+  /* ── results panel ── */
+  .result-empty {
+    color: #4b5563;
+    font-size: 13px;
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  .result-category {
+    font-size: 22px;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 4px;
+  }
+  .result-confidence {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 20px;
+  }
+
+  /* confidence bar */
+  .bar-wrap { margin-bottom: 16px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+  .bar-track { background: #2d2d3d; border-radius: 4px; height: 6px; overflow: hidden; }
+  .bar-fill  { height: 100%; border-radius: 4px; background: #a78bfa; transition: width .4s ease; }
+
+  /* meta pills */
+  .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .meta-pill {
+    background: #1e1a2e;
+    border: 1px solid #3b3550;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #9ca3af;
+  }
+  .meta-pill b { color: #c4b5fd; }
+
+  /* top 3 */
+  .top3-title { font-size: 11px; color: #6b7280; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .top3-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .top3-name { width: 160px; color: #9ca3af; flex-shrink: 0; }
+  .top3-track { flex: 1; background: #2d2d3d; border-radius: 3px; height: 4px; }
+  .top3-bar   { height: 100%; border-radius: 3px; }
+  .top3-pct   { width: 42px; text-align: right; color: #6b7280; font-size: 11px; }
+
+  /* timing table */
+  .timing-title { font-size: 11px; color: #6b7280; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .timing-grid  { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .timing-cell  { background: #0f1117; border: 1px solid #2d2d3d; border-radius: 6px; padding: 8px 10px; text-align: center; }
+  .timing-val   { font-size: 16px; font-weight: 700; color: #c4b5fd; }
+  .timing-lbl   { font-size: 10px; color: #4b5563; margin-top: 2px; }
+
+  /* error */
+  .result-error { color: #f87171; font-size: 13px; padding: 20px 0; }
+
+  /* spinner */
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid #3b3550;
+    border-top-color: #a78bfa;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    margin: 40px auto;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* raw response toggle */
+  .raw-toggle {
+    font-size: 11px;
+    color: #4b5563;
+    cursor: pointer;
+    margin-top: 16px;
+    text-align: right;
+  }
+  .raw-toggle:hover { color: #6b7280; }
+  .raw-box {
+    background: #0f1117;
+    border: 1px solid #2d2d3d;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 8px;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+  }
+
+  /* status dot */
+  .status-row { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 24px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #374151; }
+  .dot.green { background: #10b981; box-shadow: 0 0 6px #10b981; }
+  .dot.red   { background: #ef4444; }
+  .status-text { font-size: 12px; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Smart Expense Classifier</h1>
+  <p>API Demo — Arabic, English, and Code-Switched Transaction Classification</p>
+</div>
+
+<!-- model info -->
+<div class="model-bar">
+  <div class="model-pill">Universal Model: <span>Logistic Regression</span></div>
+  <div class="model-pill">Reported Accuracy: <span>97.2%</span></div>
+  <div class="model-pill">English: <span>93.3%</span></div>
+  <div class="model-pill">Arabic: <span>46.7%</span></div>
+  <div class="model-pill">Mixed: <span>80%</span></div>
+  <div class="model-pill">Inference: <span>~1.5 ms</span></div>
+  <div class="model-pill">Size: <span>105.8 KB</span></div>
+</div>
+
+<!-- api status -->
+<div class="status-row">
+  <div class="dot" id="statusDot"></div>
+  <div class="status-text" id="statusText">Checking API...</div>
+</div>
+
+<div class="layout">
+
+  <!-- LEFT: input -->
+  <div>
+    <div class="panel">
+      <div class="panel-title">Request</div>
+
+      <!-- endpoint tabs -->
+      <div class="form-row">
+        <label>Endpoint</label>
+        <div class="tabs">
+          <div class="tab active" data-ep="predict">Default</div>
+          <div class="tab" data-ep="predict/english">English</div>
+          <div class="tab" data-ep="predict/arabic">Arabic</div>
+          <div class="tab" data-ep="predict/mixed">Mixed</div>
+        </div>
+      </div>
+
+      <!-- api key -->
+      <div class="form-row">
+        <label>API Key</label>
+        <input type="text" id="apiKey" value="Kic0s82g5tYObWueoPCr4qf9TSZGH1vjMJLA3yXd">
+      </div>
+
+      <!-- query input -->
+      <div class="form-row">
+        <label>Transaction Text</label>
+        <textarea id="queryText" placeholder="Type a transaction in English, Arabic, or mixed..."></textarea>
+      </div>
+
+      <!-- spelling correction toggle -->
+      <div class="form-row" style="display:flex; align-items:center; gap:10px;">
+        <input type="checkbox" id="spellingToggle" style="width:auto; accent-color:#a78bfa;">
+        <label for="spellingToggle" style="margin:0; cursor:pointer;">Enable spelling correction (Groq AI)</label>
+      </div>
+
+      <button class="btn-send" id="sendBtn" onclick="sendRequest()">Send Request</button>
+    </div>
+
+    <!-- quick examples -->
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">Quick Examples</div>
+      <div class="examples">
+        <div class="ex-btn" onclick="setExample('paid for coffee at Starbucks')">
+          paid for coffee at Starbucks
+          <span class="ex-lang lang-en">EN</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('took uber ride to the airport')">
+          took uber ride to the airport
+          <span class="ex-lang lang-en">EN</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('paid electricity bill online')">
+          paid electricity bill online
+          <span class="ex-lang lang-en">EN</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('watched movie at cinema')">
+          watched movie at cinema
+          <span class="ex-lang lang-en">EN</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('دفعت فاتورة الكهرباء')">
+          دفعت فاتورة الكهرباء
+          <span class="ex-lang lang-ar">AR</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('اشتريت ملابس من المتجر')">
+          اشتريت ملابس من المتجر
+          <span class="ex-lang lang-ar">AR</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('دفعت 100 ريال في مطعم')">
+          دفعت 100 ريال في مطعم
+          <span class="ex-lang lang-ar">AR</span>
+        </div>
+        <div class="ex-btn" onclick="setExample(&quot;دفعت فلوس في McDonald's&quot;)">
+          دفعت فلوس في McDonald's
+          <span class="ex-lang lang-mix">MIX</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('اشتريت coffee من Starbucks')">
+          اشتريت coffee من Starbucks
+          <span class="ex-lang lang-mix">MIX</span>
+        </div>
+        <div class="ex-btn" onclick="setExample('paid 200 ريال for shopping')">
+          paid 200 ريال for shopping
+          <span class="ex-lang lang-mix">MIX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: result -->
+  <div>
+    <div class="panel" style="min-height: 400px;">
+      <div class="panel-title">Response</div>
+      <div id="resultArea">
+        <div class="result-empty">Send a request to see the classification result</div>
+      </div>
+    </div>
+
+    <!-- endpoint reference -->
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">Endpoint Reference</div>
+      <div style="font-size:12px; color:#6b7280; line-height:2;">
+        <div style="display:grid; grid-template-columns:auto 1fr; gap:4px 16px;">
+          <span style="color:#a78bfa; font-family:monospace;">POST</span><span>/api/v1/predict</span>
+          <span style="color:#a78bfa; font-family:monospace;">POST</span><span>/api/v1/predict/english</span>
+          <span style="color:#a78bfa; font-family:monospace;">POST</span><span>/api/v1/predict/arabic</span>
+          <span style="color:#a78bfa; font-family:monospace;">POST</span><span>/api/v1/predict/mixed</span>
+          <span style="color:#34d399; font-family:monospace;">POST</span><span>/api/v1/predict/batch</span>
+          <span style="color:#34d399; font-family:monospace;">GET</span><span>/api/v1/health</span>
+          <span style="color:#34d399; font-family:monospace;">GET</span><span>/api/v1/categories</span>
+          <span style="color:#34d399; font-family:monospace;">GET</span><span>/docs</span>
+        </div>
+        <div style="margin-top:12px; padding:8px 10px; background:#0f1117; border-radius:6px; border:1px solid #2d2d3d;">
+          Header: <span style="font-family:monospace; color:#c4b5fd;">X-API-Key: &lt;your_key&gt;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const BASE = 'http://localhost:8000';
+  let activeEndpoint = 'predict';
+
+  // tab switching
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      activeEndpoint = t.dataset.ep;
+    });
+  });
+
+  // health check on load
+  async function checkHealth() {
+    const dot  = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    try {
+      const r = await fetch(`${BASE}/api/v1/health`);
+      if (r.ok) {
+        const d = await r.json();
+        dot.classList.add('green');
+        text.textContent = `API running — uptime ${Math.round(d.uptime_seconds)}s — ${d.total_requests} requests served`;
+      } else {
+        dot.classList.add('red');
+        text.textContent = 'API returned an error';
+      }
+    } catch {
+      dot.classList.add('red');
+      text.textContent = 'API offline — start with: python api_docs/start_api.py';
+    }
+  }
+  checkHealth();
+
+  // set example text
+  function setExample(text) {
+    document.getElementById('queryText').value = text;
+  }
+
+  // category colors
+  const catColors = {
+    'Food & Dining':            '#f59e0b',
+    'Transportation':           '#3b82f6',
+    'Shopping & Retail':        '#ec4899',
+    'Utilities & Services':     '#10b981',
+    'Entertainment & Recreation':'#8b5cf6',
+    'Healthcare & Medical':     '#ef4444',
+    'Income':                   '#06b6d4',
+    'Charity & Donations':      '#f97316',
+  };
+
+  function categoryColor(cat) {
+    return catColors[cat] || '#a78bfa';
+  }
+
+  async function sendRequest() {
+    const text    = document.getElementById('queryText').value.trim();
+    const apiKey  = document.getElementById('apiKey').value.trim();
+    const spelling = document.getElementById('spellingToggle').checked;
+    const btn     = document.getElementById('sendBtn');
+    const area    = document.getElementById('resultArea');
+
+    if (!text) {
+      area.innerHTML = '<div class="result-error">Please enter a transaction text.</div>';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    area.innerHTML = '<div class="spinner"></div>';
+
+    try {
+      const resp = await fetch(`${BASE}/api/v1/${activeEndpoint}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-API-Key': apiKey
+        },
+        body: JSON.stringify({ text, enable_spelling_correction: spelling })
+      });
+
+      const json = await resp.json();
+
+      if (resp.status === 401) {
+        area.innerHTML = `<div class="result-error">401 Unauthorized — check your API key.</div>`;
+        return;
+      }
+
+      if (!json.success || !json.data) {
+        area.innerHTML = `<div class="result-error">Error: ${json.error || 'Unknown error'}</div>`;
+        return;
+      }
+
+      const d   = json.data;
+      const col = categoryColor(d.category);
+      const pct = (d.confidence * 100).toFixed(1);
+
+      // top 3 bars
+      const top3html = d.top_3_predictions.map((p, i) => {
+        const c   = categoryColor(p.category);
+        const pct = (p.confidence * 100).toFixed(1);
+        const w   = Math.max(parseFloat(pct), 0.5);
+        return `
+          <div class="top3-item">
+            <div class="top3-name">${p.category}</div>
+            <div class="top3-track"><div class="top3-bar" style="width:${w}%;background:${c};"></div></div>
+            <div class="top3-pct">${pct}%</div>
+          </div>`;
+      }).join('');
+
+      // layer times
+      const lt = d.layer_times || {};
+      const timingHtml = Object.entries(lt).map(([k,v]) => `
+        <div class="timing-cell">
+          <div class="timing-val">${v.toFixed(2)}</div>
+          <div class="timing-lbl">${k.replace(/_/g,' ')}</div>
+        </div>`).join('');
+
+      // corrected text notice
+      const corrected = (d.corrected_text && d.corrected_text !== d.original_text)
+        ? `<div style="font-size:11px;color:#fbbf24;margin-bottom:14px;">
+             Corrected: <span style="font-family:monospace;">${d.corrected_text}</span>
+           </div>` : '';
+
+      area.innerHTML = `
+        <div class="result-category" style="color:${col}">${d.category}</div>
+        <div class="result-confidence">${pct}% confidence</div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>Confidence</span><span>${pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div>
+        </div>
+
+        <div class="meta-row">
+          <div class="meta-pill">Language: <b>${d.language}</b></div>
+          <div class="meta-pill">Total: <b>${d.processing_time_ms.toFixed(2)} ms</b></div>
+          <div class="meta-pill">Model: <b>${d.model_used}</b></div>
+          <div class="meta-pill">Endpoint: <b>/api/v1/${activeEndpoint}</b></div>
+        </div>
+
+        ${corrected}
+
+        <div class="top3-title">Top 3 Predictions</div>
+        ${top3html}
+
+        <div class="timing-title">Layer Timing (ms)</div>
+        <div class="timing-grid">${timingHtml}</div>
+
+        <div class="raw-toggle" onclick="toggleRaw()">show raw response</div>
+        <pre class="raw-box" id="rawBox">${JSON.stringify(json, null, 2)}</pre>
+      `;
+
+    } catch (err) {
+      area.innerHTML = `<div class="result-error">Could not connect to API at ${BASE}.<br><br>Start the server: <span style="font-family:monospace;color:#c4b5fd;">python api_docs/start_api.py</span></div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Request';
+    }
+  }
+
+  function toggleRaw() {
+    const box = document.getElementById('rawBox');
+    const tog = document.querySelector('.raw-toggle');
+    if (box.style.display === 'block') {
+      box.style.display = 'none';
+      tog.textContent = 'show raw response';
+    } else {
+      box.style.display = 'block';
+      tog.textContent = 'hide raw response';
+    }
+  }
+
+  // allow Enter key (Ctrl+Enter) to send
+  document.getElementById('queryText').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.ctrlKey) sendRequest();
+  });
+</script>
+
+</body>
+</html>

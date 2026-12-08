@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>API Deployment Flow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e0e0e0; padding: 30px; }
+  h1 { text-align: center; color: #a78bfa; font-size: 22px; margin-bottom: 6px; }
+  h2 { text-align: center; color: #6b7280; font-size: 13px; font-weight: 400; margin-bottom: 30px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; gap: 0; align-items: start; }
+
+  /* ── column headers ── */
+  .col-header {
+    text-align: center; padding: 10px 6px; border-radius: 8px 8px 0 0;
+    font-size: 13px; font-weight: 700; letter-spacing: .5px;
+  }
+  .h-local  { background: #1e3a5f; color: #60a5fa; }
+  .h-hf     { background: #1a3a2a; color: #34d399; }
+  .h-fly    { background: #3b1f1f; color: #f87171; }
+  .h-arrow  { background: transparent; }
+
+  /* ── cards ── */
+  .col { display: flex; flex-direction: column; gap: 0; }
+  .card {
+    border-radius: 8px; padding: 12px 14px; font-size: 12px; line-height: 1.6;
+    position: relative;
+  }
+  .card-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .card-sub   { color: #9ca3af; font-size: 11px; }
+  .card-code  { background: #1e1e2e; border-radius: 4px; padding: 4px 8px; font-family: monospace; font-size: 11px; margin-top: 6px; color: #c4b5fd; }
+  .card-badge { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 10px; font-weight: 700; margin-top: 5px; }
+
+  /* local colours */
+  .local .card  { background: #172a45; border-left: 3px solid #3b82f6; }
+  .local .card-title { color: #60a5fa; }
+
+  /* hf colours */
+  .hf .card     { background: #0f2a1e; border-left: 3px solid #10b981; }
+  .hf .card-title { color: #34d399; }
+
+  /* fly colours */
+  .fly .card    { background: #2a0f0f; border-left: 3px solid #ef4444; }
+  .fly .card-title { color: #f87171; }
+
+  /* shared pipeline cards */
+  .shared .card { background: #1e1a2e; border-left: 3px solid #a78bfa; }
+  .shared .card-title { color: #c4b5fd; }
+
+  /* connector between cards in same column */
+  .vconnect {
+    width: 2px; height: 20px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    color: #4b5563; font-size: 16px;
+  }
+  .vconnect-local { color: #3b82f6; }
+  .vconnect-hf    { color: #10b981; }
+  .vconnect-fly   { color: #ef4444; }
+  .vconnect-shared{ color: #a78bfa; }
+
+  /* horizontal arrow columns */
+  .arrow-col {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start;
+    padding-top: 48px; gap: 0;
+  }
+  .arrow-h { font-size: 22px; color: #4b5563; line-height: 1; }
+  .arrow-label { font-size: 9px; color: #6b7280; text-align: center; margin-top: 2px; }
+
+  /* ── request flow section ── */
+  .section-title {
+    text-align: center; margin: 36px 0 16px;
+    font-size: 15px; font-weight: 700; color: #a78bfa;
+    border-top: 1px solid #2d2d3d; padding-top: 24px;
+  }
+
+  .pipeline {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    max-width: 620px; margin: 0 auto;
+  }
+  .p-card {
+    width: 100%; border-radius: 8px; padding: 12px 18px;
+    display: flex; align-items: flex-start; gap: 14px;
+    background: #1e1a2e; border-left: 4px solid #a78bfa;
+  }
+  .p-num {
+    background: #a78bfa; color: #0f1117; border-radius: 50%;
+    width: 24px; height: 24px; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;
+  }
+  .p-body { flex: 1; }
+  .p-title { font-weight: 700; font-size: 13px; color: #c4b5fd; }
+  .p-desc  { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+  .p-file  { font-size: 10px; color: #6b7280; font-family: monospace; margin-top: 3px; }
+  .p-arrow { font-size: 20px; color: #4b5563; margin: 2px 0; }
+
+  /* ── comparison table ── */
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 12px; }
+  th { background: #1e1a2e; color: #a78bfa; padding: 8px 12px; text-align: left; }
+  td { padding: 8px 12px; border-top: 1px solid #2d2d3d; }
+  tr:hover td { background: #1a1a2e; }
+  .yes  { color: #34d399; font-weight: 700; }
+  .no   { color: #f87171; font-weight: 700; }
+  .warn { color: #fbbf24; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Smart Expense Classifier — API Deployment Flow</h1>
+<h2>How the same code runs locally, on Hugging Face Spaces, and on Fly.io</h2>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1: DEPLOYMENT SETUP FLOW
+════════════════════════════════════════════════ -->
+<div class="section-title">① Deployment Setup — How the Code Gets Live</div>
+
+<div class="grid">
+
+  <!-- LOCAL HEADER -->
+  <div class="col-header h-local">💻 Local (Now)</div>
+  <div class="col-header h-arrow"></div>
+  <div class="col-header h-hf">🤗 Hugging Face Spaces</div>
+  <div class="col-header h-arrow"></div>
+  <div class="col-header h-fly">🚀 Fly.io</div>
+
+  <!-- LOCAL COLUMN -->
+  <div class="col local">
+    <div class="card">
+      <div class="card-title">Your Laptop</div>
+      <div>Project folder with all files</div>
+      <div class="card-code">C:\...\Smart-Expense-Classifier\</div>
+    </div>
+    <div class="vconnect vconnect-local">↓</div>
+    <div class="card">
+      <div class="card-title">Run Start Script</div>
+      <div class="card-code">python start_api.py</div>
+      <div class="card-sub">Loads models into RAM<br>Reads .env for keys</div>
+    </div>
+    <div class="vconnect vconnect-local">↓</div>
+    <div class="card">
+      <div class="card-title">Uvicorn Server Starts</div>
+      <div class="card-code">localhost:8000</div>
+      <div class="card-sub">Only accessible on your machine</div>
+    </div>
+    <div class="vconnect vconnect-local">↓</div>
+    <div class="card">
+      <div class="card-title">✅ API Live</div>
+      <div class="card-code">http://localhost:8000/docs</div>
+      <span class="card-badge" style="background:#1e3a5f;color:#60a5fa;">No internet needed</span>
+    </div>
+  </div>
+
+  <!-- ARROW 1 -->
+  <div class="arrow-col">
+    <div class="arrow-h">→</div>
+    <div class="arrow-label">same<br>code</div>
+  </div>
+
+  <!-- HF COLUMN -->
+  <div class="col hf">
+    <div class="card">
+      <div class="card-title">Push Code to HF Space</div>
+      <div class="card-code">git push space main</div>
+      <div class="card-sub">Uploads code + model files (~400MB)</div>
+    </div>
+    <div class="vconnect vconnect-hf">↓</div>
+    <div class="card">
+      <div class="card-title">HF Reads Dockerfile.hf</div>
+      <div class="card-sub">Builds Docker container<br>Installs requirements.txt</div>
+      <div class="card-code">pip install fastapi uvicorn<br>scikit-learn joblib groq...</div>
+    </div>
+    <div class="vconnect vconnect-hf">↓</div>
+    <div class="card">
+      <div class="card-title">Set Secrets in Dashboard</div>
+      <div class="card-sub">Space Settings → Secrets</div>
+      <div class="card-code">GROQ_API_KEY = your_key<br>API_KEYS = your_key</div>
+    </div>
+    <div class="vconnect vconnect-hf">↓</div>
+    <div class="card">
+      <div class="card-title">Container Starts on Port 7860</div>
+      <div class="card-code">uvicorn api.main:app --port 7860</div>
+    </div>
+    <div class="vconnect vconnect-hf">↓</div>
+    <div class="card">
+      <div class="card-title">✅ API Live — Free Forever</div>
+      <div class="card-code">username.hf.space/docs</div>
+      <span class="card-badge" style="background:#1a3a2a;color:#34d399;">Never sleeps · No credit card</span>
+    </div>
+  </div>
+
+  <!-- ARROW 2 -->
+  <div class="arrow-col">
+    <div class="arrow-h">→</div>
+    <div class="arrow-label">same<br>code</div>
+  </div>
+
+  <!-- FLY COLUMN -->
+  <div class="col fly">
+    <div class="card">
+      <div class="card-title">Install flyctl + Login</div>
+      <div class="card-code">flyctl auth login</div>
+      <div class="card-sub">Already installed at .fly\bin</div>
+    </div>
+    <div class="vconnect vconnect-fly">↓</div>
+    <div class="card">
+      <div class="card-title">Deploy Command</div>
+      <div class="card-code">flyctl deploy</div>
+      <div class="card-sub">Reads fly.toml + Dockerfile<br>Builds remotely (~5 min)</div>
+    </div>
+    <div class="vconnect vconnect-fly">↓</div>
+    <div class="card">
+      <div class="card-title">Set Secrets via CLI</div>
+      <div class="card-code">flyctl secrets set<br>  GROQ_API_KEY=your_key<br>  API_KEYS=your_key</div>
+    </div>
+    <div class="vconnect vconnect-fly">↓</div>
+    <div class="card">
+      <div class="card-title">Container Starts on Port 8000</div>
+      <div class="card-code">uvicorn api.main:app --port 8000</div>
+      <div class="card-sub">Region: London (lhr)<br>512MB RAM · shared-cpu-1x</div>
+    </div>
+    <div class="vconnect vconnect-fly">↓</div>
+    <div class="card">
+      <div class="card-title">✅ API Live</div>
+      <div class="card-code">smart-expense-classifier.fly.dev</div>
+      <span class="card-badge" style="background:#3b1f1f;color:#f87171;">Auto-sleep 15 min idle</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2: REQUEST FLOW (same on all platforms)
+════════════════════════════════════════════════ -->
+<div class="section-title">② Request Flow — What Happens on Every API Call (Same on All Platforms)</div>
+
+<div class="pipeline">
+
+  <div class="p-card" style="background:#1a1a2e; border-left:4px solid #6b7280;">
+    <div class="p-num" style="background:#6b7280;">↑</div>
+    <div class="p-body">
+      <div class="p-title">Client sends POST request</div>
+      <div class="p-desc">From Postman / browser / mobile app — anywhere in the world</div>
+      <div class="p-file">Header: X-API-Key: Kic0s82g5tY...  |  Body: { "text": "دفعت coffee" }</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card" style="border-left-color:#3b82f6;">
+    <div class="p-num" style="background:#3b82f6;">1</div>
+    <div class="p-body">
+      <div class="p-title">API Gateway — FastAPI receives request</div>
+      <div class="p-desc">Checks X-API-Key header → 401 if missing or wrong</div>
+      <div class="p-file">api/main.py → require_api_key()</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card">
+    <div class="p-num">2</div>
+    <div class="p-body">
+      <div class="p-title">Layer 1 — Validation</div>
+      <div class="p-desc">Check text is not empty · max 500 characters · strip whitespace</div>
+      <div class="p-file">src/pipeline.py → TextValidator.validate()</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card">
+    <div class="p-num">3</div>
+    <div class="p-body">
+      <div class="p-title">Layer 2 — Spelling Correction</div>
+      <div class="p-desc">If enabled: calls Groq API (internet) → corrects typos<br>If Groq unavailable: falls back to dictionary correction</div>
+      <div class="p-file">src/spelling_correction.py → SpellingCorrector.correct()</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card">
+    <div class="p-num">4</div>
+    <div class="p-body">
+      <div class="p-title">Layer 3 — Preprocessing</div>
+      <div class="p-desc">Lowercase · normalize Arabic (alef, hamza, taa marbuta) · remove diacritics · replace numbers with NUM token</div>
+      <div class="p-file">src/pipeline.py → TextPreprocessor.preprocess()</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card">
+    <div class="p-num">5</div>
+    <div class="p-body">
+      <div class="p-title">Layer 4 — Language Detection</div>
+      <div class="p-desc">Counts Arabic vs Latin characters → english / arabic / code-switched</div>
+      <div class="p-file">src/pipeline.py → LanguageDetector._detect_language()</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card">
+    <div class="p-num">6</div>
+    <div class="p-body">
+      <div class="p-title">Layer 5 — Universal Model Inference</div>
+      <div class="p-desc">TF-IDF vectorizer converts text to features → Linear SVM predicts class → Label encoder converts to category name · ~1–2ms</div>
+      <div class="p-file">models/validation_models/ → tfidf_vectorizer.pkl → linear_svm.pkl → label_encoder.pkl</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card">
+    <div class="p-num">7</div>
+    <div class="p-body">
+      <div class="p-title">Layer 6 — Build Response</div>
+      <div class="p-desc">Packages category + confidence + top 3 predictions + language + timing breakdown per layer</div>
+      <div class="p-file">api/main.py → PredictionData model</div>
+    </div>
+  </div>
+  <div class="p-arrow">↓</div>
+
+  <div class="p-card" style="background:#0f2a1e; border-left:4px solid #10b981;">
+    <div class="p-num" style="background:#10b981; color:#000;">✓</div>
+    <div class="p-body">
+      <div class="p-title" style="color:#34d399;">Response returned to client</div>
+      <div class="p-desc">Total time: ~2ms (without spelling) · ~200ms (with Groq spelling)</div>
+      <div class="p-file">{ "category": "Food & Dining", "confidence": 0.998, "language": "code-switched", ... }</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3: COMPARISON TABLE
+════════════════════════════════════════════════ -->
+<div class="section-title">③ Platform Comparison</div>
+
+<table>
+  <tr>
+    <th>Factor</th>
+    <th>💻 Local (Now)</th>
+    <th>🤗 Hugging Face</th>
+    <th>🚀 Fly.io</th>
+  </tr>
+  <tr>
+    <td>Status</td>
+    <td class="yes">Running</td>
+    <td class="warn">Files ready</td>
+    <td class="warn">Files ready</td>
+  </tr>
+  <tr>
+    <td>Public URL</td>
+    <td class="no">No</td>
+    <td class="yes">Yes</td>
+    <td class="yes">Yes</td>
+  </tr>
+  <tr>
+    <td>Cost</td>
+    <td class="yes">Free</td>
+    <td class="yes">Free forever</td>
+    <td class="yes">Free (low usage)</td>
+  </tr>
+  <tr>
+    <td>Credit card</td>
+    <td class="yes">No</td>
+    <td class="yes">No</td>
+    <td class="no">Yes</td>
+  </tr>
+  <tr>
+    <td>Sleeps</td>
+    <td class="yes">Never</td>
+    <td class="yes">Never</td>
+    <td class="warn">After 15 min idle</td>
+  </tr>
+  <tr>
+    <td>Cold start</td>
+    <td class="yes">None</td>
+    <td class="warn">2–3 min (first boot)</td>
+    <td class="warn">~5 sec (after sleep)</td>
+  </tr>
+  <tr>
+    <td>Port</td>
+    <td>8000</td>
+    <td>7860</td>
+    <td>8000</td>
+  </tr>
+  <tr>
+    <td>Keys config</td>
+    <td>.env file</td>
+    <td>Space Secrets dashboard</td>
+    <td>flyctl secrets set</td>
+  </tr>
+  <tr>
+    <td>Setup time left</td>
+    <td class="yes">Done</td>
+    <td>~15 min</td>
+    <td>~20 min</td>
+  </tr>
+  <tr>
+    <td>Best for</td>
+    <td>Presentation tomorrow</td>
+    <td>Long-term free URL</td>
+    <td>Production use</td>
+  </tr>
+</table>
+
+<div style="text-align:center; margin-top:30px; color:#4b5563; font-size:11px;">
+  Smart Expense Classifier · VioletPro Internship · December 2026
+</div>
+
+</body>
+</html>

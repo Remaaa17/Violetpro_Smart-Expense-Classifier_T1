@@ -253,7 +253,9 @@ async def _predict_with_pipeline(request: PredictRequest, model_name: str = "def
             model_used=f"{model_name}_model",
             model_version=data.get('model_version', '1.0.0'),
             api_version=settings.API_VERSION,
-            timestamp=datetime.utcnow().isoformat() + 'Z'
+            timestamp=datetime.utcnow().isoformat() + 'Z',
+            routed=data.get('routed', False),
+            route_reason=data.get('route_reason', '')
         )
         
         return PredictResponse(success=True, data=prediction_data, error=None)

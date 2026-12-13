@@ -603,6 +603,162 @@ class ModelInference:
 
 
 # ============================================================================
+# Layer 5b: Language Router — routes low-confidence predictions to
+#            language-specific models (matches architecture diagram)
+# ============================================================================
+
+class LanguageRouter:
+    """
+    When the universal model returns low confidence, route to a
+    language-specific model for a second opinion.
+
+    Arabic  → models/arabic_models/arabic_balanced_classifier.joblib
+    English → models/validation_models/linear_svm.pkl
+    Mixed   → models/complex_codeswitched_models/naive_bayes.pkl
+    """
+
+    # Confidence below this threshold triggers routing
+    CONFIDENCE_THRESHOLD = 0.60
+
+    def __init__(self, base_dir: str):
+        base = os.path.abspath(base_dir)
+        self._models: Dict[str, Optional[ModelInference]] = {
+            "arabic"       : None,
+            "english"      : None,
+            "code-switched": None,
+        }
+
+        specs = {
+            "arabic": (
+                os.path.join(base, "models", "arabic_models", "arabic_balanced_classifier.joblib"),
+                os.path.join(base, "models", "arabic_models", "arabic_balanced_vectorizer.joblib"),
+                os.path.join(base, "models", "arabic_models", "arabic_balanced_metadata.json"),
+            ),
+            "english": (
+                os.path.join(base, "models", "validation_models", "linear_svm.pkl"),
+                os.path.join(base, "models", "validation_models", "tfidf_vectorizer.pkl"),
+                os.path.join(base, "models", "validation_models", "label_encoder.pkl"),
+            ),
+            "code-switched": (
+                os.path.join(base, "models", "complex_codeswitched_models", "naive_bayes.pkl"),
+                os.path.join(base, "models", "complex_codeswitched_models", "tfidf_vectorizer.pkl"),
+                os.path.join(base, "models", "complex_codeswitched_models", "label_encoder.pkl"),
+            ),
+        }
+
+        for lang, (model_path, vec_path, enc_path) in specs.items():
+            try:
+                # Arabic balanced classifier is a sklearn Pipeline
+                # (vectorizer built-in), so wrap accordingly
+                if lang == "arabic":
+                    if os.path.exists(model_path):
+                        self._models[lang] = _PipelineModelInference(model_path)
+                else:
+                    if os.path.exists(model_path) and os.path.exists(vec_path) and os.path.exists(enc_path):
+                        self._models[lang] = _VecModelInference(model_path, vec_path, enc_path)
+            except Exception as e:
+                print(f"LanguageRouter: could not load {lang} model — {e}")
+
+    def route(self, language: str, processed_text: str,
+              universal_prediction: Dict) -> Dict:
+        """
+        If universal confidence is high, return universal result unchanged.
+        If low, run the language-specific model and return whichever is
+        more confident.
+        """
+        confidence = universal_prediction["confidence"]
+        if confidence >= self.CONFIDENCE_THRESHOLD:
+            universal_prediction["routed"] = False
+            universal_prediction["route_reason"] = "confident"
+            return universal_prediction
+
+        # Try language-specific model
+        specific_model = self._models.get(language)
+        if specific_model is None:
+            universal_prediction["routed"] = False
+            universal_prediction["route_reason"] = "no_specific_model"
+            return universal_prediction
+
+        try:
+            specific_pred = specific_model.predict(processed_text)
+            # Return whichever prediction is more confident
+            if specific_pred["confidence"] >= confidence:
+                specific_pred["routed"] = True
+                specific_pred["route_reason"] = f"low_confidence_{confidence:.2f}_routed_to_{language}_model"
+                specific_pred["universal_category"]   = universal_prediction["category"]
+                specific_pred["universal_confidence"] = confidence
+                return specific_pred
+        except Exception:
+            pass
+
+        universal_prediction["routed"] = False
+        universal_prediction["route_reason"] = f"specific_model_failed_kept_universal"
+        return universal_prediction
+
+
+class _PipelineModelInference:
+    """Wraps a sklearn Pipeline that has the vectorizer built-in (arabic model)."""
+
+    def __init__(self, model_path: str):
+        self.model = joblib.load(model_path)
+        import json
+        meta_path = model_path.replace(".joblib", "_metadata.json")
+        if os.path.exists(meta_path):
+            with open(meta_path) as f:
+                meta = json.load(f)
+            self.categories = np.array(meta.get("categories", []))
+        else:
+            self.categories = np.array([])
+
+    def predict(self, text: str) -> Dict:
+        pred = self.model.predict([text])[0]
+        if hasattr(self.model, "predict_proba"):
+            proba = self.model.predict_proba([text])[0]
+            conf  = float(np.max(proba))
+            top3_idx = np.argsort(proba)[-3:][::-1]
+            if len(self.categories):
+                top3 = [{"category": str(self.categories[i]),
+                          "confidence": float(proba[i])} for i in top3_idx]
+                cat  = str(self.categories[np.argmax(proba)])
+            else:
+                top3 = [{"category": str(pred), "confidence": conf}]
+                cat  = str(pred)
+        else:
+            conf = 0.75
+            cat  = str(pred)
+            top3 = [{"category": cat, "confidence": conf}]
+
+        return {"category": cat, "confidence": conf,
+                "top_3": top3, "all_probabilities": {}}
+
+
+class _VecModelInference:
+    """Wraps a separate vectorizer + model + label encoder (validation/cs models)."""
+
+    def __init__(self, model_path: str, vec_path: str, enc_path: str):
+        self.model      = joblib.load(model_path)
+        self.vectorizer = joblib.load(vec_path)
+        self.encoder    = joblib.load(enc_path)
+        self.categories = self.encoder.classes_
+
+    def predict(self, text: str) -> Dict:
+        X    = self.vectorizer.transform([text])
+        pred = self.model.predict(X)[0]
+        if hasattr(self.model, "predict_proba"):
+            proba    = self.model.predict_proba(X)[0]
+            conf     = float(np.max(proba))
+            top3_idx = np.argsort(proba)[-3:][::-1]
+            top3     = [{"category": str(self.categories[i]),
+                          "confidence": float(proba[i])} for i in top3_idx]
+        else:
+            conf  = 0.75
+            top3  = []
+        cat = str(self.encoder.inverse_transform([pred])[0])
+        return {"category": cat, "confidence": conf,
+                "top_3": top3, "all_probabilities": {}}
+
+
+# ============================================================================
 # Layer 6: Complete Pipeline
 # ============================================================================
 
@@ -637,11 +793,17 @@ class ExpenseClassifierPipeline:
         self.preprocessor = TextPreprocessor()
         
         self.feature_extractor = FeatureExtractor(config['vectorizer_path'])
-        
+
         self.model = ModelInference(
             config['model_path'],
             config['label_encoder_path']
         )
+
+        # Language router — routes low-confidence predictions to specific models
+        base_dir = config.get('base_dir',
+                              str(os.path.dirname(os.path.dirname(
+                                  os.path.abspath(__file__)))))
+        self.router = LanguageRouter(base_dir)
     
     def predict(
         self,
@@ -719,27 +881,34 @@ class ExpenseClassifierPipeline:
             features = self.feature_extractor.extract(processed_text)
             layer_times['feature_extraction'] = round((time.time() - t4) * 1000, 2)
             
-            # Layer 5: Predict
+            # Layer 5: Universal model predict
             t5 = time.time()
             prediction = self.model.predict(features)
             layer_times['model_inference'] = round((time.time() - t5) * 1000, 2)
-            
+
+            # Layer 5b: Route by language if confidence is low
+            t5b = time.time()
+            prediction = self.router.route(language, processed_text, prediction)
+            layer_times['language_routing'] = round((time.time() - t5b) * 1000, 2)
+
             # Calculate total processing time
             processing_time = (time.time() - start_time) * 1000
-            
+
             return {
                 "success": True,
                 "data": {
-                    "category": prediction['category'],
-                    "confidence": round(prediction['confidence'], 4),
-                    "original_text": original_text,
-                    "corrected_text": corrected_text,
-                    "language": language,
-                    "corrections_made": corrections,
-                    "spelling_method": spelling_method,
-                    "top_3_predictions": prediction['top_3'],
-                    "processing_time_ms": round(processing_time, 2),
-                    "layer_times": layer_times
+                    "category"            : prediction['category'],
+                    "confidence"          : round(prediction['confidence'], 4),
+                    "original_text"       : original_text,
+                    "corrected_text"      : corrected_text,
+                    "language"            : language,
+                    "corrections_made"    : corrections,
+                    "spelling_method"     : spelling_method,
+                    "top_3_predictions"   : prediction['top_3'],
+                    "routed"              : prediction.get('routed', False),
+                    "route_reason"        : prediction.get('route_reason', ''),
+                    "processing_time_ms"  : round(processing_time, 2),
+                    "layer_times"         : layer_times
                 }
             }
         

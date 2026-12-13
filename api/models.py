@@ -81,6 +81,8 @@ class PredictionData(BaseModel):
     model_version: str = Field(default="1.0.0", description="Model version")
     api_version: str = Field(default="1.0.0", description="API version")
     timestamp: str = Field(..., description="Prediction timestamp (ISO 8601)")
+    routed: bool = Field(default=False, description="True if routed to language-specific model")
+    route_reason: str = Field(default="", description="Why routing occurred or did not occur")
 
 
 class PredictResponse(BaseModel):

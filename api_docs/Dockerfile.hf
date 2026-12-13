@@ -1,30 +1,42 @@
-# Dockerfile for Hugging Face Spaces
-# HF Spaces requires port 7860
+# ─────────────────────────────────────────────────────────────
+# Smart Expense Classifier — Hugging Face Spaces Dockerfile
+# Same full pipeline as main Dockerfile but on port 7860
+# ─────────────────────────────────────────────────────────────
 
 FROM python:3.11-slim
 
-WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-# HF Spaces: non-root user with UID 1000
+# HF Spaces requires non-root user with UID 1000
 RUN useradd -m -u 1000 user
 USER user
 ENV HOME=/home/user \
-    PATH=/home/user/.local/bin:$PATH
+    PATH=/home/user/.local/bin:$PATH \
+    PYTHONPATH=/home/user/app
 
 WORKDIR $HOME/app
 
-COPY --chown=user api_docs/requirements.txt requirements.txt
-RUN pip install --no-cache-dir --user -r requirements.txt
+# ── 1. Dependencies ───────────────────────────────────────────
+COPY --chown=user api_docs/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir --timeout=120 --user -r requirements.txt
 
-COPY --chown=user api/           ./api/
-COPY --chown=user src/           ./src/
+# ── 2. API layer ──────────────────────────────────────────────
+COPY --chown=user api/ ./api/
+
+# ── 3. Pipeline layer ─────────────────────────────────────────
+COPY --chown=user src/ ./src/
+
+# ── 4. Model files ────────────────────────────────────────────
 COPY --chown=user models/universal/ ./models/universal/
-COPY --chown=user .env.example   .env
 
-ENV HOST=0.0.0.0
-ENV PORT=7860
-ENV WORKERS=1
-ENV PYTHONPATH=/home/user/app
+# ── 5. Environment template ───────────────────────────────────
+COPY --chown=user .env.example ./.env
+
+# ── 6. Server config ──────────────────────────────────────────
+ENV HOST=0.0.0.0 \
+    PORT=7860 \
+    WORKERS=1
 
 EXPOSE 7860
 

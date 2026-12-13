@@ -1,0 +1,34 @@
+{
+  "logistic_regression": {
+    "train_acc": 99.93,
+    "val_acc": 99.93,
+    "val_macro_f1": 99.93,
+    "gap": 0.0,
+    "train_time": 9.97,
+    "size_kb": 469.7
+  },
+  "naive_bayes": {
+    "train_acc": 99.7,
+    "val_acc": 99.71,
+    "val_macro_f1": 99.71,
+    "gap": -0.01,
+    "train_time": 0.14,
+    "size_kb": 938.5
+  },
+  "linear_svm": {
+    "train_acc": 99.95,
+    "val_acc": 99.93,
+    "val_macro_f1": 99.93,
+    "gap": 0.02,
+    "train_time": 35.55,
+    "size_kb": 1410.5
+  },
+  "lightgbm": {
+    "train_acc": 99.97,
+    "val_acc": 99.93,
+    "val_macro_f1": 99.93,
+    "gap": 0.04,
+    "train_time": 252.18,
+    "size_kb": 5077.0
+  }
+}

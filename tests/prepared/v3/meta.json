@@ -1,0 +1,24 @@
+{
+  "dataset": "v3",
+  "source_file": "universal_dataset_v3.csv",
+  "total_rows": 90500,
+  "train_rows": 63350,
+  "val_rows": 13575,
+  "test_rows": 13575,
+  "tfidf_features": 6000,
+  "smote_applied": false,
+  "imbalance_ratio": 2.22,
+  "categories": [
+    "Charity & Donations",
+    "Entertainment & Recreation",
+    "Financial Services",
+    "Food & Dining",
+    "Government & Legal",
+    "Healthcare & Medical",
+    "Income",
+    "Shopping & Retail",
+    "Transportation",
+    "Utilities & Services"
+  ],
+  "prep_time_s": 13.4
+}

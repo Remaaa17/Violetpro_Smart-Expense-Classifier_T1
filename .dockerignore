@@ -1,26 +1,46 @@
+# Secrets
 .env
+
+# Git
 .git
 .gitignore
+.gitattributes
+
+# Python cache
 __pycache__
 *.pyc
-*.log
+*.pyo
+*.pyd
+
+# Data and training artifacts
 data/
 notebooks/
 archive/
 reports/
 scripts/
-models/validation_models/
-models/complex_codeswitched_models/
-models/arabic_models/
+
+# Unused model families (not part of the pipeline)
 models/backup_filtered/
 models/mixed_models/
 models/legacy_models/
+models/train_data_smote.pkl
+models/train_data_smotetomek.pkl
+models/test_data.pkl
+models/tfidf_vectorizer_balanced.pkl
+models/label_encoder_balanced.pkl
+
+# Other apps
 flutter_expense_app/
 mobile/
 app/
+
+# Temp and log files
+*.log
 *.ipynb
 train_log.txt
 start_log.txt
 uvicorn_log.txt
 run_tests.py
 diagnose_data.py
+debug_route.py
+test_arch.py

@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 # Smart Expense Classifier — Hugging Face Spaces Dockerfile
-# Same full pipeline as main Dockerfile but on port 7860
+# Same full pipeline as main Dockerfile — port 7860
 # ─────────────────────────────────────────────────────────────
 
 FROM python:3.11-slim
@@ -8,7 +8,6 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# HF Spaces requires non-root user with UID 1000
 RUN useradd -m -u 1000 user
 USER user
 ENV HOME=/home/user \
@@ -27,13 +26,27 @@ COPY --chown=user api/ ./api/
 # ── 3. Pipeline layer ─────────────────────────────────────────
 COPY --chown=user src/ ./src/
 
-# ── 4. Model files ────────────────────────────────────────────
+# ── 4a. Universal model ───────────────────────────────────────
 COPY --chown=user models/universal/ ./models/universal/
+
+# ── 4b. Arabic-specific model ─────────────────────────────────
+COPY --chown=user models/arabic_models/arabic_balanced_classifier.joblib  ./models/arabic_models/arabic_balanced_classifier.joblib
+COPY --chown=user models/arabic_models/arabic_balanced_vectorizer.joblib  ./models/arabic_models/arabic_balanced_vectorizer.joblib
+COPY --chown=user models/arabic_models/arabic_balanced_metadata.json      ./models/arabic_models/arabic_balanced_metadata.json
+
+# ── 4c. English-specific model ────────────────────────────────
+COPY --chown=user models/validation_models/linear_svm.pkl       ./models/validation_models/linear_svm.pkl
+COPY --chown=user models/validation_models/tfidf_vectorizer.pkl ./models/validation_models/tfidf_vectorizer.pkl
+COPY --chown=user models/validation_models/label_encoder.pkl    ./models/validation_models/label_encoder.pkl
+
+# ── 4d. Mixed model ───────────────────────────────────────────
+COPY --chown=user models/complex_codeswitched_models/naive_bayes.pkl      ./models/complex_codeswitched_models/naive_bayes.pkl
+COPY --chown=user models/complex_codeswitched_models/tfidf_vectorizer.pkl ./models/complex_codeswitched_models/tfidf_vectorizer.pkl
+COPY --chown=user models/complex_codeswitched_models/label_encoder.pkl    ./models/complex_codeswitched_models/label_encoder.pkl
 
 # ── 5. Environment template ───────────────────────────────────
 COPY --chown=user .env.example ./.env
 
-# ── 6. Server config ──────────────────────────────────────────
 ENV HOST=0.0.0.0 \
     PORT=7860 \
     WORKERS=1

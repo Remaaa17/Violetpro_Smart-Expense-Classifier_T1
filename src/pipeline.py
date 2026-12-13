@@ -245,10 +245,14 @@ class SpellingCorrectionLayer:
         
         if enable_ai:
             api_key = groq_api_key or os.getenv('GROQ_API_KEY')
-            if api_key:
-                self.groq_client = Groq(api_key=api_key)
+            if api_key and api_key.startswith('gsk_'):
+                try:
+                    self.groq_client = Groq(api_key=api_key)
+                except Exception as e:
+                    print(f"Warning: Could not initialize Groq client: {e}. AI correction disabled.")
+                    self.enable_ai = False
             else:
-                print("Warning: GROQ_API_KEY not found, disabling AI correction")
+                print("Warning: GROQ_API_KEY not set or invalid. Spelling correction will use dictionary fallback only.")
                 self.enable_ai = False
         
         self.dictionary = self._load_correction_dictionary()

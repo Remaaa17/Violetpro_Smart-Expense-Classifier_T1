@@ -1,8 +1,8 @@
 ---
 title: Smart Expense Classifier
 emoji: 💳
-colorFrom: blue
-colorTo: purple
+colorFrom: purple
+colorTo: blue
 sdk: docker
 app_port: 7860
 pinned: false
@@ -11,40 +11,50 @@ license: mit
 
 # Smart Expense Classifier API
 
-AI-powered expense classification supporting **English**, **Arabic**, and **Arabic-English code-switching**.
+AI-powered expense classification for **English**, **Arabic**, and **Arabic-English code-switched** transactions.
 
-## Features
-- 4 prediction endpoints (default, english, arabic, mixed)
-- 97%+ accuracy universal model (Logistic Regression + TF-IDF)
-- Batch prediction (up to 100 transactions)
-- AI-powered spelling correction via Groq API
-- Language auto-detection
+## Model
 
-## API Endpoints
+- **Algorithm:** Logistic Regression + TF-IDF
+- **Dataset:** 540,000 transactions — EN 45% / AR 30% / Mixed 25%
+- **Categories:** 10
+- **Test Accuracy:** 99.86%
+- **Inference:** ~1.1 ms per prediction
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/health` | Health check |
-| POST | `/api/v1/predict` | Default prediction |
-| POST | `/api/v1/predict/english` | English optimized |
-| POST | `/api/v1/predict/arabic` | Arabic optimized |
-| POST | `/api/v1/predict/mixed` | Code-switched optimized |
-| POST | `/api/v1/predict/batch` | Batch prediction |
-| GET | `/api/v1/categories` | Available categories |
-| GET | `/api/v1/models` | Model info |
+## Endpoints
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| GET | `/api/v1/health` | Open | Health check |
+| POST | `/api/v1/predict` | X-API-Key | Default prediction |
+| POST | `/api/v1/predict/english` | X-API-Key | English optimized |
+| POST | `/api/v1/predict/arabic` | X-API-Key | Arabic optimized |
+| POST | `/api/v1/predict/mixed` | X-API-Key | Code-switched |
+| POST | `/api/v1/predict/multi` | X-API-Key | Multi-expense splitting |
+| POST | `/api/v1/predict/batch` | X-API-Key | Batch (up to 100) |
+| GET | `/api/v1/categories` | Open | Available categories |
+| GET | `/docs` | Open | Swagger UI |
 
 ## Example
 
 ```json
 POST /api/v1/predict
+Headers: X-API-Key: your_key
+
 {
   "text": "دفعت فلوس في McDonald's",
   "enable_spelling_correction": false
 }
 ```
 
-## Setup Secret
+## Setup Secrets
 
-Set the `GROQ_API_KEY` secret in Space Settings → Variables and secrets.
+Set these in Space Settings → Variables and secrets:
+- `GROQ_API_KEY` — for spelling correction
+- `API_KEYS` — your API key (comma-separated if multiple)
 
-Full interactive docs available at `/docs`.
+## Categories
+
+Food & Dining, Transportation, Shopping & Retail, Utilities & Services,
+Healthcare & Medical, Entertainment & Recreation, Income,
+Charity & Donations, Financial Services, Government & Legal

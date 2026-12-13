@@ -1,0 +1,37 @@
+{
+  "model_name": "Logistic Regression",
+  "notebook": "10_Universal_Model_Imbalanced.ipynb",
+  "training_date": "2026-12-12 23:52",
+  "dataset": "universal_dataset.csv",
+  "total_samples": 539566,
+  "train_samples": 377696,
+  "val_samples": 80935,
+  "test_samples": 80935,
+  "language_split": {
+    "english": "45%",
+    "arabic": "30%",
+    "code-switched": "25%"
+  },
+  "categories": [
+    "Charity & Donations",
+    "Entertainment & Recreation",
+    "Financial Services",
+    "Food & Dining",
+    "Government & Legal",
+    "Healthcare & Medical",
+    "Income",
+    "Shopping & Retail",
+    "Transportation",
+    "Utilities & Services"
+  ],
+  "tfidf_features": 10000,
+  "test_accuracy": 99.86,
+  "weighted_f1": 99.86,
+  "macro_f1": 99.9,
+  "precision": 99.86,
+  "recall": 99.86,
+  "response_ms": 1.116,
+  "size_kb": 782.2,
+  "train_time_s": 48.34,
+  "selection_reason": "Best Macro F1 on imbalanced test set"
+}

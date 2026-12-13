@@ -32,6 +32,97 @@ from groq import Groq
 
 
 # ============================================================================
+# Layer 0: Multi-Expense Splitter
+# ============================================================================
+
+# Conjunctions that signal a new expense in the same sentence
+_SPLIT_PATTERN = re.compile(
+    r'(?<!\w)'                        # not inside a word
+    r'(?:'
+    r'\band\b'                        # English: and
+    r'|\bthen\b'                      # English: then
+    r'|\balso\b'                      # English: also
+    r'|\bplus\b'                      # English: plus
+    r'|\bكمان\b'                      # Arabic: also
+    r'|\bوكمان\b'                     # Arabic: also
+    r'|\bبعدها\b'                     # Arabic: after that
+    r'|\bوبعدين\b'                    # Arabic: and then
+    r'|\bثم\b'                        # Arabic: then
+    r'|\bكذلك\b'                      # Arabic: also
+    r'|\bأيضا\b'                      # Arabic: also
+    r'|،'                             # Arabic comma
+    r'|,'                             # Latin comma
+    r'|;'                             # semicolon
+    r')'
+    r'(?!\w)',
+    re.IGNORECASE | re.UNICODE
+)
+
+# Arabic standalone و only when surrounded by spaces (not part of a word)
+_WAW_PATTERN = re.compile(r'(?<!\S)و(?!\S)', re.UNICODE)
+
+# Arabic attached و at start of a verb/noun — split before it
+# matches و followed immediately by Arabic letters (وركبت، ودفعت، واشتريت)
+_WAW_ATTACHED = re.compile(r'(?<=\s)و(?=[\u0600-\u06FF])', re.UNICODE)
+
+
+def split_expenses(text: str) -> List[str]:
+    """
+    Split a multi-expense query into individual expense mentions.
+
+    Examples
+    --------
+    "bought coffee and paid uber and electricity bill"
+    → ["bought coffee", "paid uber", "electricity bill"]
+
+    "اشتريت من ستاربكس وركبت أوبر ودفعت فاتورة النت"
+    → ["اشتريت من ستاربكس", "ركبت أوبر", "دفعت فاتورة النت"]
+
+    "دفعت KFC وبعدين ركبت Uber, then paid electricity"
+    → ["دفعت KFC", "ركبت Uber", "paid electricity"]
+
+    Args:
+        text: Raw user input (single or multi-expense)
+
+    Returns:
+        List of individual expense strings.
+        Returns [text] (list of one) if only one expense is detected.
+    """
+    if not text or not text.strip():
+        return []
+
+    # First pass: split on explicit conjunctions and punctuation
+    parts = _SPLIT_PATTERN.split(text)
+
+    # Second pass: split remaining parts on standalone Arabic و
+    # and on attached و (وركبت، ودفعت) — split BEFORE the verb
+    final_parts = []
+    for part in parts:
+        # standalone و
+        sub = _WAW_PATTERN.split(part)
+        # attached و — insert space before it then split
+        expanded = []
+        for s in sub:
+            # replace attached و with separator then split
+            s2 = _WAW_ATTACHED.sub('|||و', s)
+            expanded.extend(s2.split('|||'))
+        final_parts.extend(expanded)
+
+    # Clean and filter — also strip leading conjunction leftovers (و، and, then, also)
+    _leading = re.compile(
+        r'^(?:and|then|also|plus|و|ثم|كمان|بعدها|وبعدين|وكمان|كذلك|أيضا)\s*',
+        re.IGNORECASE | re.UNICODE
+    )
+    cleaned = []
+    for p in final_parts:
+        p = _leading.sub('', p.strip()).strip()
+        if p and len(p) > 2:
+            cleaned.append(p)
+
+    return cleaned if cleaned else [text.strip()]
+
+
+# ============================================================================
 # Layer 1: Input Validation & Language Detection
 # ============================================================================
 
@@ -138,7 +229,7 @@ class InputValidator:
 class SpellingCorrectionLayer:
     """
     Two-layer spelling correction system:
-    - Layer 1: Groq AI Model (allam-2-7b)
+    - Layer 1: Groq AI Model (qwen-qwq-32b)
     - Layer 2: Dictionary Logic (always available as fallback)
     """
     
@@ -209,7 +300,7 @@ class SpellingCorrectionLayer:
         prompt = self._build_prompt(text, language)
         
         response = self.groq_client.chat.completions.create(
-            model="allam-2-7b",
+            model="qwen-qwq-32b",
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
             max_tokens=100,
@@ -658,6 +749,83 @@ class ExpenseClassifierPipeline:
                 "error": f"Pipeline error: {str(e)}"
             }
     
+    def predict_multi(
+        self,
+        text: str,
+        enable_spelling: bool = False
+    ) -> Dict:
+        """
+        Handle a query that may contain multiple expenses.
+
+        Splits the input on Arabic/English conjunctions and punctuation,
+        then runs the full pipeline on each part independently.
+
+        Single-expense input is handled identically to predict().
+
+        Args:
+            text: User input — may contain one or many expenses
+            enable_spelling: Whether to use spelling correction per part
+
+        Returns:
+            {
+                "success": bool,
+                "is_multi": bool,          # True if more than one expense found
+                "count": int,              # number of expenses detected
+                "expenses": [              # one entry per expense
+                    {
+                        "index": int,
+                        "original_fragment": str,
+                        "category": str,
+                        "confidence": float,
+                        "language": str,
+                        "top_3_predictions": list,
+                        "processing_time_ms": float
+                    },
+                    ...
+                ],
+                "total_processing_time_ms": float,
+                "error": str               # only present on failure
+            }
+        """
+        start_time = time.time()
+
+        if not text or not text.strip():
+            return {"success": False, "error": "Empty input"}
+
+        parts = split_expenses(text)
+        is_multi = len(parts) > 1
+        expenses = []
+
+        for idx, part in enumerate(parts):
+            result = self.predict(part, enable_spelling=enable_spelling)
+            if result["success"]:
+                d = result["data"]
+                expenses.append({
+                    "index"              : idx,
+                    "original_fragment"  : part,
+                    "category"           : d["category"],
+                    "confidence"         : d["confidence"],
+                    "language"           : d["language"],
+                    "top_3_predictions"  : d["top_3_predictions"],
+                    "processing_time_ms" : d["processing_time_ms"],
+                })
+            else:
+                expenses.append({
+                    "index"            : idx,
+                    "original_fragment": part,
+                    "error"            : result.get("error", "Unknown error"),
+                })
+
+        total_ms = round((time.time() - start_time) * 1000, 2)
+
+        return {
+            "success"                 : True,
+            "is_multi"                : is_multi,
+            "count"                   : len(parts),
+            "expenses"                : expenses,
+            "total_processing_time_ms": total_ms,
+        }
+
     def predict_batch(
         self,
         texts: List[str],

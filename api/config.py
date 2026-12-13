@@ -27,13 +27,13 @@ class Settings:
     WORKERS: int = int(os.getenv("WORKERS", "4"))
     RELOAD: bool = os.getenv("RELOAD", "False").lower() == "true"
     
-    # Model Paths
+    # Model Paths — Universal Model (10 categories, EN/AR/Mixed)
     BASE_DIR: Path = Path(__file__).parent.parent
-    MODELS_DIR: Path = BASE_DIR / "models" / "validation_models"
-    
-    MODEL_PATH: Path = MODELS_DIR / "logistic_regression.pkl"
-    VECTORIZER_PATH: Path = MODELS_DIR / "tfidf_vectorizer.pkl"
-    LABEL_ENCODER_PATH: Path = MODELS_DIR / "label_encoder.pkl"
+    MODELS_DIR: Path = BASE_DIR / "models" / "universal"
+
+    MODEL_PATH: Path = MODELS_DIR / "universal_logistic_regression.pkl"
+    VECTORIZER_PATH: Path = MODELS_DIR / "universal_tfidf_vectorizer.pkl"
+    LABEL_ENCODER_PATH: Path = MODELS_DIR / "universal_label_encoder.pkl"
     
     # Spelling Correction
     ENABLE_SPELLING_CORRECTION: bool = True

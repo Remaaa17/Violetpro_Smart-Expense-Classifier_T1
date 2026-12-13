@@ -1,0 +1,5 @@
+import gradio; print("gradio", gradio.__version__)
+import sklearn; print("sklearn", sklearn.__version__)
+import lightgbm; print("lightgbm", lightgbm.__version__)
+import pandas; print("pandas", pandas.__version__)
+import matplotlib; print("matplotlib", matplotlib.__version__)

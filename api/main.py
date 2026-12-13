@@ -270,32 +270,81 @@ async def _predict_with_pipeline(request: PredictRequest, model_name: str = "def
         )
 
 
-# API 1: Default prediction (current model)
+# API 1: Default prediction
 @app.post("/api/v1/predict", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict(request: PredictRequest):
-    """Default prediction - uses current best model"""
-    return await _predict_with_pipeline(request, "default")
+    """Default prediction — universal model, auto-detects language"""
+    return await _predict_with_pipeline(request, "universal")
 
 
 # API 2: English-optimized
 @app.post("/api/v1/predict/english", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict_english(request: PredictRequest):
-    """Optimized for English text (99.8% accuracy on English)"""
+    """English-optimized endpoint"""
     return await _predict_with_pipeline(request, "english")
 
 
-# API 3: Arabic-optimized  
+# API 3: Arabic-optimized
 @app.post("/api/v1/predict/arabic", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict_arabic(request: PredictRequest):
-    """Optimized for Arabic text (92% accuracy on Arabic)"""
+    """Arabic-optimized endpoint"""
     return await _predict_with_pipeline(request, "arabic")
 
 
 # API 4: Code-switching optimized
 @app.post("/api/v1/predict/mixed", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
 async def predict_mixed(request: PredictRequest):
-    """Optimized for mixed Arabic-English text (99.7% accuracy)"""
+    """Mixed Arabic-English (code-switched) endpoint"""
     return await _predict_with_pipeline(request, "mixed")
+
+
+# API 5: Multi-expense — splits input and classifies each expense separately
+@app.post(
+    "/api/v1/predict/multi",
+    tags=["Prediction"],
+    dependencies=[Depends(require_api_key)],
+    summary="Classify multiple expenses in one sentence",
+    description="Splits input on Arabic/English conjunctions and classifies each expense independently"
+)
+async def predict_multi(request: PredictRequest):
+    """
+    Handle a query containing multiple expenses.
+
+    Example input:
+      'bought coffee and paid uber and electricity bill'
+      'اشتريت من ستاربكس وركبت أوبر ودفعت فاتورة النت'
+      'دفعت KFC وبعدين ركبت Uber, then paid Netflix'
+
+    Returns a list of predictions, one per detected expense.
+    """
+    try:
+        result = pipeline.predict_multi(
+            text=request.text,
+            enable_spelling=request.enable_spelling_correction
+        )
+
+        if not result.get('success'):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=result.get('error', 'Multi prediction failed')
+            )
+
+        return {
+            "success"                 : True,
+            "is_multi"                : result['is_multi'],
+            "count"                   : result['count'],
+            "expenses"                : result['expenses'],
+            "total_processing_time_ms": result['total_processing_time_ms'],
+            "timestamp"               : datetime.utcnow().isoformat() + 'Z'
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Multi prediction failed: {str(e)}"
+        )
 
 
 # Batch predict endpoint
@@ -404,21 +453,20 @@ async def get_categories():
     response_model=ModelsResponse,
     tags=["Information"],
     summary="Get model information",
-    description="Get information about available models"
+    description="Get information about the active universal model"
 )
 async def get_models():
-    """Get information about available models"""
+    """Get information about the active universal model"""
     model_info = ModelInfo(
-        name="logistic_regression",
-        version="1.0.0",
-        accuracy=0.972,
-        size_kb=105.76,
-        avg_inference_time_ms=0.53
+        name="universal_logistic_regression",
+        version="2.0.0",
+        accuracy=0.9986,
+        size_kb=782.2,
+        avg_inference_time_ms=1.116
     )
-    
     return ModelsResponse(
         models=[model_info],
-        active_model="logistic_regression"
+        active_model="universal_logistic_regression"
     )
 
 

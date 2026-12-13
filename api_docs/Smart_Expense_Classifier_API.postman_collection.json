@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Smart Expense Classifier API",
+    "name": "Smart Expense Classifier API v2",
     "description": "Complete API collection for testing Smart Expense Classifier with English, Arabic, and code-switched text",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -466,6 +466,113 @@
                 "api",
                 "v1",
                 "predict"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Multi-Expense Predictions",
+      "item": [
+        {
+          "name": "Multi-Expense (English)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"bought coffee and paid uber and electricity bill\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict/multi",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict",
+                "multi"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Multi-Expense (Arabic)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"اشتريت من ستاربكس وركبت أوبر ودفعت فاتورة النت\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict/multi",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict",
+                "multi"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Multi-Expense (Mixed)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{API_KEY}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"دفعت KFC وبعدين ركبت Uber, then paid Netflix\",\n  \"enable_spelling_correction\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/predict/multi",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "v1",
+                "predict",
+                "multi"
               ]
             }
           }

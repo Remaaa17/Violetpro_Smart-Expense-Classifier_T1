@@ -1,0 +1,16 @@
+============================================================
+DATASET DIAGNOSIS
+============================================================
+Total rows : 540,000
+Columns    : ['transaction_description', 'category', 'language']
+
+Exact duplicate texts : 211,565  (39.2%)
+Same text + same cat  : 211,565  (39.2%)
+Traceback (most recent call last):
+  File "C:\Users\Cairo Lap\violetpro_Internship\Smart-Expense-Classifier\diagnose_data.py", line 30, in <module>
+    print(f"Same text, diff cat   : {ambiguous:,}  ({ambiguous/len(df)*100:.1f}%) \u2190 label noise")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Cairo Lap\AppData\Local\Python\pythoncore-3.14-64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2190' in position 34: character maps to <undefined>

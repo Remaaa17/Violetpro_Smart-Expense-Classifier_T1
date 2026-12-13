@@ -1,0 +1,11 @@
+import pandas as pd
+df = pd.read_csv('data/raw/huggingface_sample_10k.csv')
+print(df.shape)
+print(df.columns.tolist())
+print(df.head(15).to_string())
+print()
+print(df['category'].value_counts())
+print()
+print('Text length stats:')
+df['len'] = df['transaction_description'].str.len()
+print(df['len'].describe())

@@ -1,0 +1,31 @@
+const API_BASE_URL = '/api'
+
+export const classifyTransaction = async (text) => {
+  const response = await fetch(`${API_BASE_URL}/v1/predict`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      text: text,
+      use_llm: true
+    })
+  })
+
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}))
+    throw new Error(body.error || 'Classification failed. Is the API running?')
+  }
+
+  return response.json()
+}
+
+export const getHealth = async () => {
+  const response = await fetch(`${API_BASE_URL}/v1/health`)
+  
+  if (!response.ok) {
+    throw new Error('Health check failed')
+  }
+
+  return response.json()
+}

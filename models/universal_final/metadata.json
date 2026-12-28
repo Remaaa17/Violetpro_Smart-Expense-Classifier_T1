@@ -1,0 +1,32 @@
+{
+  "model_name": "universal_final_logistic_regression",
+  "training_date": "2026-12-16",
+  "sklearn_version": "1.8.0",
+  "datasets": [
+    "diverse_expenses.csv",
+    "realistic_conversational_dataset.csv",
+    "arabic_only_transactions.csv",
+    "universal_dataset_v3.csv (50k sample)"
+  ],
+  "train_samples": 126424,
+  "test_samples": 22311,
+  "accuracy_blind_199": 95.0,
+  "accuracy_handwritten_all": 97.4,
+  "accuracy_conversational_85": 98.8,
+  "accuracy_everyday_100": 98.0,
+  "accuracy_stress_53": 94.3,
+  "accuracy_generated_test": 99.7,
+  "macro_f1_generated_test": 99.7,
+  "categories": [
+    "Charity & Donations",
+    "Entertainment & Recreation",
+    "Financial Services",
+    "Food & Dining",
+    "Government & Legal",
+    "Healthcare & Medical",
+    "Income",
+    "Shopping & Retail",
+    "Transportation",
+    "Utilities & Services"
+  ]
+}

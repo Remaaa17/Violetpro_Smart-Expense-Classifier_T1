@@ -1,486 +1,129 @@
 """
-FastAPI Main Application
-Smart Expense Classifier API
+Smart Expense Classifier API.
+
+Run: python -m uvicorn api.main:app --port 8000      Docs: http://localhost:8000/docs
 """
 
-import sys
-from pathlib import Path
+import json
+import time
+from contextlib import asynccontextmanager
 
-# Add parent directory to path for imports
-sys.path.insert(0, str(Path(__file__).parent.parent))
-
-from fastapi import FastAPI, HTTPException, Request, status, Depends, Security
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Security
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
-from contextlib import asynccontextmanager
-import time
-import secrets as _secrets
-from datetime import datetime
+from fastapi.staticfiles import StaticFiles
 
-from api.config import settings
+from api import config
 from api.models import (
-    PredictRequest, PredictResponse, PredictionData,
-    BatchPredictRequest, BatchPredictResponse, BatchPredictionResult,
-    HealthResponse, CategoriesResponse, ModelsResponse, ModelInfo,
-    ErrorResponse
+    BatchRequest, BatchResponse, Health, MultiResponse, PredictRequest, PredictResponse,
 )
-from src.pipeline import ExpenseClassifierPipeline
-
-# Global variables
-pipeline = None
-start_time = None
-request_count = 0
-total_response_time = 0.0
+from src import usage
+from src.pipeline import MODEL_DIR, ExpenseClassifierPipeline
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Lifecycle management - startup and shutdown"""
-    global pipeline, start_time
-    
-    # Startup
-    print("=" * 60)
-    print("Starting Smart Expense Classifier API")
-    print("=" * 60)
-    
-    # Validate configuration
-    try:
-        settings.validate()
-        print(f"✓ Configuration validated")
-    except Exception as e:
-        print(f"✗ Configuration error: {e}")
-        raise
-    
-    # Initialize pipeline
-    try:
-        print(f"Loading models from: {settings.MODELS_DIR}")
-        
-        config = {
-            'model_path': str(settings.MODEL_PATH),
-            'vectorizer_path': str(settings.VECTORIZER_PATH),
-            'label_encoder_path': str(settings.LABEL_ENCODER_PATH),
-            'enable_spelling_correction': settings.ENABLE_SPELLING_CORRECTION,
-            'groq_api_key': settings.GROQ_API_KEY
-        }
-        
-        pipeline = ExpenseClassifierPipeline(config)
-        print(f"✓ Pipeline initialized successfully")
-        
-        # Test prediction
-        test_result = pipeline.predict("test transaction", enable_spelling=False)
-        if test_result['success']:
-            print(f"✓ Test prediction successful")
-        else:
-            print(f"⚠ Test prediction failed: {test_result.get('error')}")
-        
-    except Exception as e:
-        print(f"✗ Failed to initialize pipeline: {e}")
-        import traceback
-        traceback.print_exc()
-        raise
-    
-    start_time = time.time()
-    
-    print("=" * 60)
-    print(f"API started successfully on http://{settings.HOST}:{settings.PORT}")
-    print(f"Documentation: http://{settings.HOST}:{settings.PORT}/docs")
-    print("=" * 60)
-    
+    app.state.pipeline = ExpenseClassifierPipeline(config.GROQ_API_KEY)
+    app.state.pipeline.predict("paid for coffee")  # stop here if the models cannot predict
+    app.state.started = time.time()
+    if not app.state.pipeline.llm.available:
+        print("No GROQ_API_KEY: the LLM fallback is off, language models are used instead.")
     yield
-    
-    # Shutdown
-    print("\nShutting down API...")
-    print(f"Total requests processed: {request_count}")
-    if request_count > 0:
-        avg_time = total_response_time / request_count
-        print(f"Average response time: {avg_time:.2f}ms")
 
 
-# Create FastAPI app
 app = FastAPI(
-    title=settings.API_TITLE,
-    description=settings.API_DESCRIPTION,
-    version=settings.API_VERSION,
-    docs_url="/docs",
-    redoc_url="/redoc",
-    lifespan=lifespan
+    title="Smart Expense Classifier",
+    description="Predicts the category of an expense written in Arabic, English or both.",
+    version=config.VERSION,
+    lifespan=lifespan,
 )
-
-# Add CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 
 
-# API Key security - protect all endpoints
-api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+def check_api_key(key: str = Security(APIKeyHeader(name="X-API-Key", auto_error=False))):
+    if config.API_KEYS and key not in config.API_KEYS:
+        raise HTTPException(401, "Invalid or missing API key. Send it in the X-API-Key header.")
 
 
-async def require_api_key(api_key: str = Security(api_key_header)):
-    """
-    Require X-API-Key header when APP_API_KEY / API_KEYS is configured.
-    If no keys are configured, the API runs open (local development).
-    """
-    if not settings.API_KEYS:
-        return None
-    if not api_key or api_key not in settings.API_KEYS:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or missing API key. Send it as X-API-Key header."
-        )
-    return api_key
+def pipeline(request: Request) -> ExpenseClassifierPipeline:
+    return request.app.state.pipeline
 
 
-# Request timing middleware
-@app.middleware("http")
-async def add_process_time_header(request: Request, call_next):
-    """Add processing time header to all responses"""
-    global request_count, total_response_time
-    
-    start = time.time()
-    response = await call_next(request)
-    process_time = (time.time() - start) * 1000  # Convert to ms
-    
-    response.headers["X-Process-Time"] = f"{process_time:.2f}ms"
-    
-    # Update statistics
-    request_count += 1
-    total_response_time += process_time
-    
-    return response
-
-
-# Exception handlers
 @app.exception_handler(HTTPException)
-async def http_exception_handler(request: Request, exc: HTTPException):
-    """Handle HTTP exceptions"""
-    return JSONResponse(
-        status_code=exc.status_code,
-        content={
-            "success": False,
-            "error": exc.detail,
-            "detail": None
-        }
-    )
+async def http_error(request: Request, error: HTTPException):
+    return JSONResponse({"success": False, "error": error.detail}, error.status_code)
 
 
-@app.exception_handler(Exception)
-async def general_exception_handler(request: Request, exc: Exception):
-    """Handle general exceptions"""
-    print(f"Unexpected error: {exc}")
-    import traceback
-    traceback.print_exc()
-    
-    return JSONResponse(
-        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        content={
-            "success": False,
-            "error": "Internal server error",
-            "detail": str(exc) if settings.LOG_LEVEL == "DEBUG" else None
-        }
-    )
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, error: RequestValidationError):
+    first = error.errors()[0]
+    if first["loc"][-1] == "text" and first["type"] == "string_too_short":
+        return JSONResponse({"success": False, "error": "Please write what you paid for."}, 422)
+    return JSONResponse({"success": False, "error": f"{first['loc'][-1]}: {first['msg']}"}, 422)
 
 
-# Root endpoint
-@app.get("/", tags=["Root"])
-async def root():
-    """Root endpoint - API information"""
-    return {
-        "name": settings.API_TITLE,
-        "version": settings.API_VERSION,
-        "description": settings.API_DESCRIPTION,
-        "docs": "/docs",
-        "health": "/api/v1/health",
-        "predict": "/api/v1/predict"
-    }
+# Plain "def" endpoints run in threads, so one slow LLM call does not block other users.
+predict_routes = APIRouter(prefix="/api/v1/predict", tags=["Prediction"], dependencies=[Depends(check_api_key)])
 
 
-# Health check endpoint
-@app.get(
-    "/api/v1/health",
-    response_model=HealthResponse,
-    tags=["Health"],
-    summary="Health check",
-    description="Check API health status and get statistics"
-)
-async def health_check():
-    """Health check endpoint"""
-    uptime = time.time() - start_time if start_time else 0
-    avg_response_time = total_response_time / request_count if request_count > 0 else 0
-    
-    return HealthResponse(
-        status="healthy",
-        api_version=settings.API_VERSION,
-        models_loaded=pipeline is not None,
-        uptime_seconds=round(uptime, 2),
-        total_requests=request_count,
-        avg_response_time_ms=round(avg_response_time, 2)
-    )
-
-
-# Helper function for prediction (reusable)
-async def _predict_with_pipeline(request: PredictRequest, model_name: str = "default"):
-    """Common prediction logic"""
-    try:
-        result = pipeline.predict(
-            text=request.text,
-            enable_spelling=request.enable_spelling_correction
-        )
-        
-        if not result['success']:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=result.get('error', 'Prediction failed')
-            )
-        
-        data = result['data']
-        prediction_data = PredictionData(
-            category=data['category'],
-            confidence=data['confidence'],
-            original_text=data['original_text'],
-            corrected_text=data.get('corrected_text'),
-            language=data['language'],
-            corrections_made=data.get('corrections_made', []),
-            spelling_method=data.get('spelling_method', 'disabled'),
-            top_3_predictions=data['top_3_predictions'],
-            processing_time_ms=data['processing_time_ms'],
-            layer_times=data['layer_times'],
-            model_used=f"{model_name}_model",
-            model_version=data.get('model_version', '1.0.0'),
-            api_version=settings.API_VERSION,
-            timestamp=datetime.utcnow().isoformat() + 'Z',
-            routed=data.get('routed', False),
-            route_reason=data.get('route_reason', '')
-        )
-        
-        return PredictResponse(success=True, data=prediction_data, error=None)
-        
-    except HTTPException:
-        raise
-    except Exception as e:
-        print(f"Prediction error: {e}")
-        import traceback
-        traceback.print_exc()
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Prediction failed: {str(e)}"
-        )
-
-
-# API 1: Default prediction
-@app.post("/api/v1/predict", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
-async def predict(request: PredictRequest):
-    """Default prediction — universal model, auto-detects language"""
-    return await _predict_with_pipeline(request, "universal")
-
-
-# API 2: English-optimized
-@app.post("/api/v1/predict/english", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
-async def predict_english(request: PredictRequest):
-    """English-optimized endpoint"""
-    return await _predict_with_pipeline(request, "english")
-
-
-# API 3: Arabic-optimized
-@app.post("/api/v1/predict/arabic", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
-async def predict_arabic(request: PredictRequest):
-    """Arabic-optimized endpoint"""
-    return await _predict_with_pipeline(request, "arabic")
-
-
-# API 4: Code-switching optimized
-@app.post("/api/v1/predict/mixed", response_model=PredictResponse, tags=["Prediction"], dependencies=[Depends(require_api_key)])
-async def predict_mixed(request: PredictRequest):
-    """Mixed Arabic-English (code-switched) endpoint"""
-    return await _predict_with_pipeline(request, "mixed")
-
-
-# API 5: Multi-expense — splits input and classifies each expense separately
-@app.post(
-    "/api/v1/predict/multi",
-    tags=["Prediction"],
-    dependencies=[Depends(require_api_key)],
-    summary="Classify multiple expenses in one sentence",
-    description="Splits input on Arabic/English conjunctions and classifies each expense independently"
-)
-async def predict_multi(request: PredictRequest):
+@predict_routes.post("", response_model=PredictResponse)
+def predict(body: PredictRequest, model=Depends(pipeline)):
     """
-    Handle a query containing multiple expenses.
+    Classify one expense. The language is detected automatically.
 
-    Example input:
-      'bought coffee and paid uber and electricity bill'
-      'اشتريت من ستاربكس وركبت أوبر ودفعت فاتورة النت'
-      'دفعت KFC وبعدين ركبت Uber, then paid Netflix'
-
-    Returns a list of predictions, one per detected expense.
+    If the text does not say what the money was for, `category` is null: show `message` to the user.
     """
-    try:
-        result = pipeline.predict_multi(
-            text=request.text,
-            enable_spelling=request.enable_spelling_correction
-        )
-
-        if not result.get('success'):
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=result.get('error', 'Multi prediction failed')
-            )
-
-        return {
-            "success"                 : True,
-            "is_multi"                : result['is_multi'],
-            "count"                   : result['count'],
-            "expenses"                : result['expenses'],
-            "total_processing_time_ms": result['total_processing_time_ms'],
-            "timestamp"               : datetime.utcnow().isoformat() + 'Z'
-        }
-
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Multi prediction failed: {str(e)}"
-        )
+    return {"data": model.predict(body.text, body.use_llm, body.voice)}
 
 
-# Batch predict endpoint
-@app.post(
-    "/api/v1/predict/batch",
-    response_model=BatchPredictResponse,
-    tags=["Prediction"],
-    dependencies=[Depends(require_api_key)],
-    summary="Classify multiple transactions",
-    description="Classify multiple transactions in a single request (max 100)"
-)
-async def predict_batch(request: BatchPredictRequest):
-    """
-    Classify multiple transactions in batch.
-    
-    - **transactions**: List of transactions (max 100)
-    - **enable_spelling_correction**: Enable spelling correction for all
-    
-    Returns predictions for all transactions with timing information.
-    """
-    try:
-        start = time.time()
-        results = []
-        
-        for txn in request.transactions:
-            # Predict each transaction
-            result = pipeline.predict(
-                text=txn.text,
-                enable_spelling=request.enable_spelling_correction
-            )
-            
-            if result['success']:
-                data = result['data']
-                results.append(
-                    BatchPredictionResult(
-                        id=txn.id,
-                        category=data['category'],
-                        confidence=data['confidence'],
-                        language=data['language'],
-                        processing_time_ms=data['processing_time_ms']
-                    )
-                )
-            else:
-                # Handle individual failure
-                results.append(
-                    BatchPredictionResult(
-                        id=txn.id,
-                        category="Error",
-                        confidence=0.0,
-                        language="unknown",
-                        processing_time_ms=0.0
-                    )
-                )
-        
-        total_time = (time.time() - start) * 1000
-        avg_time = total_time / len(results) if results else 0
-        
-        return BatchPredictResponse(
-            success=True,
-            data={
-                "results": [r.dict() for r in results],
-                "total_processed": len(results),
-                "total_time_ms": round(total_time, 2),
-                "avg_time_per_transaction_ms": round(avg_time, 2)
-            },
-            error=None
-        )
-        
-    except Exception as e:
-        print(f"Batch prediction error: {e}")
-        import traceback
-        traceback.print_exc()
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Batch prediction failed: {str(e)}"
-        )
+@predict_routes.post("/multi", response_model=MultiResponse)
+def predict_multi(body: PredictRequest, model=Depends(pipeline)):
+    """Find and classify every expense in a sentence. Neighbours with the same category count as one."""
+    expenses = model.predict_multi(body.text, body.use_llm, body.voice)
+    return {"count": len(expenses), "expenses": expenses}
 
 
-# Categories endpoint
-@app.get(
-    "/api/v1/categories",
-    response_model=CategoriesResponse,
-    tags=["Information"],
-    summary="Get available categories",
-    description="Get list of all available expense categories"
-)
-async def get_categories():
-    """Get list of all available expense categories"""
-    try:
-        categories = pipeline.model.categories.tolist()
-        
-        return CategoriesResponse(
-            categories=categories,
-            total=len(categories)
-        )
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to get categories: {str(e)}"
-        )
+@predict_routes.post("/batch", response_model=BatchResponse)
+def predict_batch(body: BatchRequest, model=Depends(pipeline)):
+    """Classify up to 100 separate expenses."""
+    results = [{"id": item.id, **model.predict(item.text, body.use_llm)} for item in body.transactions]
+    return {"count": len(results), "results": results}
 
 
-# Models endpoint
-@app.get(
-    "/api/v1/models",
-    response_model=ModelsResponse,
-    tags=["Information"],
-    summary="Get model information",
-    description="Get information about the active universal model"
-)
-async def get_models():
-    """Get information about the active universal model"""
-    model_info = ModelInfo(
-        name="universal_logistic_regression",
-        version="2.0.0",
-        accuracy=0.9986,
-        size_kb=782.2,
-        avg_inference_time_ms=1.116
-    )
-    return ModelsResponse(
-        models=[model_info],
-        active_model="universal_logistic_regression"
-    )
+app.include_router(predict_routes)
 
 
-# Run the application
-if __name__ == "__main__":
-    import uvicorn
-    
-    uvicorn.run(
-        "api.main:app",
-        host=settings.HOST,
-        port=settings.PORT,
-        workers=settings.WORKERS,
-        reload=settings.RELOAD,
-        log_level=settings.LOG_LEVEL.lower()
-    )
+@app.get("/health", include_in_schema=False)
+@app.get("/api/v1/health", response_model=Health, tags=["Information"])
+def health(request: Request, model=Depends(pipeline)):
+    return {"status": "healthy", "version": config.VERSION, "llm_available": model.llm.available,
+            "uptime_seconds": round(time.time() - request.app.state.started, 1)}
+
+
+@app.get("/api/v1/usage", tags=["Information"])
+def llm_usage():
+    """Groq calls per day (UTC) and model since the server started, with the limits left after the last call."""
+    return {"days": usage.report()}
+
+
+@app.get("/api/v1/categories", tags=["Information"])
+def categories(model=Depends(pipeline)):
+    return {"categories": model.model.categories}
+
+
+@app.get("/api/v1/model", tags=["Information"])
+def model_information():
+    """Training data and measured accuracy of the model in use."""
+    return json.loads((MODEL_DIR / "metadata.json").read_text(encoding="utf-8"))
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return {"name": app.title, "version": config.VERSION, "docs": "/docs", "dashboard": "/dashboard/"}
+
+
+# The built dashboard (the Docker image builds it; locally use "npm run dev")
+if config.DASHBOARD_DIR.is_dir():
+    app.mount("/dashboard", StaticFiles(directory=config.DASHBOARD_DIR, html=True), name="dashboard")

@@ -9,6 +9,8 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.2
+  http: ^1.2.0 # online help
+  speech_to_text: ^7.3.0 # voice
 
 dev_dependencies:
   flutter_test:
@@ -20,8 +22,11 @@ flutter:
   
   assets:
     - assets/logo.png
-    - assets/tfidf_vectorizer.json
-    - assets/classifier.json
-    - assets/model_metadata.json
-    - assets/tfidf_vectorizer_arabic.json
-    - assets/classifier_arabic.json
+    - assets/expense_model.json
+
+  fonts: # Arabic letters only, cut from DejaVu Sans (see assets/fonts/LICENSE_DEJAVU)
+    - family: DejaVuSansArabic
+      fonts:
+        - asset: assets/fonts/DejaVuSansArabic.ttf
+        - asset: assets/fonts/DejaVuSansArabic-Bold.ttf
+          weight: 700

@@ -1,0 +1,5562 @@
+[
+{
+"text": "grabbed coffee this morning",
+"expenses": [
+{
+"text": "grabbed coffee this morning",
+"corrected": "grabbed coffee this morning",
+"category": "Food & Dining",
+"confidence": 0.9843,
+"message": null
+}
+]
+},
+{
+"text": "paid my water bill",
+"expenses": [
+{
+"text": "paid my water bill",
+"corrected": "paid my water bill",
+"category": "Utilities & Services",
+"confidence": 0.9969,
+"message": null
+}
+]
+},
+{
+"text": "bought groceries today",
+"expenses": [
+{
+"text": "bought groceries today",
+"corrected": "bought groceries today",
+"category": "Food & Dining",
+"confidence": 0.9639,
+"message": null
+}
+]
+},
+{
+"text": "doctor checkup",
+"expenses": [
+{
+"text": "doctor checkup",
+"corrected": "doctor checkup",
+"category": "Healthcare & Medical",
+"confidence": 0.9996,
+"message": null
+}
+]
+},
+{
+"text": "filled up gas",
+"expenses": [
+{
+"text": "filled up gas",
+"corrected": "filled up gas",
+"category": "Transportation",
+"confidence": 0.6974,
+"message": null
+}
+]
+},
+{
+"text": "Netflix monthly fee",
+"expenses": [
+{
+"text": "Netflix monthly fee",
+"corrected": "Netflix monthly fee",
+"category": "Entertainment & Recreation",
+"confidence": 0.781,
+"message": null
+}
+]
+},
+{
+"text": "sent money to family",
+"expenses": [
+{
+"text": "sent money to family",
+"corrected": "sent money to family",
+"category": "Financial Services",
+"confidence": 0.991,
+"message": null
+}
+]
+},
+{
+"text": "new shirt from mall",
+"expenses": [
+{
+"text": "new shirt from mall",
+"corrected": "new shirt from mall",
+"category": "Shopping & Retail",
+"confidence": 0.9991,
+"message": null
+}
+]
+},
+{
+"text": "parking ticket fine",
+"expenses": [
+{
+"text": "parking ticket fine",
+"corrected": "parking ticket fine",
+"category": "Government & Legal",
+"confidence": 0.9925,
+"message": null
+}
+]
+},
+{
+"text": "mosque donation box",
+"expenses": [
+{
+"text": "mosque donation box",
+"corrected": "mosque donation box",
+"category": "Charity & Donations",
+"confidence": 0.9959,
+"message": null
+}
+]
+},
+{
+"text": "went to starbucks with friends after work",
+"expenses": [
+{
+"text": "went to starbucks with friends after work",
+"corrected": "went to starbucks with friends after work",
+"category": "Food & Dining",
+"confidence": 0.8399,
+"message": null
+}
+]
+},
+{
+"text": "electricity bill came higher this month unfortunately",
+"expenses": [
+{
+"text": "electricity bill came higher this month unfortunately",
+"corrected": "electricity bill came higher this month unfortunately",
+"category": "Utilities & Services",
+"confidence": 0.9873,
+"message": null
+}
+]
+},
+{
+"text": "bought vegetables and chicken from the supermarket",
+"expenses": [
+{
+"text": "bought vegetables and chicken from the supermarket",
+"corrected": "bought vegetables and chicken from the supermarket",
+"category": "Food & Dining",
+"confidence": 0.9242,
+"message": null
+}
+]
+},
+{
+"text": "annual health checkup at the clinic today",
+"expenses": [
+{
+"text": "annual health checkup at the clinic today",
+"corrected": "annual health checkup at the clinic today",
+"category": "Healthcare & Medical",
+"confidence": 0.9973,
+"message": null
+}
+]
+},
+{
+"text": "took uber to airport early morning",
+"expenses": [
+{
+"text": "took uber to airport early morning",
+"corrected": "took uber to airport early morning",
+"category": "Transportation",
+"confidence": 0.999,
+"message": null
+}
+]
+},
+{
+"text": "spotify premium subscription just renewed again",
+"expenses": [
+{
+"text": "spotify premium subscription just renewed again",
+"corrected": "spotify premium subscription just renewed again",
+"category": "Entertainment & Recreation",
+"confidence": 0.9898,
+"message": null
+}
+]
+},
+{
+"text": "transferred some cash to my savings account",
+"expenses": [
+{
+"text": "transferred some cash to my savings account",
+"corrected": "transferred some cash to my savings account",
+"category": "Financial Services",
+"confidence": 0.9999,
+"message": null
+}
+]
+},
+{
+"text": "got new shoes and jacket from mall",
+"expenses": [
+{
+"text": "got new shoes and jacket from mall",
+"corrected": "got new shoes and jacket from mall",
+"category": "Shopping & Retail",
+"confidence": 0.9999,
+"message": null
+}
+]
+},
+{
+"text": "paid the speeding ticket from last week",
+"expenses": [
+{
+"text": "paid the speeding ticket from last week",
+"corrected": "paid the speeding ticket from last week",
+"category": "Government & Legal",
+"confidence": 0.8725,
+"message": null
+}
+]
+},
+{
+"text": "monthly donation to local charity as usual",
+"expenses": [
+{
+"text": "monthly donation to local charity as usual",
+"corrected": "monthly donation to local charity as usual",
+"category": "Charity & Donations",
+"confidence": 0.9998,
+"message": null
+}
+]
+},
+{
+"text": "bought lunch at that new burger place downtown",
+"expenses": [
+{
+"text": "bought lunch at that new burger place downtown",
+"corrected": "bought lunch at that new burger place downtown",
+"category": "Food & Dining",
+"confidence": 0.8666,
+"message": null
+}
+]
+},
+{
+"text": "phone bill payment for this month is done",
+"expenses": [
+{
+"text": "phone bill payment for this month is done",
+"corrected": "phone bill payment for this month is done",
+"category": "Utilities & Services",
+"confidence": 0.9498,
+"message": null
+}
+]
+},
+{
+"text": "dentist appointment for cleaning my teeth",
+"expenses": [
+{
+"text": "dentist appointment for cleaning my teeth",
+"corrected": "dentist appointment for cleaning my teeth",
+"category": "Healthcare & Medical",
+"confidence": 0.9931,
+"message": null
+}
+]
+},
+{
+"text": "bus fare to work and back home",
+"expenses": [
+{
+"text": "bus fare to work and back home",
+"corrected": "bus fare to work and back home",
+"category": "Transportation",
+"confidence": 0.8049,
+"message": null
+}
+]
+},
+{
+"text": "renewed my gym membership for another year",
+"expenses": [
+{
+"text": "renewed my gym membership for another year",
+"corrected": "renewed my gym membership for another year",
+"category": "Entertainment & Recreation",
+"confidence": 0.9806,
+"message": null
+}
+]
+},
+{
+"text": "i went to the restaurant with my family yesterday evening and we ordered pizza burgers and drinks it was expensive but delicious",
+"expenses": [
+{
+"text": "i went to the restaurant with my family yesterday evening and we ordered pizza burgers and drinks it was expensive but delicious",
+"corrected": "i went to the restaurant with my family yesterday evening and we ordered pizza burgers and drinks it was expensive but delicious",
+"category": "Food & Dining",
+"confidence": 0.9406,
+"message": null
+}
+]
+},
+{
+"text": "the internet bill arrived today and its higher than last month because we upgraded to faster speed",
+"expenses": [
+{
+"text": "the internet bill arrived today and its higher than last month because we upgraded to faster speed",
+"corrected": "the internet bill arrived today and its higher than last month because we upgraded to faster speed",
+"category": "Utilities & Services",
+"confidence": 0.9462,
+"message": null
+}
+]
+},
+{
+"text": "i did my monthly grocery shopping at carrefour and bought rice chicken vegetables fruits milk and cleaning supplies",
+"expenses": [
+{
+"text": "i did my monthly grocery shopping at carrefour and bought rice chicken vegetables fruits milk",
+"corrected": "i did my monthly grocery shopping at carrefour and bought rice chicken vegetables fruits milk",
+"category": "Food & Dining",
+"confidence": 0.9999,
+"message": null
+},
+{
+"text": "cleaning supplies",
+"corrected": "cleaning supplies",
+"category": "Shopping & Retail",
+"confidence": 0.8499,
+"message": null
+}
+]
+},
+{
+"text": "i had an appointment with the specialist doctor for my back pain and he prescribed some medicine and physiotherapy",
+"expenses": [
+{
+"text": "i had an appointment with the specialist doctor for my back pain and he prescribed some medicine and physiotherapy",
+"corrected": "i had an appointment with the specialist doctor for my back pain and he prescribed some medicine and physiotherapy",
+"category": "Healthcare & Medical",
+"confidence": 0.9999,
+"message": null
+}
+]
+},
+{
+"text": "i took a taxi to the meeting because my car broke down and i was running late so i had no choice",
+"expenses": [
+{
+"text": "i took a taxi to the meeting because my car broke down",
+"corrected": "i took a taxi to the meeting because my car broke down",
+"category": "Transportation",
+"confidence": 0.9993,
+"message": null
+},
+{
+"text": "i was running late so i had no choice",
+"corrected": "i was running late so i had no choice",
+"category": "Food & Dining",
+"confidence": 0.8014,
+"message": null
+}
+]
+},
+{
+"text": "i bought tickets for the concert next month online and also paid for parking reservation in advance",
+"expenses": [
+{
+"text": "i bought tickets for the concert next month online and also paid for parking reservation in advance",
+"corrected": "i bought tickets for the concert next month online and also paid for parking reservation in advance",
+"category": "Entertainment & Recreation",
+"confidence": 0.8421,
+"message": null
+}
+]
+},
+{
+"text": "i withdrew cash from the atm because i needed to pay someone who doesnt accept card payments",
+"expenses": [
+{
+"text": "i withdrew cash from the atm because i needed to pay someone who doesnt accept card payments",
+"corrected": "i withdrew cash from the atm because i needed to pay someone who doesnt accept card payments",
+"category": "Financial Services",
+"confidence": 0.9994,
+"message": null
+}
+]
+},
+{
+"text": "i went shopping for new clothes and ended up buying two shirts three pairs of socks and a belt from the sale section",
+"expenses": [
+{
+"text": "i went shopping for new clothes and ended up buying two shirts three pairs of socks and a belt from the sale section",
+"corrected": "i went shopping for new clothes and ended up buying two shirts three pairs of socks and a belt from the sale section",
+"category": "Shopping & Retail",
+"confidence": 0.9854,
+"message": null
+}
+]
+},
+{
+"text": "i finally paid the traffic violation fine that i had been postponing for weeks now its settled",
+"expenses": [
+{
+"text": "i finally paid the traffic violation fine that i had been postponing for weeks now its settled",
+"corrected": "i finally paid the traffic violation fine that i had been postponing for weeks now its settled",
+"category": "Government & Legal",
+"confidence": 0.9947,
+"message": null
+}
+]
+},
+{
+"text": "i donated to the charity fundraiser campaign at work because they are helping families affected by floods",
+"expenses": [
+{
+"text": "i donated to the charity fundraiser campaign at work because they are helping families affected by floods",
+"corrected": "i donated to the charity fundraiser campaign at work because they are helping families affected by floods",
+"category": "Charity & Donations",
+"confidence": 0.9985,
+"message": null
+}
+]
+},
+{
+"text": "شريت قهوة الصبح",
+"expenses": [
+{
+"text": "شريت قهوة الصبح",
+"corrected": "شريت قهوة الصبح",
+"category": "Food & Dining",
+"confidence": 0.7224,
+"message": null
+}
+]
+},
+{
+"text": "دفعت فاتورة الكهرباء",
+"expenses": [
+{
+"text": "دفعت فاتورة الكهرباء",
+"corrected": "دفعت فاتورة الكهرباء",
+"category": "Utilities & Services",
+"confidence": 0.9999,
+"message": null
+}
+]
+},
+{
+"text": "رحت السوبرماركت",
+"expenses": [
+{
+"text": "رحت السوبرماركت",
+"corrected": "رحت السوبرماركت",
+"category": "Food & Dining",
+"confidence": 0.8422,
+"message": null
+}
+]
+},
+{
+"text": "موعد عند الدكتور",
+"expenses": [
+{
+"text": "موعد عند الدكتور",
+"corrected": "موعد عند الدكتور",
+"category": "Healthcare & Medical",
+"confidence": 0.9943,
+"message": null
+}
+]
+},
+{
+"text": "عبيت بنزين",
+"expenses": [
+{
+"text": "عبيت بنزين",
+"corrected": "عبيت بنزين",
+"category": "Transportation",
+"confidence": 0.9957,
+"message": null
+}
+]
+},
+{
+"text": "اشتراك نتفلكس",
+"expenses": [
+{
+"text": "اشتراك نتفلكس",
+"corrected": "اشتراك نتفلكس",
+"category": "Entertainment & Recreation",
+"confidence": 0.98,
+"message": null
+}
+]
+},
+{
+"text": "حولت فلوس",
+"expenses": [
+{
+"text": "حولت فلوس",
+"corrected": "حولت فلوس",
+"category": "Financial Services",
+"confidence": 0.9929,
+"message": null
+}
+]
+},
+{
+"text": "شريت بلوزة جديدة",
+"expenses": [
+{
+"text": "شريت بلوزة جديدة",
+"corrected": "شريت بلوزة جديدة",
+"category": "Shopping & Retail",
+"confidence": 0.6433,
+"message": null
+}
+]
+},
+{
+"text": "غرامة مخالفة",
+"expenses": [
+{
+"text": "غرامة مخالفة",
+"corrected": "غرامة مخالفة",
+"category": "Government & Legal",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "تبرعت للجمعية",
+"expenses": [
+{
+"text": "تبرعت للجمعية",
+"corrected": "تبرعت للجمعية",
+"category": "Charity & Donations",
+"confidence": 0.9958,
+"message": null
+}
+]
+},
+{
+"text": "رحت مطعم نانا مع العيلة وطلبنا برجر وبطاطس",
+"expenses": [
+{
+"text": "رحت مطعم نانا مع العيلة وطلبنا برجر وبطاطس",
+"corrected": "رحت مطعم نانا مع العيلة وطلبنا برجر وبطاطس",
+"category": "Food & Dining",
+"confidence": 0.9993,
+"message": null
+}
+]
+},
+{
+"text": "فاتورة الماي جات اليوم والحمدلله مو غالية",
+"expenses": [
+{
+"text": "فاتورة الماي جات اليوم والحمدلله مو غالية",
+"corrected": "فاتورة الماي جات اليوم والحمدلله مو غالية",
+"category": "Utilities & Services",
+"confidence": 0.9219,
+"message": null
+}
+]
+},
+{
+"text": "شريت خضار ولحم من السوق المركزي",
+"expenses": [
+{
+"text": "شريت خضار ولحم من السوق المركزي",
+"corrected": "شريت خضار ولحم من السوق المركزي",
+"category": "Food & Dining",
+"confidence": 0.7739,
+"message": null
+}
+]
+},
+{
+"text": "رحت المستشفى عشان الكشف الدوري السنوي",
+"expenses": [
+{
+"text": "رحت المستشفى عشان الكشف الدوري السنوي",
+"corrected": "رحت المستشفى عشان الكشف الدوري السنوي",
+"category": "Healthcare & Medical",
+"confidence": 0.9891,
+"message": null
+}
+]
+},
+{
+"text": "ركبت تاكسي للمطار الساعة خمس الفجر",
+"expenses": [
+{
+"text": "ركبت تاكسي للمطار الساعة خمس الفجر",
+"corrected": "ركبت تاكسي للمطار الساعة خمس الفجر",
+"category": "Transportation",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "جددت اشتراك سبوتفاي الشهر هذا",
+"expenses": [
+{
+"text": "جددت اشتراك سبوتفاي الشهر هذا",
+"corrected": "جددت اشتراك سبوتفاي الشهر هذا",
+"category": "Entertainment & Recreation",
+"confidence": 0.9762,
+"message": null
+}
+]
+},
+{
+"text": "حولت مبلغ لحساب التوفير حقي",
+"expenses": [
+{
+"text": "حولت مبلغ لحساب التوفير حقي",
+"corrected": "حولت مبلغ لحساب التوفير حقي",
+"category": "Financial Services",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "شريت حذاء وجاكيت من المول",
+"expenses": [
+{
+"text": "شريت حذاء وجاكيت من المول",
+"corrected": "شريت حذاء وجاكيت من المول",
+"category": "Shopping & Retail",
+"confidence": 0.9963,
+"message": null
+}
+]
+},
+{
+"text": "دفعت مخالفة السرعة اللي من الاسبوع الماضي",
+"expenses": [
+{
+"text": "دفعت مخالفة السرعة اللي من الاسبوع الماضي",
+"corrected": "دفعت مخالفة السرعة اللي من الاسبوع الماضي",
+"category": "Government & Legal",
+"confidence": 0.9402,
+"message": null
+}
+]
+},
+{
+"text": "التبرع الشهري للجمعية الخيرية",
+"expenses": [
+{
+"text": "التبرع الشهري للجمعية الخيرية",
+"corrected": "التبرع الشهري للجمعية الخيرية",
+"category": "Charity & Donations",
+"confidence": 0.9828,
+"message": null
+}
+]
+},
+{
+"text": "طلبت غداء من مطعم التوصيل",
+"expenses": [
+{
+"text": "طلبت غداء من مطعم التوصيل",
+"corrected": "طلبت غداء من مطعم التوصيل",
+"category": "Food & Dining",
+"confidence": 0.9996,
+"message": null
+}
+]
+},
+{
+"text": "سددت فاتورة الجوال الشهرية",
+"expenses": [
+{
+"text": "سددت فاتورة الجوال الشهرية",
+"corrected": "سددت فاتورة الجوال الشهرية",
+"category": "Utilities & Services",
+"confidence": 0.9964,
+"message": null
+}
+]
+},
+{
+"text": "موعد مع دكتور الاسنان للتنظيف",
+"expenses": [
+{
+"text": "موعد مع دكتور الاسنان للتنظيف",
+"corrected": "موعد مع دكتور الاسنان للتنظيف",
+"category": "Healthcare & Medical",
+"confidence": 0.999,
+"message": null
+}
+]
+},
+{
+"text": "أجرة الباص رايح جاي من الشغل",
+"expenses": [
+{
+"text": "أجرة الباص رايح جاي من الشغل",
+"corrected": "أجرة الباص رايح جاي من الشغل",
+"category": "Transportation",
+"confidence": 0.5419,
+"message": null
+}
+]
+},
+{
+"text": "جددت عضوية النادي الرياضي سنة كاملة",
+"expenses": [
+{
+"text": "جددت عضوية النادي الرياضي سنة كاملة",
+"corrected": "جددت عضوية النادي الرياضي سنة كاملة",
+"category": "Entertainment & Recreation",
+"confidence": 0.9769,
+"message": null
+}
+]
+},
+{
+"text": "رحت المطعم امس مع الاهل وطلبنا بيتزا وباستا ومشروبات وحلى وكان الحساب غالي بس كان طعمه ممتاز",
+"expenses": [
+{
+"text": "رحت المطعم امس مع الاهل وطلبنا بيتزا وباستا ومشروبات وحلى وكان الحساب غالي بس كان طعمه ممتاز",
+"corrected": "رحت المطعم امس مع الاهل وطلبنا بيتزا وباستا ومشروبات وحلى وكان الحساب غالي بس كان طعمه ممتاز",
+"category": "Food & Dining",
+"confidence": 0.9858,
+"message": null
+}
+]
+},
+{
+"text": "فاتورة الانترنت جات اليوم واكتشفت انها اغلى من الشهر الماضي لان رفعنا سرعة الباقة",
+"expenses": [
+{
+"text": "فاتورة الانترنت جات اليوم واكتشفت انها اغلى من الشهر الماضي لان رفعنا سرعة الباقة",
+"corrected": "فاتورة الانترنت جات اليوم واكتشفت انها اغلى من الشهر الماضي لان رفعنا سرعة الباقة",
+"category": "Utilities & Services",
+"confidence": 0.9048,
+"message": null
+}
+]
+},
+{
+"text": "سويت تسوق شهري كبير من كارفور وشريت رز دجاج خضار فواكه حليب ومستلزمات تنظيف كثيرة",
+"expenses": [
+{
+"text": "سويت تسوق شهري كبير من كارفور",
+"corrected": "سويت تسوق شهري كبير من كارفور",
+"category": "Shopping & Retail",
+"confidence": 0.9445,
+"message": null
+},
+{
+"text": "شريت رز دجاج خضار فواكه حليب ومستلزمات تنظيف كثيرة",
+"corrected": "شريت رز دجاج خضار فواكه حليب ومستلزمات تنظيف كثيرة",
+"category": "Food & Dining",
+"confidence": 0.9994,
+"message": null
+}
+]
+},
+{
+"text": "رحت للدكتور المختص عشان الام الظهر اللي عندي ووصف لي علاج وجلسات علاج طبيعي",
+"expenses": [
+{
+"text": "رحت للدكتور المختص عشان الام الظهر اللي عندي ووصف لي علاج وجلسات علاج طبيعي",
+"corrected": "رحت للدكتور المختص عشان الام الظهر اللي عندي ووصف لي علاج وجلسات علاج طبيعي",
+"category": "Healthcare & Medical",
+"confidence": 0.9993,
+"message": null
+}
+]
+},
+{
+"text": "ركبت تاكسي للاجتماع لان سيارتي خربانة وكنت متأخر وما كان عندي خيار ثاني",
+"expenses": [
+{
+"text": "ركبت تاكسي للاجتماع لان سيارتي خربانة وكنت متأخر",
+"corrected": "ركبت تاكسي للاجتماع لان سيارتي خربانة وكنت متأخر",
+"category": "Transportation",
+"confidence": 0.9994,
+"message": null
+},
+{
+"text": "ما كان عندي خيار ثاني",
+"corrected": "ما كان عندي خيار ثاني",
+"category": "Food & Dining",
+"confidence": 0.933,
+"message": null
+}
+]
+},
+{
+"text": "شريت تذاكر الحفلة الموسيقية الشهر الجاي من النت وكمان دفعت حجز موقف سيارة مقدما",
+"expenses": [
+{
+"text": "شريت تذاكر الحفلة الموسيقية الشهر الجاي من النت",
+"corrected": "شريت تذاكر الحفلة الموسيقية الشهر الجاي من النت",
+"category": "Entertainment & Recreation",
+"confidence": 0.9262,
+"message": null
+},
+{
+"text": "دفعت حجز موقف سيارة مقدما",
+"corrected": "دفعت حجز موقف سيارة مقدما",
+"category": "Transportation",
+"confidence": 0.9088,
+"message": null
+}
+]
+},
+{
+"text": "سحبت كاش من الصراف الالي لان كان لازم ادفع لشخص ما يقبل بطاقة ائتمان",
+"expenses": [
+{
+"text": "سحبت كاش من الصراف الالي لان كان لازم ادفع لشخص ما يقبل بطاقة ائتمان",
+"corrected": "سحبت كاش من الصراف الالي لان كان لازم ادفع لشخص ما يقبل بطاقة ائتمان",
+"category": "Financial Services",
+"confidence": 0.9928,
+"message": null
+}
+]
+},
+{
+"text": "رحت اتسوق ملابس جديدة واخذت قميصين وثلاث شرابات وحزام من قسم التخفيضات",
+"expenses": [
+{
+"text": "رحت اتسوق ملابس جديدة واخذت قميصين وثلاث شرابات وحزام من قسم التخفيضات",
+"corrected": "رحت اتسوق ملابس جديدة واخذت قميصين وثلاث شرابات وحزام من قسم التخفيضات",
+"category": "Shopping & Retail",
+"confidence": 0.9416,
+"message": null
+}
+]
+},
+{
+"text": "اخيرا دفعت غرامة المخالفة المرورية اللي كنت اأجلها من اسابيع والحمدلله خلصت",
+"expenses": [
+{
+"text": "اخيرا دفعت غرامة المخالفة المرورية اللي كنت اأجلها من اسابيع والحمدلله خلصت",
+"corrected": "اخيرا دفعت غرامة المخالفة المرورية اللي كنت اأجلها من اسابيع والحمدلله خلصت",
+"category": "Government & Legal",
+"confidence": 0.9817,
+"message": null
+}
+]
+},
+{
+"text": "تبرعت لحملة جمع التبرعات في الشغل لانهم يساعدون عائلات متضررة من السيول",
+"expenses": [
+{
+"text": "تبرعت لحملة جمع التبرعات في الشغل لانهم يساعدون عائلات متضررة من السيول",
+"corrected": "تبرعت لحملة جمع التبرعات في الشغل لانهم يساعدون عائلات متضررة من السيول",
+"category": "Charity & Donations",
+"confidence": 0.9814,
+"message": null
+}
+]
+},
+{
+"text": "اكلت في KFC اليوم",
+"expenses": [
+{
+"text": "اكلت في KFC اليوم",
+"corrected": "اكلت في KFC اليوم",
+"category": "Food & Dining",
+"confidence": 0.9979,
+"message": null
+}
+]
+},
+{
+"text": "دفعت Netflix subscription",
+"expenses": [
+{
+"text": "دفعت Netflix subscription",
+"corrected": "دفعت Netflix subscription",
+"category": "Entertainment & Recreation",
+"confidence": 0.9746,
+"message": null
+}
+]
+},
+{
+"text": "رحت Doctor للكشف",
+"expenses": [
+{
+"text": "رحت Doctor للكشف",
+"corrected": "رحت Doctor للكشف",
+"category": "Healthcare & Medical",
+"confidence": 0.9987,
+"message": null
+}
+]
+},
+{
+"text": "شريت من Amazon",
+"expenses": [
+{
+"text": "شريت من Amazon",
+"corrected": "شريت من Amazon",
+"category": "Shopping & Retail",
+"confidence": 0.9977,
+"message": null
+}
+]
+},
+{
+"text": "ركبت Uber للمول",
+"expenses": [
+{
+"text": "ركبت Uber للمول",
+"corrected": "ركبت Uber للمول",
+"category": "Transportation",
+"confidence": 0.9998,
+"message": null
+}
+]
+},
+{
+"text": "رحت Starbucks مع صاحبي وشربنا قهوة",
+"expenses": [
+{
+"text": "رحت Starbucks مع صاحبي وشربنا قهوة",
+"corrected": "رحت Starbucks مع صاحبي وشربنا قهوة",
+"category": "Food & Dining",
+"confidence": 0.9861,
+"message": null
+}
+]
+},
+{
+"text": "دفعت electricity bill من تطبيق البنك",
+"expenses": [
+{
+"text": "دفعت electricity bill من تطبيق البنك",
+"corrected": "دفعت electricity bill من تطبيق البنك",
+"category": "Utilities & Services",
+"confidence": 0.866,
+"message": null
+}
+]
+},
+{
+"text": "رحت Pharmacy وشريت medicine للبرد",
+"expenses": [
+{
+"text": "رحت Pharmacy وشريت medicine للبرد",
+"corrected": "رحت Pharmacy وشريت medicine للبرد",
+"category": "Healthcare & Medical",
+"confidence": 1.0,
+"message": null
+}
+]
+},
+{
+"text": "حولت money لحساب savings الخاص بي",
+"expenses": [
+{
+"text": "حولت money لحساب savings الخاص بي",
+"corrected": "حولت money لحساب savings الخاص بي",
+"category": "Financial Services",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "شريت shoes جديدة من Nike store",
+"expenses": [
+{
+"text": "شريت shoes جديدة من Nike store",
+"corrected": "شريت shoes جديدة من Nike store",
+"category": "Shopping & Retail",
+"confidence": 0.9977,
+"message": null
+}
+]
+},
+{
+"text": "رحت McDonald's مع الاولاد وطلبنا happy meal وchicken nuggets وفرنش فرايز وكان الحساب تقريبا مية ريال",
+"expenses": [
+{
+"text": "رحت McDonald's مع الاولاد وطلبنا happy meal وchicken nuggets وفرنش فرايز",
+"corrected": "رحت McDonald's مع الاولاد وطلبنا happy meal وchicken nuggets وفرنش فرايز",
+"category": "Food & Dining",
+"confidence": 0.9434,
+"message": null
+},
+{
+"text": "كان الحساب تقريبا مية ريال",
+"corrected": "كان الحساب تقريبا مية ريال",
+"category": "Financial Services",
+"confidence": 0.8457,
+"message": null
+}
+]
+},
+{
+"text": "دفعت internet bill اليوم من موقع stc وكانت الفاتورة اغلى شوي من الشهر الماضي",
+"expenses": [
+{
+"text": "دفعت internet bill اليوم من موقع stc وكانت الفاتورة اغلى شوي من الشهر الماضي",
+"corrected": "دفعت internet bill اليوم من موقع stc وكانت الفاتورة اغلى شوي من الشهر الماضي",
+"category": "Utilities & Services",
+"confidence": 0.9989,
+"message": null
+}
+]
+},
+{
+"text": "رحت Hospital لان كان عندي موعد مع specialist doctor عشان الام الركبة والمفاصل",
+"expenses": [
+{
+"text": "رحت Hospital لان كان عندي موعد مع specialist doctor عشان الام الركبة والمفاصل",
+"corrected": "رحت Hospital لان كان عندي موعد مع specialist doctor عشان الام الركبة والمفاصل",
+"category": "Healthcare & Medical",
+"confidence": 0.9996,
+"message": null
+}
+]
+},
+{
+"text": "ركبت Careem من البيت للoffice الصبح لان سيارتي كانت عند الwarsha للصيانة",
+"expenses": [
+{
+"text": "ركبت Careem من البيت للoffice الصبح لان سيارتي كانت عند الwarsha للصيانة",
+"corrected": "ركبت Careem من البيت للoffice الصبح لان سيارتي كانت عند الwarsha للصيانة",
+"category": "Transportation",
+"confidence": 0.8924,
+"message": null
+}
+]
+},
+{
+"text": "شريت clothes جديدة من Zara في المول واخذت shirt وpants وjacket من التخفيضات",
+"expenses": [
+{
+"text": "شريت clothes جديدة من Zara في المول واخذت shirt وpants وjacket من التخفيضات",
+"corrected": "شريت clothes جديدة من Zara في المول واخذت shirt وpants وjacket من التخفيضات",
+"category": "Shopping & Retail",
+"confidence": 0.9992,
+"message": null
+}
+]
+},
+{
+"text": "coffee",
+"expenses": [
+{
+"text": "coffee",
+"corrected": "coffee",
+"category": "Food & Dining",
+"confidence": 0.9652,
+"message": null
+}
+]
+},
+{
+"text": "doctor",
+"expenses": [
+{
+"text": "doctor",
+"corrected": "doctor",
+"category": "Healthcare & Medical",
+"confidence": 0.9967,
+"message": null
+}
+]
+},
+{
+"text": "bus",
+"expenses": [
+{
+"text": "bus",
+"corrected": "bus",
+"category": "Transportation",
+"confidence": 0.9985,
+"message": null
+}
+]
+},
+{
+"text": "electricity",
+"expenses": [
+{
+"text": "electricity",
+"corrected": "electricity",
+"category": "Utilities & Services",
+"confidence": 0.9686,
+"message": null
+}
+]
+},
+{
+"text": "shirt",
+"expenses": [
+{
+"text": "shirt",
+"corrected": "shirt",
+"category": "Shopping & Retail",
+"confidence": 0.9658,
+"message": null
+}
+]
+},
+{
+"text": "gym",
+"expenses": [
+{
+"text": "gym",
+"corrected": "gym",
+"category": "Entertainment & Recreation",
+"confidence": 0.9924,
+"message": null
+}
+]
+},
+{
+"text": "transfer",
+"expenses": [
+{
+"text": "transfer",
+"corrected": "transfer",
+"category": "Financial Services",
+"confidence": 0.9152,
+"message": null
+}
+]
+},
+{
+"text": "donation",
+"expenses": [
+{
+"text": "donation",
+"corrected": "donation",
+"category": "Charity & Donations",
+"confidence": 0.9992,
+"message": null
+}
+]
+},
+{
+"text": "fine",
+"expenses": [
+{
+"text": "fine",
+"corrected": "fine",
+"category": "Government & Legal",
+"confidence": 0.9964,
+"message": null
+}
+]
+},
+{
+"text": "salary",
+"expenses": [
+{
+"text": "salary",
+"corrected": "salary",
+"category": "Income",
+"confidence": 0.9969,
+"message": null
+}
+]
+},
+{
+"text": "قهوة",
+"expenses": [
+{
+"text": "قهوة",
+"corrected": "قهوة",
+"category": "Food & Dining",
+"confidence": 0.9135,
+"message": null
+}
+]
+},
+{
+"text": "دكتور",
+"expenses": [
+{
+"text": "دكتور",
+"corrected": "دكتور",
+"category": "Healthcare & Medical",
+"confidence": 0.9991,
+"message": null
+}
+]
+},
+{
+"text": "كهرباء",
+"expenses": [
+{
+"text": "كهرباء",
+"corrected": "كهرباء",
+"category": "Utilities & Services",
+"confidence": 0.9641,
+"message": null
+}
+]
+},
+{
+"text": "yesterday i went to the grocery store in the morning and bought a lot of things including vegetables fruits meat chicken rice pasta bread milk eggs cheese and also some cleaning supplies and paid around two hundred riyals at the checkout",
+"expenses": [
+{
+"text": "yesterday i went to the grocery store in the morning and bought a lot of things including vegetables fruits meat chicken rice pasta bread milk eggs cheese",
+"corrected": "yesterday i went to the grocery store in the morning and bought a lot of things including vegetables fruits meat chicken rice pasta bread milk eggs cheese",
+"category": "Food & Dining",
+"confidence": 1.0,
+"message": null
+},
+{
+"text": "some cleaning supplies and paid around two hundred riyals at the checkout",
+"corrected": "some cleaning supplies and paid around two hundred riyals at the checkout",
+"category": "Shopping & Retail",
+"confidence": 0.8287,
+"message": null
+}
+]
+},
+{
+"text": "i had to visit the hospital emergency room late at night because i was feeling very sick with high fever and stomach pain and the doctor examined me and ordered blood tests and gave me prescription medicine and told me to rest for three days",
+"expenses": [
+{
+"text": "i had to visit the hospital emergency room late at night because i was feeling very sick with high fever and stomach pain and the doctor examined me and ordered blood tests and gave me prescription medicine and told me to rest for three days",
+"corrected": "i had to visit the hospital emergency room late at night because i was feeling very sick with high fever and stomach pain and the doctor examined me and ordered blood tests and gave me prescription medicine and told me to rest for three days",
+"category": "Healthcare & Medical",
+"confidence": 0.999,
+"message": null
+}
+]
+},
+{
+"text": "my monthly electricity bill arrived today in the mail and when i opened it i was shocked because the amount was much higher than usual probably because we have been using the air conditioning constantly due to the hot weather this summer",
+"expenses": [
+{
+"text": "my monthly electricity bill arrived today in the mail and when i opened it i was shocked because the amount was much higher than usual probably because we have been using the air conditioning constantly due to the hot weather this summer",
+"corrected": "my monthly electricity bill arrived today in the mail and when i opened it i was shocked because the amount was much higher than usual probably because we have been using the air conditioning constantly due to the hot weather this summer",
+"category": "Utilities & Services",
+"confidence": 0.762,
+"message": null
+}
+]
+},
+{
+"text": "bough coffe this mornig",
+"expenses": [
+{
+"text": "bough coffe this mornig",
+"corrected": "bough coffee this mornig",
+"category": "Food & Dining",
+"confidence": 0.8828,
+"message": null
+}
+]
+},
+{
+"text": "payed electrisity bil",
+"expenses": [
+{
+"text": "payed electrisity bil",
+"corrected": "paid electricity bill",
+"category": "Utilities & Services",
+"confidence": 0.9993,
+"message": null
+}
+]
+},
+{
+"text": "tranferred mony to savigns",
+"expenses": [
+{
+"text": "tranferred mony to savigns",
+"corrected": "transferred mony to savings",
+"category": "Financial Services",
+"confidence": 0.9989,
+"message": null
+}
+]
+},
+{
+"text": "docter checkup tomorow",
+"expenses": [
+{
+"text": "docter checkup tomorow",
+"corrected": "doctor checkup tomorow",
+"category": "Healthcare & Medical",
+"confidence": 0.9992,
+"message": null
+}
+]
+},
+{
+"text": "شريت قهوه من سترباكس",
+"expenses": [
+{
+"text": "شريت قهوه من سترباكس",
+"corrected": "شريت قهوه من ستاربكس",
+"category": "Food & Dining",
+"confidence": 0.9934,
+"message": null
+}
+]
+},
+{
+"text": "دفعت فتوره الكهرب",
+"expenses": [
+{
+"text": "دفعت فتوره الكهرب",
+"corrected": "دفعت فاتورة الكهرب",
+"category": "Utilities & Services",
+"confidence": 0.9995,
+"message": null
+}
+]
+},
+{
+"text": "got money",
+"expenses": [
+{
+"text": "got money",
+"corrected": "got money",
+"category": "Income",
+"confidence": 0.9932,
+"message": null
+}
+]
+},
+{
+"text": "hospital parking",
+"expenses": [
+{
+"text": "hospital parking",
+"corrected": "hospital parking",
+"category": "Transportation",
+"confidence": 0.5224,
+"message": null
+}
+]
+},
+{
+"text": "pharmacy delivery",
+"expenses": [
+{
+"text": "pharmacy delivery",
+"corrected": "pharmacy delivery",
+"category": "Healthcare & Medical",
+"confidence": 0.9703,
+"message": null
+}
+]
+},
+{
+"text": "supermarket taxi",
+"expenses": [
+{
+"text": "supermarket taxi",
+"corrected": "supermarket taxi",
+"category": "Transportation",
+"confidence": 0.7447,
+"message": null
+}
+]
+},
+{
+"text": "online subscription",
+"expenses": [
+{
+"text": "online subscription",
+"corrected": "online subscription",
+"category": "Entertainment & Recreation",
+"confidence": 0.4753,
+"message": null
+}
+]
+},
+{
+"text": "didnt buy groceries today",
+"expenses": [
+{
+"text": "didnt buy groceries today",
+"corrected": "didnt buy groceries today",
+"category": "Food & Dining",
+"confidence": 0.7004,
+"message": null
+}
+]
+},
+{
+"text": "cancelled doctor appointment",
+"expenses": [
+{
+"text": "cancelled doctor appointment",
+"corrected": "cancelled doctor appointment",
+"category": "Healthcare & Medical",
+"confidence": 0.9601,
+"message": null
+}
+]
+},
+{
+"text": "refused to pay the fine",
+"expenses": [
+{
+"text": "refused to pay the fine",
+"corrected": "refused to pay the fine",
+"category": "Income",
+"confidence": 0.4394,
+"message": null
+}
+]
+},
+{
+"text": "ما شريت شي",
+"expenses": [
+{
+"text": "ما شريت شي",
+"corrected": "ما شريت شي",
+"category": "Shopping & Retail",
+"confidence": 0.8081,
+"message": null
+}
+]
+},
+{
+"text": "ما رحت المستشفى",
+"expenses": [
+{
+"text": "ما رحت المستشفى",
+"corrected": "ما رحت المستشفى",
+"category": "Healthcare & Medical",
+"confidence": 0.992,
+"message": null
+}
+]
+},
+{
+"text": "حولت 200",
+"expenses": [
+{
+"text": "حولت 200",
+"corrected": "حولت 200",
+"category": "Financial Services",
+"confidence": 0.8458,
+"message": null
+}
+]
+},
+{
+"text": "ro7t starbucks",
+"expenses": [
+{
+"text": "ro7t starbucks",
+"corrected": "ro7t starbucks",
+"category": "Food & Dining",
+"confidence": 0.9931,
+"message": null
+}
+]
+},
+{
+"text": "dfa3t bill",
+"expenses": [
+{
+"text": "dfa3t bill",
+"corrected": "dfa3t bill",
+"category": "Utilities & Services",
+"confidence": 0.9915,
+"message": null
+}
+]
+},
+{
+"text": "a5adt taxi",
+"expenses": [
+{
+"text": "a5adt taxi",
+"corrected": "a5adt taxi",
+"category": "Transportation",
+"confidence": 0.9843,
+"message": null
+}
+]
+},
+{
+"text": "3and doctor",
+"expenses": [
+{
+"text": "3and doctor",
+"corrected": "3and doctor",
+"category": "Healthcare & Medical",
+"confidence": 0.9013,
+"message": null
+}
+]
+},
+{
+"text": "grabbed some grub",
+"expenses": [
+{
+"text": "grabbed some grub",
+"corrected": "grabbed some grub",
+"category": "Food & Dining",
+"confidence": 0.9418,
+"message": null
+}
+]
+},
+{
+"text": "hit the gym bro",
+"expenses": [
+{
+"text": "hit the gym bro",
+"corrected": "hit the gym bro",
+"category": "Entertainment & Recreation",
+"confidence": 0.9256,
+"message": null
+}
+]
+},
+{
+"text": "doc gave me pills",
+"expenses": [
+{
+"text": "doc gave me pills",
+"corrected": "doc gave me pills",
+"category": "Healthcare & Medical",
+"confidence": 0.3806,
+"message": null
+}
+]
+},
+{
+"text": "sent cash to fam",
+"expenses": [
+{
+"text": "sent cash to fam",
+"corrected": "sent cash to fam",
+"category": "Financial Services",
+"confidence": 0.997,
+"message": null
+}
+]
+},
+{
+"text": "رحت السوق بسرعه",
+"expenses": [
+{
+"text": "رحت السوق بسرعه",
+"corrected": "رحت السوق بسرعه",
+"category": "Food & Dining",
+"confidence": 0.6115,
+"message": null
+}
+]
+},
+{
+"text": "كلمت الدكتور بالتلفون",
+"expenses": [
+{
+"text": "كلمت الدكتور بالتلفون",
+"corrected": "كلمت الدكتور بالتلفون",
+"category": "Utilities & Services",
+"confidence": 0.5908,
+"message": null
+}
+]
+},
+{
+"text": "bought groceries and filled gas",
+"expenses": [
+{
+"text": "bought groceries and filled gas",
+"corrected": "bought groceries and filled gas",
+"category": "Food & Dining",
+"confidence": 0.61,
+"message": null
+}
+]
+},
+{
+"text": "went to doctor then pharmacy",
+"expenses": [
+{
+"text": "went to doctor then pharmacy",
+"corrected": "went to doctor then pharmacy",
+"category": "Healthcare & Medical",
+"confidence": 0.9999,
+"message": null
+}
+]
+},
+{
+"text": "paid electricity and water bills",
+"expenses": [
+{
+"text": "paid electricity and water bills",
+"corrected": "paid electricity and water bills",
+"category": "Utilities & Services",
+"confidence": 0.9949,
+"message": null
+}
+]
+},
+{
+"text": "شريت اكل و ركبت تاكسي",
+"expenses": [
+{
+"text": "شريت اكل",
+"corrected": "شريت اكل",
+"category": "Food & Dining",
+"confidence": 0.8269,
+"message": null
+},
+{
+"text": "ركبت تاكسي",
+"corrected": "ركبت تاكسي",
+"category": "Transportation",
+"confidence": 1.0,
+"message": null
+}
+]
+},
+{
+"text": "فطرت فول وطعمية قبل الشغل",
+"expenses": [
+{
+"text": "فطرت فول وطعمية قبل الشغل",
+"corrected": "فطرت فول وطعمية قبل الشغل",
+"category": "Food & Dining",
+"confidence": 0.9918,
+"message": null
+}
+]
+},
+{
+"text": "جبت عيش وجبنة من البقال",
+"expenses": [
+{
+"text": "جبت عيش وجبنة من البقال",
+"corrected": "جبت عيش وجبنة من البقال",
+"category": "Food & Dining",
+"confidence": 0.996,
+"message": null
+}
+]
+},
+{
+"text": "اتغديت كشري مع صحابي",
+"expenses": [
+{
+"text": "اتغديت كشري مع صحابي",
+"corrected": "اتغديت كشري مع صحابي",
+"category": "Food & Dining",
+"confidence": 0.9813,
+"message": null
+}
+]
+},
+{
+"text": "طلبت فراخ مشوية دليفري بـ 300 جنيه",
+"expenses": [
+{
+"text": "طلبت فراخ مشوية دليفري بـ 300 جنيه",
+"corrected": "طلبت فراخ مشوية دليفري بـ 300 جنيه",
+"category": "Food & Dining",
+"confidence": 0.9934,
+"message": null
+}
+]
+},
+{
+"text": "عزمت اخويا على العشا",
+"expenses": [
+{
+"text": "عزمت اخويا على العشا",
+"corrected": "عزمت اخويا على العشا",
+"category": "Food & Dining",
+"confidence": 0.9448,
+"message": null
+}
+]
+},
+{
+"text": "picked up shawarma on my way back",
+"expenses": [
+{
+"text": "picked up shawarma on my way back",
+"corrected": "picked up shawarma on my way back",
+"category": "Food & Dining",
+"confidence": 0.929,
+"message": null
+}
+]
+},
+{
+"text": "weekly groceries came to 900 pounds",
+"expenses": [
+{
+"text": "weekly groceries came to 900 pounds",
+"corrected": "weekly groceries came to 900 pounds",
+"category": "Food & Dining",
+"confidence": 0.6552,
+"message": null
+}
+]
+},
+{
+"text": "had two lattes with Mariam",
+"expenses": [
+{
+"text": "had two lattes with Mariam",
+"corrected": "had two lattes with Mariam",
+"category": "Food & Dining",
+"confidence": 0.7388,
+"message": null
+}
+]
+},
+{
+"text": "طلبت pizza من Talabat امبارح",
+"expenses": [
+{
+"text": "طلبت pizza من Talabat امبارح",
+"corrected": "طلبت pizza من Talabat امبارح",
+"category": "Food & Dining",
+"confidence": 0.9984,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت snacks و عصير من Seoudi",
+"expenses": [
+{
+"text": "اشتريت snacks و عصير من Seoudi",
+"corrected": "اشتريت snacks و عصير من Seoudi",
+"category": "Food & Dining",
+"confidence": 0.9941,
+"message": null
+}
+]
+},
+{
+"text": "ركبت ميكروباص للجامعة",
+"expenses": [
+{
+"text": "ركبت ميكروباص للجامعة",
+"corrected": "ركبت ميكروباص للجامعة",
+"category": "Transportation",
+"confidence": 0.9983,
+"message": null
+}
+]
+},
+{
+"text": "فولت العربية بنزين 92",
+"expenses": [
+{
+"text": "فولت العربية بنزين 92",
+"corrected": "فولت العربية بنزين 92",
+"category": "Transportation",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "شحنت كارت المترو",
+"expenses": [
+{
+"text": "شحنت كارت المترو",
+"corrected": "شحنت كارت المترو",
+"category": "Transportation",
+"confidence": 0.9239,
+"message": null
+}
+]
+},
+{
+"text": "دفعت للسواق 60 جنيه",
+"expenses": [
+{
+"text": "دفعت للسواق 60 جنيه",
+"corrected": "دفعت للسواق 60 جنيه",
+"category": "Transportation",
+"confidence": 0.7368,
+"message": null
+}
+]
+},
+{
+"text": "غيرت زيت العربية عند الميكانيكي",
+"expenses": [
+{
+"text": "غيرت زيت العربية عند الميكانيكي",
+"corrected": "غيرت زيت العربية عند الميكانيكي",
+"category": "Transportation",
+"confidence": 0.9869,
+"message": null
+}
+]
+},
+{
+"text": "train ticket to Alexandria",
+"expenses": [
+{
+"text": "train ticket to Alexandria",
+"corrected": "train ticket to Alexandria",
+"category": "Transportation",
+"confidence": 0.9985,
+"message": null
+}
+]
+},
+{
+"text": "paid the driver 80 for the ride home",
+"expenses": [
+{
+"text": "paid the driver 80 for the ride home",
+"corrected": "paid the driver 80 for the ride home",
+"category": "Transportation",
+"confidence": 0.9942,
+"message": null
+}
+]
+},
+{
+"text": "refuelled the car before the trip",
+"expenses": [
+{
+"text": "refuelled the car before the trip",
+"corrected": "refuelled the car before the trip",
+"category": "Transportation",
+"confidence": 0.9385,
+"message": null
+}
+]
+},
+{
+"text": "ركبت Uber من البيت للشغل",
+"expenses": [
+{
+"text": "ركبت Uber من البيت للشغل",
+"corrected": "ركبت Uber من البيت للشغل",
+"category": "Transportation",
+"confidence": 0.9968,
+"message": null
+}
+]
+},
+{
+"text": "حجزت تذكرة Go Bus للغردقة",
+"expenses": [
+{
+"text": "حجزت تذكرة Go Bus للغردقة",
+"corrected": "حجزت تذكرة Go Bus للغردقة",
+"category": "Transportation",
+"confidence": 0.991,
+"message": null
+}
+]
+},
+{
+"text": "جبت جزمة جديدة للمدرسة",
+"expenses": [
+{
+"text": "جبت جزمة جديدة للمدرسة",
+"corrected": "جبت جزمة جديدة للمدرسة",
+"category": "Shopping & Retail",
+"confidence": 0.7242,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت شاحن للموبايل بـ 150",
+"expenses": [
+{
+"text": "اشتريت شاحن للموبايل بـ 150",
+"corrected": "اشتريت شاحن للموبايل بـ 150",
+"category": "Shopping & Retail",
+"confidence": 0.8403,
+"message": null
+}
+]
+},
+{
+"text": "جبت هدوم العيد للولاد",
+"expenses": [
+{
+"text": "جبت هدوم العيد للولاد",
+"corrected": "جبت هدوم العيد للولاد",
+"category": "Shopping & Retail",
+"confidence": 0.9225,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت هدية لماما شنطة جلد",
+"expenses": [
+{
+"text": "اشتريت هدية لماما شنطة جلد",
+"corrected": "اشتريت هدية لماما شنطة جلد",
+"category": "Shopping & Retail",
+"confidence": 0.9925,
+"message": null
+}
+]
+},
+{
+"text": "جبت خلاط جديد للمطبخ",
+"expenses": [
+{
+"text": "جبت خلاط جديد للمطبخ",
+"corrected": "جبت خلاط جديد للمطبخ",
+"category": "Shopping & Retail",
+"confidence": 0.7413,
+"message": null
+}
+]
+},
+{
+"text": "got a winter coat on sale",
+"expenses": [
+{
+"text": "got a winter coat on sale",
+"corrected": "got a winter coat on sale",
+"category": "Shopping & Retail",
+"confidence": 0.5066,
+"message": null
+}
+]
+},
+{
+"text": "ordered a keyboard and a mouse online",
+"expenses": [
+{
+"text": "ordered a keyboard and a mouse online",
+"corrected": "ordered a keyboard and a mouse online",
+"category": "Shopping & Retail",
+"confidence": 0.9971,
+"message": null
+}
+]
+},
+{
+"text": "bought a birthday gift for my sister",
+"expenses": [
+{
+"text": "bought a birthday gift for my sister",
+"corrected": "bought a birthday gift for my sister",
+"category": "Shopping & Retail",
+"confidence": 0.8444,
+"message": null
+}
+]
+},
+{
+"text": "طلبت سماعة من Amazon",
+"expenses": [
+{
+"text": "طلبت سماعة من Amazon",
+"corrected": "طلبت سماعة من Amazon",
+"category": "Shopping & Retail",
+"confidence": 0.9961,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت t-shirt من H&M",
+"expenses": [
+{
+"text": "اشتريت t-shirt من H&M",
+"corrected": "اشتريت t-shirt من H&M",
+"category": "Shopping & Retail",
+"confidence": 0.9991,
+"message": null
+}
+]
+},
+{
+"text": "دخلت السينما مع اصحابي",
+"expenses": [
+{
+"text": "دخلت السينما مع اصحابي",
+"corrected": "دخلت السينما مع اصحابي",
+"category": "Entertainment & Recreation",
+"confidence": 0.9613,
+"message": null
+}
+]
+},
+{
+"text": "دفعت اشتراك الجيم بتاع الشهر",
+"expenses": [
+{
+"text": "دفعت اشتراك الجيم بتاع الشهر",
+"corrected": "دفعت اشتراك الجيم بتاع الشهر",
+"category": "Entertainment & Recreation",
+"confidence": 0.9492,
+"message": null
+}
+]
+},
+{
+"text": "حجزت ملعب كورة ساعتين",
+"expenses": [
+{
+"text": "حجزت ملعب كورة ساعتين",
+"corrected": "حجزت ملعب كورة ساعتين",
+"category": "Entertainment & Recreation",
+"confidence": 0.9954,
+"message": null
+}
+]
+},
+{
+"text": "تذكرة ماتش الاهلي",
+"expenses": [
+{
+"text": "تذكرة ماتش الاهلي",
+"corrected": "تذكرة ماتش الاهلي",
+"category": "Entertainment & Recreation",
+"confidence": 0.9344,
+"message": null
+}
+]
+},
+{
+"text": "خدت الولاد الملاهي",
+"expenses": [
+{
+"text": "خدت الولاد الملاهي",
+"corrected": "خدت الولاد الملاهي",
+"category": "Entertainment & Recreation",
+"confidence": 0.4754,
+"message": null
+}
+]
+},
+{
+"text": "two tickets for the new Batman film",
+"expenses": [
+{
+"text": "two tickets for the new Batman film",
+"corrected": "two tickets for the new Batman film",
+"category": "Entertainment & Recreation",
+"confidence": 0.8821,
+"message": null
+}
+]
+},
+{
+"text": "renewed spotify for three months",
+"expenses": [
+{
+"text": "renewed spotify for three months",
+"corrected": "renewed spotify for three months",
+"category": "Entertainment & Recreation",
+"confidence": 0.9915,
+"message": null
+}
+]
+},
+{
+"text": "bowling night with the team",
+"expenses": [
+{
+"text": "bowling night with the team",
+"corrected": "bowling night with the team",
+"category": "Entertainment & Recreation",
+"confidence": 0.9346,
+"message": null
+}
+]
+},
+{
+"text": "جددت Netflix الشهر ده",
+"expenses": [
+{
+"text": "جددت Netflix الشهر ده",
+"corrected": "جددت Netflix الشهر ده",
+"category": "Entertainment & Recreation",
+"confidence": 0.9804,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت game جديدة على PlayStation",
+"expenses": [
+{
+"text": "اشتريت game جديدة على PlayStation",
+"corrected": "اشتريت game جديدة على PlayStation",
+"category": "Entertainment & Recreation",
+"confidence": 0.9968,
+"message": null
+}
+]
+},
+{
+"text": "كشفت عند دكتور العيون",
+"expenses": [
+{
+"text": "كشفت عند دكتور العيون",
+"corrected": "كشفت عند دكتور العيون",
+"category": "Healthcare & Medical",
+"confidence": 0.9984,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت دوا الضغط من الصيدلية",
+"expenses": [
+{
+"text": "اشتريت دوا الضغط من الصيدلية",
+"corrected": "اشتريت دوا الضغط من الصيدلية",
+"category": "Healthcare & Medical",
+"confidence": 0.9933,
+"message": null
+}
+]
+},
+{
+"text": "عملت تحليل دم في المعمل",
+"expenses": [
+{
+"text": "عملت تحليل دم في المعمل",
+"corrected": "عملت تحليل دم في المعمل",
+"category": "Healthcare & Medical",
+"confidence": 0.9937,
+"message": null
+}
+]
+},
+{
+"text": "حشيت ضرسي عند دكتور السنان",
+"expenses": [
+{
+"text": "حشيت ضرسي عند دكتور السنان",
+"corrected": "حشيت ضرسي عند دكتور السنان",
+"category": "Healthcare & Medical",
+"confidence": 0.9993,
+"message": null
+}
+]
+},
+{
+"text": "دفعت حساب العملية في المستشفى",
+"expenses": [
+{
+"text": "دفعت حساب العملية في المستشفى",
+"corrected": "دفعت حساب العملية في المستشفى",
+"category": "Healthcare & Medical",
+"confidence": 0.9792,
+"message": null
+}
+]
+},
+{
+"text": "picked up antibiotics for my son",
+"expenses": [
+{
+"text": "picked up antibiotics for my son",
+"corrected": "picked up antibiotics for my son",
+"category": "Healthcare & Medical",
+"confidence": 0.8035,
+"message": null
+}
+]
+},
+{
+"text": "got an x-ray for my knee",
+"expenses": [
+{
+"text": "got an x-ray for my knee",
+"corrected": "got an x-ray for my knee",
+"category": "Healthcare & Medical",
+"confidence": 0.9753,
+"message": null
+}
+]
+},
+{
+"text": "therapy session on Tuesday",
+"expenses": [
+{
+"text": "therapy session on Tuesday",
+"corrected": "therapy session on Tuesday",
+"category": "Healthcare & Medical",
+"confidence": 0.8579,
+"message": null
+}
+]
+},
+{
+"text": "عملت checkup عند الدكتور",
+"expenses": [
+{
+"text": "عملت checkup عند الدكتور",
+"corrected": "عملت checkup عند الدكتور",
+"category": "Healthcare & Medical",
+"confidence": 0.9996,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت vitamins من pharmacy",
+"expenses": [
+{
+"text": "اشتريت vitamins من pharmacy",
+"corrected": "اشتريت vitamins من pharmacy",
+"category": "Healthcare & Medical",
+"confidence": 0.9998,
+"message": null
+}
+]
+},
+{
+"text": "دفعت الكهربا بتاعة الشهر ده",
+"expenses": [
+{
+"text": "دفعت الكهربا بتاعة الشهر ده",
+"corrected": "دفعت الكهربا بتاعة الشهر ده",
+"category": "Utilities & Services",
+"confidence": 0.8838,
+"message": null
+}
+]
+},
+{
+"text": "شحنت رصيد فودافون بـ 100",
+"expenses": [
+{
+"text": "شحنت رصيد فودافون بـ 100",
+"corrected": "شحنت رصيد فودافون بـ 100",
+"category": "Utilities & Services",
+"confidence": 0.9983,
+"message": null
+}
+]
+},
+{
+"text": "جددت باقة النت في البيت",
+"expenses": [
+{
+"text": "جددت باقة النت في البيت",
+"corrected": "جددت باقة النت في البيت",
+"category": "Utilities & Services",
+"confidence": 0.9974,
+"message": null
+}
+]
+},
+{
+"text": "دفعت فاتورة الغاز والمية",
+"expenses": [
+{
+"text": "دفعت فاتورة الغاز والمية",
+"corrected": "دفعت فاتورة الغاز والمية",
+"category": "Utilities & Services",
+"confidence": 0.9999,
+"message": null
+}
+]
+},
+{
+"text": "السباك صلح الحنفية واخد 200",
+"expenses": [
+{
+"text": "السباك صلح الحنفية واخد 200",
+"corrected": "السباك صلح الحنفية واخد 200",
+"category": "Utilities & Services",
+"confidence": 0.8962,
+"message": null
+}
+]
+},
+{
+"text": "topped up my mobile credit",
+"expenses": [
+{
+"text": "topped up my mobile credit",
+"corrected": "topped up my mobile credit",
+"category": "Utilities & Services",
+"confidence": 0.8815,
+"message": null
+}
+]
+},
+{
+"text": "the wifi invoice for december",
+"expenses": [
+{
+"text": "the wifi invoice for december",
+"corrected": "the wifi invoice for december",
+"category": "Income",
+"confidence": 0.6894,
+"message": null
+}
+]
+},
+{
+"text": "paid the plumber for fixing the sink",
+"expenses": [
+{
+"text": "paid the plumber for fixing the sink",
+"corrected": "paid the plumber for fixing the sink",
+"category": "Utilities & Services",
+"confidence": 0.9961,
+"message": null
+}
+]
+},
+{
+"text": "دفعت فاتورة WE internet",
+"expenses": [
+{
+"text": "دفعت فاتورة WE internet",
+"corrected": "دفعت فاتورة WE internet",
+"category": "Utilities & Services",
+"confidence": 1.0,
+"message": null
+}
+]
+},
+{
+"text": "شحنت Vodafone باقة موبايل",
+"expenses": [
+{
+"text": "شحنت Vodafone باقة موبايل",
+"corrected": "شحنت Vodafone باقة موبايل",
+"category": "Utilities & Services",
+"confidence": 0.9984,
+"message": null
+}
+]
+},
+{
+"text": "حولت لصاحبي 500 على انستا باي",
+"expenses": [
+{
+"text": "حولت لصاحبي 500 على انستا باي",
+"corrected": "حولت لصاحبي 500 على انستا باي",
+"category": "Financial Services",
+"confidence": 0.8984,
+"message": null
+}
+]
+},
+{
+"text": "سحبت فلوس من الماكينة",
+"expenses": [
+{
+"text": "سحبت فلوس من الماكينة",
+"corrected": "سحبت فلوس من الماكينة",
+"category": "Financial Services",
+"confidence": 0.993,
+"message": null
+}
+]
+},
+{
+"text": "دفعت قسط القرض للبنك",
+"expenses": [
+{
+"text": "دفعت قسط القرض للبنك",
+"corrected": "دفعت قسط القرض للبنك",
+"category": "Financial Services",
+"confidence": 1.0,
+"message": null
+}
+]
+},
+{
+"text": "حطيت مبلغ في حساب التوفير",
+"expenses": [
+{
+"text": "حطيت مبلغ في حساب التوفير",
+"corrected": "حطيت مبلغ في حساب التوفير",
+"category": "Financial Services",
+"confidence": 0.9864,
+"message": null
+}
+]
+},
+{
+"text": "عمولة البنك على التحويل",
+"expenses": [
+{
+"text": "عمولة البنك على التحويل",
+"corrected": "عمولة البنك على التحويل",
+"category": "Financial Services",
+"confidence": 0.9949,
+"message": null
+}
+]
+},
+{
+"text": "sent 200 to Omar by bank transfer",
+"expenses": [
+{
+"text": "sent 200 to Omar by bank transfer",
+"corrected": "sent 200 to Omar by bank transfer",
+"category": "Financial Services",
+"confidence": 0.9989,
+"message": null
+}
+]
+},
+{
+"text": "paid off my credit card balance",
+"expenses": [
+{
+"text": "paid off my credit card balance",
+"corrected": "paid off my credit card balance",
+"category": "Financial Services",
+"confidence": 0.3687,
+"message": null
+}
+]
+},
+{
+"text": "loan installment for december",
+"expenses": [
+{
+"text": "loan installment for december",
+"corrected": "loan installment for december",
+"category": "Financial Services",
+"confidence": 0.9978,
+"message": null
+}
+]
+},
+{
+"text": "صرفت cash من ال ATM",
+"expenses": [
+{
+"text": "صرفت cash من ال ATM",
+"corrected": "صرفت cash من ال ATM",
+"category": "Financial Services",
+"confidence": 0.9933,
+"message": null
+}
+]
+},
+{
+"text": "سددت credit card بتاعة CIB",
+"expenses": [
+{
+"text": "سددت credit card بتاعة CIB",
+"corrected": "سددت credit card بتاعة CIB",
+"category": "Financial Services",
+"confidence": 0.9995,
+"message": null
+}
+]
+},
+{
+"text": "جددت رخصة العربية في المرور",
+"expenses": [
+{
+"text": "جددت رخصة العربية في المرور",
+"corrected": "جددت رخصة العربية في المرور",
+"category": "Government & Legal",
+"confidence": 0.9994,
+"message": null
+}
+]
+},
+{
+"text": "دفعت مخالفة رادار",
+"expenses": [
+{
+"text": "دفعت مخالفة رادار",
+"corrected": "دفعت مخالفة رادار",
+"category": "Government & Legal",
+"confidence": 0.9948,
+"message": null
+}
+]
+},
+{
+"text": "طلعت بطاقة رقم قومي جديدة",
+"expenses": [
+{
+"text": "طلعت بطاقة رقم قومي جديدة",
+"corrected": "طلعت بطاقة رقم قومي جديدة",
+"category": "Government & Legal",
+"confidence": 0.9356,
+"message": null
+}
+]
+},
+{
+"text": "رسوم استخراج جواز السفر",
+"expenses": [
+{
+"text": "رسوم استخراج جواز السفر",
+"corrected": "رسوم استخراج جواز السفر",
+"category": "Government & Legal",
+"confidence": 0.9978,
+"message": null
+}
+]
+},
+{
+"text": "دفعت الضرايب السنة دي",
+"expenses": [
+{
+"text": "دفعت الضرايب السنة دي",
+"corrected": "دفعت الضرايب السنة دي",
+"category": "Government & Legal",
+"confidence": 0.9608,
+"message": null
+}
+]
+},
+{
+"text": "renewed my passport at the office",
+"expenses": [
+{
+"text": "renewed my passport at the office",
+"corrected": "renewed my passport at the office",
+"category": "Government & Legal",
+"confidence": 0.9913,
+"message": null
+}
+]
+},
+{
+"text": "paid a fine for parking in the wrong place",
+"expenses": [
+{
+"text": "paid a fine for parking in the wrong place",
+"corrected": "paid a fine for parking in the wrong place",
+"category": "Government & Legal",
+"confidence": 0.8461,
+"message": null
+}
+]
+},
+{
+"text": "lawyer fees for the contract",
+"expenses": [
+{
+"text": "lawyer fees for the contract",
+"corrected": "lawyer fees for the contract",
+"category": "Government & Legal",
+"confidence": 0.9894,
+"message": null
+}
+]
+},
+{
+"text": "دفعت رسوم visa السفارة",
+"expenses": [
+{
+"text": "دفعت رسوم visa السفارة",
+"corrected": "دفعت رسوم visa السفارة",
+"category": "Government & Legal",
+"confidence": 0.9992,
+"message": null
+}
+]
+},
+{
+"text": "جددت driving license من المرور",
+"expenses": [
+{
+"text": "جددت driving license من المرور",
+"corrected": "جددت driving license من المرور",
+"category": "Government & Legal",
+"confidence": 0.9996,
+"message": null
+}
+]
+},
+{
+"text": "حطيت فلوس في صندوق الجامع",
+"expenses": [
+{
+"text": "حطيت فلوس في صندوق الجامع",
+"corrected": "حطيت فلوس في صندوق الجامع",
+"category": "Financial Services",
+"confidence": 0.5351,
+"message": null
+}
+]
+},
+{
+"text": "طلعت زكاة الفطر",
+"expenses": [
+{
+"text": "طلعت زكاة الفطر",
+"corrected": "طلعت زكاة الفطر",
+"category": "Charity & Donations",
+"confidence": 0.9414,
+"message": null
+}
+]
+},
+{
+"text": "اديت صدقة لواحد محتاج",
+"expenses": [
+{
+"text": "اديت صدقة لواحد محتاج",
+"corrected": "اديت صدقة لواحد محتاج",
+"category": "Charity & Donations",
+"confidence": 0.9994,
+"message": null
+}
+]
+},
+{
+"text": "تبرعت لمستشفى 57357",
+"expenses": [
+{
+"text": "تبرعت لمستشفى 57357",
+"corrected": "تبرعت لمستشفى 57357",
+"category": "Charity & Donations",
+"confidence": 0.9739,
+"message": null
+}
+]
+},
+{
+"text": "جبت شنط رمضان للغلابة",
+"expenses": [
+{
+"text": "جبت شنط رمضان للغلابة",
+"corrected": "جبت شنط رمضان للغلابة",
+"category": "Charity & Donations",
+"confidence": 0.9677,
+"message": null
+}
+]
+},
+{
+"text": "gave money to a homeless man",
+"expenses": [
+{
+"text": "gave money to a homeless man",
+"corrected": "gave money to a homeless man",
+"category": "Charity & Donations",
+"confidence": 0.9987,
+"message": null
+}
+]
+},
+{
+"text": "donated clothes and cash to the orphanage",
+"expenses": [
+{
+"text": "donated clothes and cash to the orphanage",
+"corrected": "donated clothes and cash to the orphanage",
+"category": "Charity & Donations",
+"confidence": 0.9776,
+"message": null
+}
+]
+},
+{
+"text": "sponsored a child through UNICEF",
+"expenses": [
+{
+"text": "sponsored a child through UNICEF",
+"corrected": "sponsored a child through UNICEF",
+"category": "Charity & Donations",
+"confidence": 0.9451,
+"message": null
+}
+]
+},
+{
+"text": "عملت donation لبنك الطعام",
+"expenses": [
+{
+"text": "عملت donation لبنك الطعام",
+"corrected": "عملت donation لبنك الطعام",
+"category": "Charity & Donations",
+"confidence": 0.9965,
+"message": null
+}
+]
+},
+{
+"text": "تبرعت online لـ Resala",
+"expenses": [
+{
+"text": "تبرعت online لـ Resala",
+"corrected": "تبرعت online لـ Resala",
+"category": "Charity & Donations",
+"confidence": 0.9938,
+"message": null
+}
+]
+},
+{
+"text": "قبضت مرتب شهر ديسمبر",
+"expenses": [
+{
+"text": "قبضت مرتب شهر ديسمبر",
+"corrected": "قبضت مرتب شهر ديسمبر",
+"category": "Income",
+"confidence": 0.9821,
+"message": null
+}
+]
+},
+{
+"text": "نزل المرتب في البنك",
+"expenses": [
+{
+"text": "نزل المرتب في البنك",
+"corrected": "نزل المرتب في البنك",
+"category": "Income",
+"confidence": 0.9651,
+"message": null
+}
+]
+},
+{
+"text": "اخدت مكافأة من الشغل",
+"expenses": [
+{
+"text": "اخدت مكافأة من الشغل",
+"corrected": "اخدت مكافأة من الشغل",
+"category": "Income",
+"confidence": 0.9764,
+"message": null
+}
+]
+},
+{
+"text": "جالي ايجار الشقة من الساكن",
+"expenses": [
+{
+"text": "جالي ايجار الشقة من الساكن",
+"corrected": "جالي ايجار الشقة من الساكن",
+"category": "Income",
+"confidence": 0.7999,
+"message": null
+}
+]
+},
+{
+"text": "بعت الموبايل القديم بـ 2000",
+"expenses": [
+{
+"text": "بعت الموبايل القديم بـ 2000",
+"corrected": "بعت الموبايل القديم بـ 2000",
+"category": "Income",
+"confidence": 0.8817,
+"message": null
+}
+]
+},
+{
+"text": "my salary just landed",
+"expenses": [
+{
+"text": "my salary just landed",
+"corrected": "my salary just landed",
+"category": "Income",
+"confidence": 0.9813,
+"message": null
+}
+]
+},
+{
+"text": "client paid me for the logo design",
+"expenses": [
+{
+"text": "client paid me for the logo design",
+"corrected": "client paid me for the logo design",
+"category": "Income",
+"confidence": 0.9061,
+"message": null
+}
+]
+},
+{
+"text": "sold my old bike for 1500",
+"expenses": [
+{
+"text": "sold my old bike for 1500",
+"corrected": "sold my old bike for 1500",
+"category": "Income",
+"confidence": 0.9991,
+"message": null
+}
+]
+},
+{
+"text": "استلمت salary النهاردة",
+"expenses": [
+{
+"text": "استلمت salary النهاردة",
+"corrected": "استلمت salary النهاردة",
+"category": "Income",
+"confidence": 0.999,
+"message": null
+}
+]
+},
+{
+"text": "وصلني bonus من الشركة",
+"expenses": [
+{
+"text": "وصلني bonus من الشركة",
+"corrected": "وصلني bonus من الشركة",
+"category": "Income",
+"confidence": 0.9998,
+"message": null
+}
+]
+},
+{
+"text": "ate koshary with the guys after class",
+"expenses": [
+{
+"text": "ate koshary with the guys after class",
+"corrected": "ate koshary with the guys after class",
+"category": "Food & Dining",
+"confidence": 0.609,
+"message": null
+}
+]
+},
+{
+"text": "فطار فول بالزيت الحار ب 35 جنيه",
+"expenses": [
+{
+"text": "فطار فول بالزيت الحار ب 35 جنيه",
+"corrected": "فطار فول بالزيت الحار ب 35 جنيه",
+"category": "Food & Dining",
+"confidence": 0.9875,
+"message": null
+}
+]
+},
+{
+"text": "ordered two large pepperoni pizzas for the match",
+"expenses": [
+{
+"text": "ordered two large pepperoni pizzas for the match",
+"corrected": "ordered two large pepperoni pizzas for the match",
+"category": "Shopping & Retail",
+"confidence": 0.428,
+"message": null
+}
+]
+},
+{
+"text": "جبت كيلو لحمة مفرومة من الجزار",
+"expenses": [
+{
+"text": "جبت كيلو لحمة مفرومة من الجزار",
+"corrected": "جبت كيلو لحمة مفرومة من الجزار",
+"category": "Food & Dining",
+"confidence": 0.9807,
+"message": null
+}
+]
+},
+{
+"text": "half a kilo of cheese and some olives",
+"expenses": [
+{
+"text": "half a kilo of cheese and some olives",
+"corrected": "half a kilo of cheese and some olives",
+"category": "Food & Dining",
+"confidence": 0.7809,
+"message": null
+}
+]
+},
+{
+"text": "شربت قصب سكر في وسط البلد",
+"expenses": [
+{
+"text": "شربت قصب سكر في وسط البلد",
+"corrected": "شربت قصب سكر في وسط البلد",
+"category": "Food & Dining",
+"confidence": 0.8545,
+"message": null
+}
+]
+},
+{
+"text": "iced latte and a muffin before the meeting",
+"expenses": [
+{
+"text": "iced latte and a muffin before the meeting",
+"corrected": "iced latte and a muffin before the meeting",
+"category": "Food & Dining",
+"confidence": 0.4836,
+"message": null
+}
+]
+},
+{
+"text": "دفعت 600 في عزومة سمك بالاسكندرية",
+"expenses": [
+{
+"text": "دفعت 600 في عزومة سمك بالاسكندرية",
+"corrected": "دفعت 600 في عزومة سمك بالاسكندرية",
+"category": "Food & Dining",
+"confidence": 0.9334,
+"message": null
+}
+]
+},
+{
+"text": "bought eggs milk and bread on the way home",
+"expenses": [
+{
+"text": "bought eggs milk and bread on the way home",
+"corrected": "bought eggs milk and bread on the way home",
+"category": "Food & Dining",
+"confidence": 0.9863,
+"message": null
+}
+]
+},
+{
+"text": "طلبنا كريب من المحل اللي تحت البيت",
+"expenses": [
+{
+"text": "طلبنا كريب من المحل اللي تحت البيت",
+"corrected": "طلبنا كريب من المحل اللي تحت البيت",
+"category": "Food & Dining",
+"confidence": 0.8519,
+"message": null
+}
+]
+},
+{
+"text": "فاتورة الخضار والفاكهة الاسبوع ده 420",
+"expenses": [
+{
+"text": "فاتورة الخضار والفاكهة الاسبوع ده 420",
+"corrected": "فاتورة الخضار والفاكهة الاسبوع ده 420",
+"category": "Utilities & Services",
+"confidence": 0.6248,
+"message": null
+}
+]
+},
+{
+"text": "treated my team to lunch",
+"expenses": [
+{
+"text": "treated my team to lunch",
+"corrected": "treated my team to lunch",
+"category": "Food & Dining",
+"confidence": 0.9145,
+"message": null
+}
+]
+},
+{
+"text": "شاي وقهوة على القهوة مع الشلة",
+"expenses": [
+{
+"text": "شاي وقهوة على القهوة مع الشلة",
+"corrected": "شاي وقهوة على القهوة مع الشلة",
+"category": "Food & Dining",
+"confidence": 0.9703,
+"message": null
+}
+]
+},
+{
+"text": "sushi night with Nour 850 egp",
+"expenses": [
+{
+"text": "sushi night with Nour 850 egp",
+"corrected": "sushi night with Nour 850 egp",
+"category": "Food & Dining",
+"confidence": 0.8087,
+"message": null
+}
+]
+},
+{
+"text": "جبت تورتة لعيد ميلاد ماما",
+"expenses": [
+{
+"text": "جبت تورتة لعيد ميلاد ماما",
+"corrected": "جبت تورتة لعيد ميلاد ماما",
+"category": "Food & Dining",
+"confidence": 0.4928,
+"message": null
+}
+]
+},
+{
+"text": "اكلت شاورما فراخ وبطاطس",
+"expenses": [
+{
+"text": "اكلت شاورما فراخ وبطاطس",
+"corrected": "اكلت شاورما فراخ وبطاطس",
+"category": "Food & Dining",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "mcdonalds drive thru",
+"expenses": [
+{
+"text": "mcdonalds drive thru",
+"corrected": "mcdonald's drive thru",
+"category": "Food & Dining",
+"confidence": 0.9869,
+"message": null
+}
+]
+},
+{
+"text": "حلويات المولد من العبد",
+"expenses": [
+{
+"text": "حلويات المولد من العبد",
+"corrected": "حلويات المولد من العبد",
+"category": "Food & Dining",
+"confidence": 0.665,
+"message": null
+}
+]
+},
+{
+"text": "ورق عنب ومحشي من ست بيت",
+"expenses": [
+{
+"text": "ورق عنب ومحشي من ست بيت",
+"corrected": "ورق عنب ومحشي من ست بيت",
+"category": "Food & Dining",
+"confidence": 0.917,
+"message": null
+}
+]
+},
+{
+"text": "paid for snacks from the kiosk",
+"expenses": [
+{
+"text": "paid for snacks from the kiosk",
+"corrected": "paid for snacks from the kiosk",
+"category": "Food & Dining",
+"confidence": 0.8897,
+"message": null
+}
+]
+},
+{
+"text": "didi from nasr city to maadi 95 pounds",
+"expenses": [
+{
+"text": "didi from nasr city to maadi 95 pounds",
+"corrected": "didi from nasr city to maadi 95 pounds",
+"category": "Transportation",
+"confidence": 0.2828,
+"message": null
+}
+]
+},
+{
+"text": "فولت العربية ب 500 جنيه بنزين 92",
+"expenses": [
+{
+"text": "فولت العربية ب 500 جنيه بنزين 92",
+"corrected": "فولت العربية ب 500 جنيه بنزين 92",
+"category": "Transportation",
+"confidence": 0.9993,
+"message": null
+}
+]
+},
+{
+"text": "changed the tyres on my car",
+"expenses": [
+{
+"text": "changed the tyres on my car",
+"corrected": "changed the tyres on my car",
+"category": "Transportation",
+"confidence": 0.9666,
+"message": null
+}
+]
+},
+{
+"text": "تذكرة قطر للمنصورة درجة تانية",
+"expenses": [
+{
+"text": "تذكرة قطر للمنصورة درجة تانية",
+"corrected": "تذكرة قطر للمنصورة درجة تانية",
+"category": "Transportation",
+"confidence": 0.9767,
+"message": null
+}
+]
+},
+{
+"text": "monthly metro pass",
+"expenses": [
+{
+"text": "monthly metro pass",
+"corrected": "monthly metro pass",
+"category": "Transportation",
+"confidence": 0.9826,
+"message": null
+}
+]
+},
+{
+"text": "ركبت توكتوك لحد المحطة",
+"expenses": [
+{
+"text": "ركبت توكتوك لحد المحطة",
+"corrected": "ركبت توكتوك لحد المحطة",
+"category": "Transportation",
+"confidence": 0.9954,
+"message": null
+}
+]
+},
+{
+"text": "careem to the airport at 5am",
+"expenses": [
+{
+"text": "careem to the airport at 5am",
+"corrected": "careem to the airport at 5am",
+"category": "Transportation",
+"confidence": 0.9994,
+"message": null
+}
+]
+},
+{
+"text": "غسيل العربية وتلميعها",
+"expenses": [
+{
+"text": "غسيل العربية وتلميعها",
+"corrected": "غسيل العربية وتلميعها",
+"category": "Transportation",
+"confidence": 0.9837,
+"message": null
+}
+]
+},
+{
+"text": "bought a bus ticket to hurghada",
+"expenses": [
+{
+"text": "bought a bus ticket to hurghada",
+"corrected": "bought a bus ticket to hurghada",
+"category": "Transportation",
+"confidence": 0.991,
+"message": null
+}
+]
+},
+{
+"text": "صلحت فرامل العربية عند الاسطى حسن",
+"expenses": [
+{
+"text": "صلحت فرامل العربية عند الاسطى حسن",
+"corrected": "صلحت فرامل العربية عند الاسطى حسن",
+"category": "Transportation",
+"confidence": 0.9702,
+"message": null
+}
+]
+},
+{
+"text": "garage parking for the month",
+"expenses": [
+{
+"text": "garage parking for the month",
+"corrected": "garage parking for the month",
+"category": "Transportation",
+"confidence": 0.8815,
+"message": null
+}
+]
+},
+{
+"text": "اجرة التاكسي كانت 70",
+"expenses": [
+{
+"text": "اجرة التاكسي كانت 70",
+"corrected": "اجرة التاكسي كانت 70",
+"category": "Transportation",
+"confidence": 0.9593,
+"message": null
+}
+]
+},
+{
+"text": "oil change and new filter",
+"expenses": [
+{
+"text": "oil change",
+"corrected": "oil change",
+"category": "Transportation",
+"confidence": 0.8788,
+"message": null
+},
+{
+"text": "new filter",
+"corrected": "new filter",
+"category": "Shopping & Retail",
+"confidence": 0.7851,
+"message": null
+}
+]
+},
+{
+"text": "كارت المواصلات خلص وشحنته",
+"expenses": [
+{
+"text": "كارت المواصلات خلص وشحنته",
+"corrected": "كارت المواصلات خلص وشحنته",
+"category": "Transportation",
+"confidence": 0.9025,
+"message": null
+}
+]
+},
+{
+"text": "flight to Istanbul booked yesterday",
+"expenses": [
+{
+"text": "flight to Istanbul booked yesterday",
+"corrected": "flight to Istanbul booked yesterday",
+"category": "Transportation",
+"confidence": 0.9578,
+"message": null
+}
+]
+},
+{
+"text": "بطارية جديدة للعربية 2300",
+"expenses": [
+{
+"text": "بطارية جديدة للعربية 2300",
+"corrected": "بطارية جديدة للعربية 2300",
+"category": "Transportation",
+"confidence": 0.8583,
+"message": null
+}
+]
+},
+{
+"text": "rented a scooter for two days",
+"expenses": [
+{
+"text": "rented a scooter for two days",
+"corrected": "rented a scooter for two days",
+"category": "Transportation",
+"confidence": 0.7579,
+"message": null
+}
+]
+},
+{
+"text": "ركبنا سوبر جيت لشرم",
+"expenses": [
+{
+"text": "ركبنا سوبر جيت لشرم",
+"corrected": "ركبنا سوبر جيت لشرم",
+"category": "Transportation",
+"confidence": 0.6477,
+"message": null
+}
+]
+},
+{
+"text": "toll road fees on the desert road",
+"expenses": [
+{
+"text": "toll road fees on the desert road",
+"corrected": "toll road fees on the desert road",
+"category": "Transportation",
+"confidence": 0.5027,
+"message": null
+}
+]
+},
+{
+"text": "وصلت الشغل بأتوبيس النقل العام",
+"expenses": [
+{
+"text": "وصلت الشغل بأتوبيس النقل العام",
+"corrected": "وصلت الشغل بأتوبيس النقل العام",
+"category": "Transportation",
+"confidence": 0.4161,
+"message": null
+}
+]
+},
+{
+"text": "new pair of sneakers from adidas",
+"expenses": [
+{
+"text": "new pair of sneakers from adidas",
+"corrected": "new pair of sneakers from adidas",
+"category": "Shopping & Retail",
+"confidence": 0.9988,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت بنطلون جينز وتيشيرت",
+"expenses": [
+{
+"text": "اشتريت بنطلون جينز وتيشيرت",
+"corrected": "اشتريت بنطلون جينز وتيشيرت",
+"category": "Shopping & Retail",
+"confidence": 0.9776,
+"message": null
+}
+]
+},
+{
+"text": "got a phone case and a screen protector",
+"expenses": [
+{
+"text": "got a phone case and a screen protector",
+"corrected": "got a phone case and a screen protector",
+"category": "Shopping & Retail",
+"confidence": 0.9757,
+"message": null
+}
+]
+},
+{
+"text": "جبت لعب اطفال من المول",
+"expenses": [
+{
+"text": "جبت لعب اطفال من المول",
+"corrected": "جبت لعب اطفال من المول",
+"category": "Shopping & Retail",
+"confidence": 0.9877,
+"message": null
+}
+]
+},
+{
+"text": "ordered a desk lamp from amazon",
+"expenses": [
+{
+"text": "ordered a desk lamp from amazon",
+"corrected": "ordered a desk lamp from amazon",
+"category": "Shopping & Retail",
+"confidence": 0.9984,
+"message": null
+}
+]
+},
+{
+"text": "شنطة جلد لمراتي ب 900",
+"expenses": [
+{
+"text": "شنطة جلد لمراتي ب 900",
+"corrected": "شنطة جلد لمراتي ب 900",
+"category": "Shopping & Retail",
+"confidence": 0.8163,
+"message": null
+}
+]
+},
+{
+"text": "bought perfume for my dad",
+"expenses": [
+{
+"text": "bought perfume for my dad",
+"corrected": "bought perfume for my dad",
+"category": "Shopping & Retail",
+"confidence": 0.9233,
+"message": null
+}
+]
+},
+{
+"text": "مكنة حلاقة جديدة",
+"expenses": [
+{
+"text": "مكنة حلاقة جديدة",
+"corrected": "مكنة حلاقة جديدة",
+"category": "Utilities & Services",
+"confidence": 0.4087,
+"message": null
+}
+]
+},
+{
+"text": "curtains and bedsheets for the new flat",
+"expenses": [
+{
+"text": "curtains and bedsheets for the new flat",
+"corrected": "curtains and bedsheets for the new flat",
+"category": "Shopping & Retail",
+"confidence": 0.9862,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت ساعة ايد من خان الخليلي",
+"expenses": [
+{
+"text": "اشتريت ساعة ايد من خان الخليلي",
+"corrected": "اشتريت ساعة ايد من خان الخليلي",
+"category": "Shopping & Retail",
+"confidence": 0.9834,
+"message": null
+}
+]
+},
+{
+"text": "new blender since the old one broke",
+"expenses": [
+{
+"text": "new blender since the old one broke",
+"corrected": "new blender since the old one broke",
+"category": "Income",
+"confidence": 0.4519,
+"message": null
+}
+]
+},
+{
+"text": "لابتوب مستعمل ب 12000",
+"expenses": [
+{
+"text": "لابتوب مستعمل ب 12000",
+"corrected": "لابتوب مستعمل ب 12000",
+"category": "Shopping & Retail",
+"confidence": 0.6023,
+"message": null
+}
+]
+},
+{
+"text": "picked up some books from the book fair",
+"expenses": [
+{
+"text": "picked up some books from the book fair",
+"corrected": "picked up some books from the book fair",
+"category": "Shopping & Retail",
+"confidence": 0.9218,
+"message": null
+}
+]
+},
+{
+"text": "جبت فستان للفرح",
+"expenses": [
+{
+"text": "جبت فستان للفرح",
+"corrected": "جبت فستان للفرح",
+"category": "Shopping & Retail",
+"confidence": 0.9374,
+"message": null
+}
+]
+},
+{
+"text": "winter boots on sale",
+"expenses": [
+{
+"text": "winter boots on sale",
+"corrected": "winter boots on sale",
+"category": "Shopping & Retail",
+"confidence": 0.3613,
+"message": null
+}
+]
+},
+{
+"text": "طقم حلل للمطبخ",
+"expenses": [
+{
+"text": "طقم حلل للمطبخ",
+"corrected": "طقم حلل للمطبخ",
+"category": "Shopping & Retail",
+"confidence": 0.512,
+"message": null
+}
+]
+},
+{
+"text": "airpods from noon",
+"expenses": [
+{
+"text": "airpods from noon",
+"corrected": "airpods from noon",
+"category": "Shopping & Retail",
+"confidence": 0.9842,
+"message": null
+}
+]
+},
+{
+"text": "ايشارب وجوانتي للشتا",
+"expenses": [
+{
+"text": "ايشارب وجوانتي للشتا",
+"corrected": "ايشارب وجوانتي للشتا",
+"category": null,
+"confidence": 0.319,
+"message": "لم نتمكن من تحديد نوع هذا المصروف. من فضلك أضف تفاصيل أكثر، مثل اسم السلعة أو المتجر أو الخدمة. مثال: «دفعت 200 جنيه لفاتورة الكهرباء»."
+}
+]
+},
+{
+"text": "paid 1500 for an office chair",
+"expenses": [
+{
+"text": "paid 1500 for an office chair",
+"corrected": "paid 1500 for an office chair",
+"category": "Government & Legal",
+"confidence": 0.4159,
+"message": null
+}
+]
+},
+{
+"text": "كوتشي رياضي لابني",
+"expenses": [
+{
+"text": "كوتشي رياضي لابني",
+"corrected": "كوتشي رياضي لابني",
+"category": "Shopping & Retail",
+"confidence": 0.5557,
+"message": null
+}
+]
+},
+{
+"text": "movie night at citystars with popcorn",
+"expenses": [
+{
+"text": "movie night at citystars with popcorn",
+"corrected": "movie night at citystars with popcorn",
+"category": "Food & Dining",
+"confidence": 0.4904,
+"message": null
+}
+]
+},
+{
+"text": "حجزت ملعب خماسي مع صحابي",
+"expenses": [
+{
+"text": "حجزت ملعب خماسي مع صحابي",
+"corrected": "حجزت ملعب خماسي مع صحابي",
+"category": "Entertainment & Recreation",
+"confidence": 0.9547,
+"message": null
+}
+]
+},
+{
+"text": "renewed my shahid subscription",
+"expenses": [
+{
+"text": "renewed my shahid subscription",
+"corrected": "renewed my shahid subscription",
+"category": "Entertainment & Recreation",
+"confidence": 0.9864,
+"message": null
+}
+]
+},
+{
+"text": "دخلنا دريم بارك يوم الجمعة",
+"expenses": [
+{
+"text": "دخلنا دريم بارك يوم الجمعة",
+"corrected": "دخلنا دريم بارك يوم الجمعة",
+"category": "Entertainment & Recreation",
+"confidence": 0.8563,
+"message": null
+}
+]
+},
+{
+"text": "bought fifa coins on the playstation store",
+"expenses": [
+{
+"text": "bought fifa coins on the playstation store",
+"corrected": "bought fifa coins on the playstation store",
+"category": "Financial Services",
+"confidence": 0.5602,
+"message": null
+}
+]
+},
+{
+"text": "حفلة عمرو دياب في الساحل 1200",
+"expenses": [
+{
+"text": "حفلة عمرو دياب في الساحل 1200",
+"corrected": "حفلة عمرو دياب في الساحل 1200",
+"category": "Entertainment & Recreation",
+"confidence": 0.7961,
+"message": null
+}
+]
+},
+{
+"text": "bowling with cousins",
+"expenses": [
+{
+"text": "bowling with cousins",
+"corrected": "bowling with cousins",
+"category": "Entertainment & Recreation",
+"confidence": 0.9657,
+"message": null
+}
+]
+},
+{
+"text": "اشتراك الجيم لمدة 3 شهور",
+"expenses": [
+{
+"text": "اشتراك الجيم لمدة 3 شهور",
+"corrected": "اشتراك الجيم لمدة 3 شهور",
+"category": "Entertainment & Recreation",
+"confidence": 0.9669,
+"message": null
+}
+]
+},
+{
+"text": "gym membership renewal",
+"expenses": [
+{
+"text": "gym membership renewal",
+"corrected": "gym membership renewal",
+"category": "Entertainment & Recreation",
+"confidence": 0.9483,
+"message": null
+}
+]
+},
+{
+"text": "سهرنا في مسرح الهوسابير",
+"expenses": [
+{
+"text": "سهرنا في مسرح الهوسابير",
+"corrected": "سهرنا في مسرح الهوسابير",
+"category": "Entertainment & Recreation",
+"confidence": 0.8559,
+"message": null
+}
+]
+},
+{
+"text": "escape room with the office team",
+"expenses": [
+{
+"text": "escape room with the office team",
+"corrected": "escape room with the office team",
+"category": "Entertainment & Recreation",
+"confidence": 0.8559,
+"message": null
+}
+]
+},
+{
+"text": "تذاكر ماتش الاهلي والزمالك",
+"expenses": [
+{
+"text": "تذاكر ماتش الاهلي والزمالك",
+"corrected": "تذاكر ماتش الاهلي والزمالك",
+"category": "Entertainment & Recreation",
+"confidence": 0.9701,
+"message": null
+}
+]
+},
+{
+"text": "spotify premium family plan",
+"expenses": [
+{
+"text": "spotify premium family plan",
+"corrected": "spotify premium family plan",
+"category": "Entertainment & Recreation",
+"confidence": 0.8948,
+"message": null
+}
+]
+},
+{
+"text": "رحلة سفاري في الفيوم",
+"expenses": [
+{
+"text": "رحلة سفاري في الفيوم",
+"corrected": "رحلة سفاري في الفيوم",
+"category": "Entertainment & Recreation",
+"confidence": 0.9926,
+"message": null
+}
+]
+},
+{
+"text": "swimming lessons for the kids",
+"expenses": [
+{
+"text": "swimming lessons for the kids",
+"corrected": "swimming lessons for the kids",
+"category": "Entertainment & Recreation",
+"confidence": 0.8194,
+"message": null
+}
+]
+},
+{
+"text": "شحنت شدات ببجي",
+"expenses": [
+{
+"text": "شحنت شدات ببجي",
+"corrected": "شحنت شدات ببجي",
+"category": "Entertainment & Recreation",
+"confidence": 0.9756,
+"message": null
+}
+]
+},
+{
+"text": "weekend trip to ain sokhna resort",
+"expenses": [
+{
+"text": "weekend trip to ain sokhna resort",
+"corrected": "weekend trip to ain sokhna resort",
+"category": "Entertainment & Recreation",
+"confidence": 0.9326,
+"message": null
+}
+]
+},
+{
+"text": "لعبنا بلياردو وبينج بونج",
+"expenses": [
+{
+"text": "لعبنا بلياردو وبينج بونج",
+"corrected": "لعبنا بلياردو وبينج بونج",
+"category": "Entertainment & Recreation",
+"confidence": 0.9954,
+"message": null
+}
+]
+},
+{
+"text": "entry to the pyramids sound and light show",
+"expenses": [
+{
+"text": "entry to the pyramids sound and light show",
+"corrected": "entry to the pyramids sound and light show",
+"category": "Entertainment & Recreation",
+"confidence": 0.9503,
+"message": null
+}
+]
+},
+{
+"text": "اتفرجنا على فيلم في السينما",
+"expenses": [
+{
+"text": "اتفرجنا على فيلم في السينما",
+"corrected": "اتفرجنا على فيلم في السينما",
+"category": "Entertainment & Recreation",
+"confidence": 0.9951,
+"message": null
+}
+]
+},
+{
+"text": "root canal at the dentist",
+"expenses": [
+{
+"text": "root canal at the dentist",
+"corrected": "root canal at the dentist",
+"category": "Healthcare & Medical",
+"confidence": 0.7856,
+"message": null
+}
+]
+},
+{
+"text": "كشف باطنة عند دكتور شريف",
+"expenses": [
+{
+"text": "كشف باطنة عند دكتور شريف",
+"corrected": "كشف باطنة عند دكتور شريف",
+"category": "Healthcare & Medical",
+"confidence": 0.9978,
+"message": null
+}
+]
+},
+{
+"text": "bought panadol and cough syrup",
+"expenses": [
+{
+"text": "bought panadol and cough syrup",
+"corrected": "bought panadol and cough syrup",
+"category": "Shopping & Retail",
+"confidence": 0.9402,
+"message": null
+}
+]
+},
+{
+"text": "عملت اشعة على ضهري",
+"expenses": [
+{
+"text": "عملت اشعة على ضهري",
+"corrected": "عملت اشعة على ضهري",
+"category": "Healthcare & Medical",
+"confidence": 0.9755,
+"message": null
+}
+]
+},
+{
+"text": "blood sugar test at al borg lab",
+"expenses": [
+{
+"text": "blood sugar test at al borg lab",
+"corrected": "blood sugar test at al borg lab",
+"category": "Healthcare & Medical",
+"confidence": 0.9841,
+"message": null
+}
+]
+},
+{
+"text": "جبت قطرة عين من الصيدلية",
+"expenses": [
+{
+"text": "جبت قطرة عين من الصيدلية",
+"corrected": "جبت قطرة عين من الصيدلية",
+"category": "Healthcare & Medical",
+"confidence": 0.9941,
+"message": null
+}
+]
+},
+{
+"text": "new glasses after the eye exam",
+"expenses": [
+{
+"text": "new glasses after the eye exam",
+"corrected": "new glasses after the eye exam",
+"category": "Shopping & Retail",
+"confidence": 0.8714,
+"message": null
+}
+]
+},
+{
+"text": "جلسة علاج طبيعي للركبة",
+"expenses": [
+{
+"text": "جلسة علاج طبيعي للركبة",
+"corrected": "جلسة علاج طبيعي للركبة",
+"category": "Healthcare & Medical",
+"confidence": 0.9877,
+"message": null
+}
+]
+},
+{
+"text": "therapist session this tuesday",
+"expenses": [
+{
+"text": "therapist session this tuesday",
+"corrected": "therapist session this tuesday",
+"category": "Healthcare & Medical",
+"confidence": 0.9118,
+"message": null
+}
+]
+},
+{
+"text": "تطعيم البيبي ب 750",
+"expenses": [
+{
+"text": "تطعيم البيبي ب 750",
+"corrected": "تطعيم البيبي ب 750",
+"category": "Healthcare & Medical",
+"confidence": 0.9637,
+"message": null
+}
+]
+},
+{
+"text": "x-ray for my broken finger",
+"expenses": [
+{
+"text": "x-ray for my broken finger",
+"corrected": "x-ray for my broken finger",
+"category": "Healthcare & Medical",
+"confidence": 0.7819,
+"message": null
+}
+]
+},
+{
+"text": "دوا الضغط بتاع بابا",
+"expenses": [
+{
+"text": "دوا الضغط بتاع بابا",
+"corrected": "دوا الضغط بتاع بابا",
+"category": "Healthcare & Medical",
+"confidence": 0.8192,
+"message": null
+}
+]
+},
+{
+"text": "paid the hospital for my wife's delivery",
+"expenses": [
+{
+"text": "paid the hospital for my wife's delivery",
+"corrected": "paid the hospital for my wife's delivery",
+"category": "Healthcare & Medical",
+"confidence": 0.3743,
+"message": null
+}
+]
+},
+{
+"text": "حقنة فيتامين د",
+"expenses": [
+{
+"text": "حقنة فيتامين د",
+"corrected": "حقنة فيتامين د",
+"category": "Healthcare & Medical",
+"confidence": 0.9844,
+"message": null
+}
+]
+},
+{
+"text": "skin doctor appointment",
+"expenses": [
+{
+"text": "skin doctor appointment",
+"corrected": "skin doctor appointment",
+"category": "Healthcare & Medical",
+"confidence": 0.9933,
+"message": null
+}
+]
+},
+{
+"text": "عملية اللوز لابني الصغير",
+"expenses": [
+{
+"text": "عملية اللوز لابني الصغير",
+"corrected": "عملية اللوز لابني الصغير",
+"category": "Healthcare & Medical",
+"confidence": 0.7924,
+"message": null
+}
+]
+},
+{
+"text": "antibiotics for the kids",
+"expenses": [
+{
+"text": "antibiotics for the kids",
+"corrected": "antibiotics for the kids",
+"category": "Healthcare & Medical",
+"confidence": 0.7595,
+"message": null
+}
+]
+},
+{
+"text": "سونار عند دكتورة النسا",
+"expenses": [
+{
+"text": "سونار عند دكتورة النسا",
+"corrected": "سونار عند دكتورة النسا",
+"category": "Healthcare & Medical",
+"confidence": 0.9971,
+"message": null
+}
+]
+},
+{
+"text": "ambulance and emergency room costs",
+"expenses": [
+{
+"text": "ambulance and emergency room costs",
+"corrected": "ambulance and emergency room costs",
+"category": "Healthcare & Medical",
+"confidence": 0.6727,
+"message": null
+}
+]
+},
+{
+"text": "تنظيف اسنان وحشو عصب",
+"expenses": [
+{
+"text": "تنظيف اسنان وحشو عصب",
+"corrected": "تنظيف اسنان وحشو عصب",
+"category": "Healthcare & Medical",
+"confidence": 0.9663,
+"message": null
+}
+]
+},
+{
+"text": "internet router bill from WE",
+"expenses": [
+{
+"text": "internet router bill from WE",
+"corrected": "internet router bill from WE",
+"category": "Utilities & Services",
+"confidence": 0.9994,
+"message": null
+}
+]
+},
+{
+"text": "فاتورة الغاز وصلت 180",
+"expenses": [
+{
+"text": "فاتورة الغاز وصلت 180",
+"corrected": "فاتورة الغاز وصلت 180",
+"category": "Utilities & Services",
+"confidence": 0.9962,
+"message": null
+}
+]
+},
+{
+"text": "topped up my vodafone line",
+"expenses": [
+{
+"text": "topped up my vodafone line",
+"corrected": "topped up my vodafone line",
+"category": "Utilities & Services",
+"confidence": 0.9745,
+"message": null
+}
+]
+},
+{
+"text": "شحنت عداد الكهربا ب 300",
+"expenses": [
+{
+"text": "شحنت عداد الكهربا ب 300",
+"corrected": "شحنت عداد الكهربا ب 300",
+"category": "Utilities & Services",
+"confidence": 0.9939,
+"message": null
+}
+]
+},
+{
+"text": "the plumber fixed the kitchen sink",
+"expenses": [
+{
+"text": "the plumber fixed the kitchen sink",
+"corrected": "the plumber fixed the kitchen sink",
+"category": "Utilities & Services",
+"confidence": 0.6118,
+"message": null
+}
+]
+},
+{
+"text": "كارت شحن اورانج فئة 50",
+"expenses": [
+{
+"text": "كارت شحن اورانج فئة 50",
+"corrected": "كارت شحن اورانج فئة 50",
+"category": "Utilities & Services",
+"confidence": 0.8944,
+"message": null
+}
+]
+},
+{
+"text": "electrician came to fix the lights",
+"expenses": [
+{
+"text": "electrician came to fix the lights",
+"corrected": "electrician came to fix the lights",
+"category": "Utilities & Services",
+"confidence": 0.6955,
+"message": null
+}
+]
+},
+{
+"text": "دفعت فاتورة المية",
+"expenses": [
+{
+"text": "دفعت فاتورة المية",
+"corrected": "دفعت فاتورة المية",
+"category": "Utilities & Services",
+"confidence": 0.9998,
+"message": null
+}
+]
+},
+{
+"text": "monthly cleaning lady",
+"expenses": [
+{
+"text": "monthly cleaning lady",
+"corrected": "monthly cleaning lady",
+"category": "Utilities & Services",
+"confidence": 0.9156,
+"message": null
+}
+]
+},
+{
+"text": "الحلاق ب 100 جنيه",
+"expenses": [
+{
+"text": "الحلاق ب 100 جنيه",
+"corrected": "الحلاق ب 100 جنيه",
+"category": "Utilities & Services",
+"confidence": 0.9041,
+"message": null
+}
+]
+},
+{
+"text": "haircut and beard trim",
+"expenses": [
+{
+"text": "haircut and beard trim",
+"corrected": "haircut and beard trim",
+"category": "Utilities & Services",
+"confidence": 0.5311,
+"message": null
+}
+]
+},
+{
+"text": "دراي كلين للبدلة",
+"expenses": [
+{
+"text": "دراي كلين للبدلة",
+"corrected": "دراي كلين للبدلة",
+"category": "Utilities & Services",
+"confidence": 0.6668,
+"message": null
+}
+]
+},
+{
+"text": "building maintenance fee this month",
+"expenses": [
+{
+"text": "building maintenance fee this month",
+"corrected": "building maintenance fee this month",
+"category": "Utilities & Services",
+"confidence": 0.8192,
+"message": null
+}
+]
+},
+{
+"text": "صلحت التكييف قبل الصيف",
+"expenses": [
+{
+"text": "صلحت التكييف قبل الصيف",
+"corrected": "صلحت التكييف قبل الصيف",
+"category": "Utilities & Services",
+"confidence": 0.919,
+"message": null
+}
+]
+},
+{
+"text": "renewed the home landline",
+"expenses": [
+{
+"text": "renewed the home landline",
+"corrected": "renewed the home landline",
+"category": "Utilities & Services",
+"confidence": 0.4908,
+"message": null
+}
+]
+},
+{
+"text": "اجرة البواب",
+"expenses": [
+{
+"text": "اجرة البواب",
+"corrected": "اجرة البواب",
+"category": "Transportation",
+"confidence": 0.427,
+"message": null
+}
+]
+},
+{
+"text": "laundry pickup service",
+"expenses": [
+{
+"text": "laundry pickup service",
+"corrected": "laundry pickup service",
+"category": "Utilities & Services",
+"confidence": 0.9264,
+"message": null
+}
+]
+},
+{
+"text": "ركبنا وصلة نت جديدة",
+"expenses": [
+{
+"text": "ركبنا وصلة نت جديدة",
+"corrected": "ركبنا وصلة نت جديدة",
+"category": "Entertainment & Recreation",
+"confidence": 0.6679,
+"message": null
+}
+]
+},
+{
+"text": "ac technician 400 egp",
+"expenses": [
+{
+"text": "ac technician 400 egp",
+"corrected": "ac technician 400 egp",
+"category": "Healthcare & Medical",
+"confidence": 0.4178,
+"message": null
+}
+]
+},
+{
+"text": "ايجار الشقة شهر 12",
+"expenses": [
+{
+"text": "ايجار الشقة شهر 12",
+"corrected": "ايجار الشقة شهر 12",
+"category": "Utilities & Services",
+"confidence": 0.8025,
+"message": null
+}
+]
+},
+{
+"text": "monthly installment for the car loan",
+"expenses": [
+{
+"text": "monthly installment for the car loan",
+"corrected": "monthly installment for the car loan",
+"category": "Financial Services",
+"confidence": 0.9955,
+"message": null
+}
+]
+},
+{
+"text": "قسط الجمعية اول الشهر",
+"expenses": [
+{
+"text": "قسط الجمعية اول الشهر",
+"corrected": "قسط الجمعية اول الشهر",
+"category": "Financial Services",
+"confidence": 0.9889,
+"message": null
+}
+]
+},
+{
+"text": "withdrew 2000 from the atm",
+"expenses": [
+{
+"text": "withdrew 2000 from the atm",
+"corrected": "withdrew 2000 from the atm",
+"category": "Financial Services",
+"confidence": 0.9949,
+"message": null
+}
+]
+},
+{
+"text": "حولت لاخويا 1500 انستاباي",
+"expenses": [
+{
+"text": "حولت لاخويا 1500 انستاباي",
+"corrected": "حولت لاخويا 1500 انستاباي",
+"category": "Financial Services",
+"confidence": 0.5459,
+"message": null
+}
+]
+},
+{
+"text": "bank charged me annual card fees",
+"expenses": [
+{
+"text": "bank charged me annual card fees",
+"corrected": "bank charged me annual card fees",
+"category": "Financial Services",
+"confidence": 0.9141,
+"message": null
+}
+]
+},
+{
+"text": "سددت قسط البنك",
+"expenses": [
+{
+"text": "سددت قسط البنك",
+"corrected": "سددت قسط البنك",
+"category": "Financial Services",
+"confidence": 1.0,
+"message": null
+}
+]
+},
+{
+"text": "put some money in my savings account",
+"expenses": [
+{
+"text": "put some money in my savings account",
+"corrected": "put some money in my savings account",
+"category": "Financial Services",
+"confidence": 0.9893,
+"message": null
+}
+]
+},
+{
+"text": "دفعت اقل مبلغ في الفيزا",
+"expenses": [
+{
+"text": "دفعت اقل مبلغ في الفيزا",
+"corrected": "دفعت اقل مبلغ في الفيزا",
+"category": "Financial Services",
+"confidence": 0.9262,
+"message": null
+}
+]
+},
+{
+"text": "bought shares on thndr",
+"expenses": [
+{
+"text": "bought shares on thndr",
+"corrected": "bought shares on thndr",
+"category": "Financial Services",
+"confidence": 0.7773,
+"message": null
+}
+]
+},
+{
+"text": "فوايد القرض الشخصي",
+"expenses": [
+{
+"text": "فوايد القرض الشخصي",
+"corrected": "فوايد القرض الشخصي",
+"category": "Financial Services",
+"confidence": 0.9674,
+"message": null
+}
+]
+},
+{
+"text": "credit card payment due today",
+"expenses": [
+{
+"text": "credit card payment due today",
+"corrected": "credit card payment due today",
+"category": "Financial Services",
+"confidence": 0.7644,
+"message": null
+}
+]
+},
+{
+"text": "حطيت فلوس في شهادة ادخار",
+"expenses": [
+{
+"text": "حطيت فلوس في شهادة ادخار",
+"corrected": "حطيت فلوس في شهادة ادخار",
+"category": "Financial Services",
+"confidence": 0.9265,
+"message": null
+}
+]
+},
+{
+"text": "sent 200 dollars through western union",
+"expenses": [
+{
+"text": "sent 200 dollars through western union",
+"corrected": "sent 200 dollars through western union",
+"category": "Financial Services",
+"confidence": 0.9207,
+"message": null
+}
+]
+},
+{
+"text": "سحبت فلوس من المكنة",
+"expenses": [
+{
+"text": "سحبت فلوس من المكنة",
+"corrected": "سحبت فلوس من المكنة",
+"category": "Financial Services",
+"confidence": 0.9859,
+"message": null
+}
+]
+},
+{
+"text": "life insurance premium",
+"expenses": [
+{
+"text": "life insurance premium",
+"corrected": "life insurance premium",
+"category": "Financial Services",
+"confidence": 0.9397,
+"message": null
+}
+]
+},
+{
+"text": "رسوم تحويل دولي",
+"expenses": [
+{
+"text": "رسوم تحويل دولي",
+"corrected": "رسوم تحويل دولي",
+"category": "Financial Services",
+"confidence": 0.6045,
+"message": null
+}
+]
+},
+{
+"text": "paid back the money i borrowed from Ali",
+"expenses": [
+{
+"text": "paid back the money i borrowed from Ali",
+"corrected": "paid back the money i borrowed from Ali",
+"category": "Income",
+"confidence": 0.7098,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت دهب سبيكة 10 جرام استثمار",
+"expenses": [
+{
+"text": "اشتريت دهب سبيكة 10 جرام استثمار",
+"corrected": "اشتريت دهب سبيكة 10 جرام استثمار",
+"category": "Financial Services",
+"confidence": 0.9808,
+"message": null
+}
+]
+},
+{
+"text": "currency exchange commission",
+"expenses": [
+{
+"text": "currency exchange commission",
+"corrected": "currency exchange commission",
+"category": "Income",
+"confidence": 0.4683,
+"message": null
+}
+]
+},
+{
+"text": "دفعت قسط فاليو",
+"expenses": [
+{
+"text": "دفعت قسط فاليو",
+"corrected": "دفعت قسط فاليو",
+"category": "Financial Services",
+"confidence": 0.9948,
+"message": null
+}
+]
+},
+{
+"text": "renewed my national id",
+"expenses": [
+{
+"text": "renewed my national id",
+"corrected": "renewed my national id",
+"category": "Government & Legal",
+"confidence": 0.9312,
+"message": null
+}
+]
+},
+{
+"text": "غرامة سرعة على الدائري",
+"expenses": [
+{
+"text": "غرامة سرعة على الدائري",
+"corrected": "غرامة سرعة على الدائري",
+"category": "Government & Legal",
+"confidence": 0.9181,
+"message": null
+}
+]
+},
+{
+"text": "visa application at the italian embassy",
+"expenses": [
+{
+"text": "visa application at the italian embassy",
+"corrected": "visa application at the italian embassy",
+"category": "Government & Legal",
+"confidence": 0.9987,
+"message": null
+}
+]
+},
+{
+"text": "استخرجت شهادة ميلاد للبيبي",
+"expenses": [
+{
+"text": "استخرجت شهادة ميلاد للبيبي",
+"corrected": "استخرجت شهادة ميلاد للبيبي",
+"category": "Government & Legal",
+"confidence": 0.9864,
+"message": null
+}
+]
+},
+{
+"text": "car license renewal at the traffic department",
+"expenses": [
+{
+"text": "car license renewal at the traffic department",
+"corrected": "car license renewal at the traffic department",
+"category": "Government & Legal",
+"confidence": 0.9982,
+"message": null
+}
+]
+},
+{
+"text": "رسوم تجديد الباسبور",
+"expenses": [
+{
+"text": "رسوم تجديد الباسبور",
+"corrected": "رسوم تجديد الباسبور",
+"category": "Government & Legal",
+"confidence": 0.9967,
+"message": null
+}
+]
+},
+{
+"text": "property tax for the apartment",
+"expenses": [
+{
+"text": "property tax for the apartment",
+"corrected": "property tax for the apartment",
+"category": "Government & Legal",
+"confidence": 0.9753,
+"message": null
+}
+]
+},
+{
+"text": "توثيق عقد في الشهر العقاري",
+"expenses": [
+{
+"text": "توثيق عقد في الشهر العقاري",
+"corrected": "توثيق عقد في الشهر العقاري",
+"category": "Government & Legal",
+"confidence": 0.9958,
+"message": null
+}
+]
+},
+{
+"text": "consulted a lawyer about the rent dispute",
+"expenses": [
+{
+"text": "consulted a lawyer about the rent dispute",
+"corrected": "consulted a lawyer about the rent dispute",
+"category": "Government & Legal",
+"confidence": 0.9277,
+"message": null
+}
+]
+},
+{
+"text": "دفعت ضريبة المرتب",
+"expenses": [
+{
+"text": "دفعت ضريبة المرتب",
+"corrected": "دفعت ضريبة المرتب",
+"category": "Government & Legal",
+"confidence": 0.9805,
+"message": null
+}
+]
+},
+{
+"text": "notarized the power of attorney",
+"expenses": [
+{
+"text": "notarized the power of attorney",
+"corrected": "notarized the power of attorney",
+"category": "Government & Legal",
+"confidence": 0.8316,
+"message": null
+}
+]
+},
+{
+"text": "مخالفة ركن صف تاني",
+"expenses": [
+{
+"text": "مخالفة ركن صف تاني",
+"corrected": "مخالفة ركن صف تاني",
+"category": "Government & Legal",
+"confidence": 0.9415,
+"message": null
+}
+]
+},
+{
+"text": "court filing fees",
+"expenses": [
+{
+"text": "court filing fees",
+"corrected": "court filing fees",
+"category": "Government & Legal",
+"confidence": 0.9879,
+"message": null
+}
+]
+},
+{
+"text": "اتعاب المحامي في القضية",
+"expenses": [
+{
+"text": "اتعاب المحامي في القضية",
+"corrected": "اتعاب المحامي في القضية",
+"category": "Government & Legal",
+"confidence": 0.9762,
+"message": null
+}
+]
+},
+{
+"text": "criminal record certificate fees",
+"expenses": [
+{
+"text": "criminal record certificate fees",
+"corrected": "criminal record certificate fees",
+"category": "Government & Legal",
+"confidence": 0.9956,
+"message": null
+}
+]
+},
+{
+"text": "طابع شرطة ودمغات",
+"expenses": [
+{
+"text": "طابع شرطة ودمغات",
+"corrected": "طابع شرطة ودمغات",
+"category": "Government & Legal",
+"confidence": 0.7202,
+"message": null
+}
+]
+},
+{
+"text": "customs duty on my package",
+"expenses": [
+{
+"text": "customs duty on my package",
+"corrected": "customs duty on my package",
+"category": "Government & Legal",
+"confidence": 0.9301,
+"message": null
+}
+]
+},
+{
+"text": "فيش وتشبيه للسفر",
+"expenses": [
+{
+"text": "فيش وتشبيه للسفر",
+"corrected": "فيش وتشبيه للسفر",
+"category": "Government & Legal",
+"confidence": 0.9297,
+"message": null
+}
+]
+},
+{
+"text": "company registration fees",
+"expenses": [
+{
+"text": "company registration fees",
+"corrected": "company registration fees",
+"category": "Government & Legal",
+"confidence": 0.9911,
+"message": null
+}
+]
+},
+{
+"text": "تجديد رخصة القيادة",
+"expenses": [
+{
+"text": "تجديد رخصة القيادة",
+"corrected": "تجديد رخصة القيادة",
+"category": "Government & Legal",
+"confidence": 0.9979,
+"message": null
+}
+]
+},
+{
+"text": "gave 100 to the orphanage",
+"expenses": [
+{
+"text": "gave 100 to the orphanage",
+"corrected": "gave 100 to the orphanage",
+"category": "Charity & Donations",
+"confidence": 0.998,
+"message": null
+}
+]
+},
+{
+"text": "صدقة على روح جدي",
+"expenses": [
+{
+"text": "صدقة على روح جدي",
+"corrected": "صدقة على روح جدي",
+"category": "Charity & Donations",
+"confidence": 0.9279,
+"message": null
+}
+]
+},
+{
+"text": "sponsored a child's education",
+"expenses": [
+{
+"text": "sponsored a child's education",
+"corrected": "sponsored a child's education",
+"category": "Charity & Donations",
+"confidence": 0.7507,
+"message": null
+}
+]
+},
+{
+"text": "كفالة يتيم كل شهر",
+"expenses": [
+{
+"text": "كفالة يتيم كل شهر",
+"corrected": "كفالة يتيم كل شهر",
+"category": "Charity & Donations",
+"confidence": 0.9452,
+"message": null
+}
+]
+},
+{
+"text": "donated blankets to the shelter",
+"expenses": [
+{
+"text": "donated blankets to the shelter",
+"corrected": "donated blankets to the shelter",
+"category": "Charity & Donations",
+"confidence": 0.9829,
+"message": null
+}
+]
+},
+{
+"text": "اتبرعت لمستشفى 57357",
+"expenses": [
+{
+"text": "اتبرعت لمستشفى 57357",
+"corrected": "اتبرعت لمستشفى 57357",
+"category": "Charity & Donations",
+"confidence": 0.9343,
+"message": null
+}
+]
+},
+{
+"text": "zakat for this year",
+"expenses": [
+{
+"text": "zakat for this year",
+"corrected": "zakat for this year",
+"category": "Charity & Donations",
+"confidence": 0.8073,
+"message": null
+}
+]
+},
+{
+"text": "كرتونة رمضان لاسرة محتاجة",
+"expenses": [
+{
+"text": "كرتونة رمضان لاسرة محتاجة",
+"corrected": "كرتونة رمضان لاسرة محتاجة",
+"category": "Charity & Donations",
+"confidence": 0.9874,
+"message": null
+}
+]
+},
+{
+"text": "ramadan food boxes for poor families",
+"expenses": [
+{
+"text": "ramadan food boxes for poor families",
+"corrected": "ramadan food boxes for poor families",
+"category": "Charity & Donations",
+"confidence": 0.9968,
+"message": null
+}
+]
+},
+{
+"text": "helped a homeless man with some cash",
+"expenses": [
+{
+"text": "helped a homeless man with some cash",
+"corrected": "helped a homeless man with some cash",
+"category": "Charity & Donations",
+"confidence": 0.9945,
+"message": null
+}
+]
+},
+{
+"text": "تبرع لبنك الطعام",
+"expenses": [
+{
+"text": "تبرع لبنك الطعام",
+"corrected": "تبرع لبنك الطعام",
+"category": "Charity & Donations",
+"confidence": 0.9961,
+"message": null
+}
+]
+},
+{
+"text": "fundraiser for earthquake victims",
+"expenses": [
+{
+"text": "fundraiser for earthquake victims",
+"corrected": "fundraiser for earthquake victims",
+"category": "Charity & Donations",
+"confidence": 0.9483,
+"message": null
+}
+]
+},
+{
+"text": "ساهمت في بناء مسجد",
+"expenses": [
+{
+"text": "ساهمت في بناء مسجد",
+"corrected": "ساهمت في بناء مسجد",
+"category": "Charity & Donations",
+"confidence": 0.9965,
+"message": null
+}
+]
+},
+{
+"text": "monthly donation to resala",
+"expenses": [
+{
+"text": "monthly donation to resala",
+"corrected": "monthly donation to resala",
+"category": "Charity & Donations",
+"confidence": 0.9934,
+"message": null
+}
+]
+},
+{
+"text": "اديت لراجل غلبان 50 جنيه",
+"expenses": [
+{
+"text": "اديت لراجل غلبان 50 جنيه",
+"corrected": "اديت لراجل غلبان 50 جنيه",
+"category": "Charity & Donations",
+"confidence": 0.8637,
+"message": null
+}
+]
+},
+{
+"text": "gave money to a beggar near the mosque",
+"expenses": [
+{
+"text": "gave money to a beggar near the mosque",
+"corrected": "gave money to a beggar near the mosque",
+"category": "Charity & Donations",
+"confidence": 0.9357,
+"message": null
+}
+]
+},
+{
+"text": "لحمة اضحية وزعناها على الفقرا",
+"expenses": [
+{
+"text": "لحمة اضحية وزعناها على الفقرا",
+"corrected": "لحمة اضحية وزعناها على الفقرا",
+"category": "Charity & Donations",
+"confidence": 0.9073,
+"message": null
+}
+]
+},
+{
+"text": "donated clothes to charity",
+"expenses": [
+{
+"text": "donated clothes to charity",
+"corrected": "donated clothes to charity",
+"category": "Charity & Donations",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "فدية صيام",
+"expenses": [
+{
+"text": "فدية صيام",
+"corrected": "فدية صيام",
+"category": "Charity & Donations",
+"confidence": 0.9583,
+"message": null
+}
+]
+},
+{
+"text": "got my paycheck for november",
+"expenses": [
+{
+"text": "got my paycheck for november",
+"corrected": "got my paycheck for november",
+"category": "Income",
+"confidence": 0.972,
+"message": null
+}
+]
+},
+{
+"text": "المرتب نزل النهاردة",
+"expenses": [
+{
+"text": "المرتب نزل النهاردة",
+"corrected": "المرتب نزل النهاردة",
+"category": "Income",
+"confidence": 0.9731,
+"message": null
+}
+]
+},
+{
+"text": "freelance client transferred 3000",
+"expenses": [
+{
+"text": "freelance client transferred 3000",
+"corrected": "freelance client transferred 3000",
+"category": "Income",
+"confidence": 0.9268,
+"message": null
+}
+]
+},
+{
+"text": "قبضت حافز اخر السنة",
+"expenses": [
+{
+"text": "قبضت حافز اخر السنة",
+"corrected": "قبضت حافز اخر السنة",
+"category": "Income",
+"confidence": 0.9671,
+"message": null
+}
+]
+},
+{
+"text": "sold my old laptop on dubizzle",
+"expenses": [
+{
+"text": "sold my old laptop on dubizzle",
+"corrected": "sold my old laptop on dubizzle",
+"category": "Income",
+"confidence": 0.9845,
+"message": null
+}
+]
+},
+{
+"text": "جالي ايجار الشقة من المستأجر",
+"expenses": [
+{
+"text": "جالي ايجار الشقة من المستأجر",
+"corrected": "جالي ايجار الشقة من المستأجر",
+"category": "Income",
+"confidence": 0.9938,
+"message": null
+}
+]
+},
+{
+"text": "received a refund from noon",
+"expenses": [
+{
+"text": "received a refund from noon",
+"corrected": "received a refund from noon",
+"category": "Income",
+"confidence": 0.9962,
+"message": null
+}
+]
+},
+{
+"text": "بونص من المدير",
+"expenses": [
+{
+"text": "بونص من المدير",
+"corrected": "بونص من المدير",
+"category": "Income",
+"confidence": 0.9614,
+"message": null
+}
+]
+},
+{
+"text": "dividends from my shares arrived",
+"expenses": [
+{
+"text": "dividends from my shares arrived",
+"corrected": "dividends from my shares arrived",
+"category": "Income",
+"confidence": 0.8821,
+"message": null
+}
+]
+},
+{
+"text": "كسبت من شغل اضافي",
+"expenses": [
+{
+"text": "كسبت من شغل اضافي",
+"corrected": "كسبت من شغل اضافي",
+"category": "Income",
+"confidence": 0.9845,
+"message": null
+}
+]
+},
+{
+"text": "my dad sent me my monthly allowance",
+"expenses": [
+{
+"text": "my dad sent me my monthly allowance",
+"corrected": "my dad sent me my monthly allowance",
+"category": "Income",
+"confidence": 0.9808,
+"message": null
+}
+]
+},
+{
+"text": "عيدية من خالو 500",
+"expenses": [
+{
+"text": "عيدية من خالو 500",
+"corrected": "عيدية من خالو 500",
+"category": "Income",
+"confidence": 0.8453,
+"message": null
+}
+]
+},
+{
+"text": "won 1000 in a competition",
+"expenses": [
+{
+"text": "won 1000 in a competition",
+"corrected": "won 1000 in a competition",
+"category": "Income",
+"confidence": 0.7249,
+"message": null
+}
+]
+},
+{
+"text": "بعت العربية القديمة",
+"expenses": [
+{
+"text": "بعت العربية القديمة",
+"corrected": "بعت العربية القديمة",
+"category": "Income",
+"confidence": 0.783,
+"message": null
+}
+]
+},
+{
+"text": "upwork payment came in",
+"expenses": [
+{
+"text": "upwork payment came in",
+"corrected": "upwork payment came in",
+"category": "Income",
+"confidence": 0.917,
+"message": null
+}
+]
+},
+{
+"text": "استرجعت فلوس الطلب",
+"expenses": [
+{
+"text": "استرجعت فلوس الطلب",
+"corrected": "استرجعت فلوس الطلب",
+"category": "Financial Services",
+"confidence": 0.7877,
+"message": null
+}
+]
+},
+{
+"text": "tutoring students earned me 600",
+"expenses": [
+{
+"text": "tutoring students earned me 600",
+"corrected": "tutoring students earned me 600",
+"category": "Income",
+"confidence": 0.995,
+"message": null
+}
+]
+},
+{
+"text": "معاش بابا نزل",
+"expenses": [
+{
+"text": "معاش بابا نزل",
+"corrected": "معاش بابا نزل",
+"category": "Income",
+"confidence": 0.9821,
+"message": null
+}
+]
+},
+{
+"text": "commission from a sale i closed",
+"expenses": [
+{
+"text": "commission from a sale i closed",
+"corrected": "commission from a sale i closed",
+"category": "Income",
+"confidence": 0.9924,
+"message": null
+}
+]
+},
+{
+"text": "مكافأة المشروع وصلت",
+"expenses": [
+{
+"text": "مكافأة المشروع وصلت",
+"corrected": "مكافأة المشروع وصلت",
+"category": "Income",
+"confidence": 0.9961,
+"message": null
+}
+]
+},
+{
+"text": "i bought today some fruits and vegatiables",
+"expenses": [
+{
+"text": "i bought today some fruits and vegatiables",
+"corrected": "i bought today some fruits and vegetables",
+"category": "Food & Dining",
+"confidence": 0.9322,
+"message": null
+}
+]
+},
+{
+"text": "medcine from the pharmcy",
+"expenses": [
+{
+"text": "medcine from the pharmcy",
+"corrected": "medicine from the pharmacy",
+"category": "Healthcare & Medical",
+"confidence": 0.9997,
+"message": null
+}
+]
+},
+{
+"text": "elctricity bil",
+"expenses": [
+{
+"text": "elctricity bil",
+"corrected": "electricity bill",
+"category": "Utilities & Services",
+"confidence": 0.9996,
+"message": null
+}
+]
+},
+{
+"text": "Breadfast order",
+"expenses": [
+{
+"text": "Breadfast order",
+"corrected": "Breadfast order",
+"category": "Food & Dining",
+"confidence": 0.86,
+"message": null
+}
+]
+},
+{
+"text": "lunch at KFC, uber home",
+"expenses": [
+{
+"text": "lunch at KFC",
+"corrected": "lunch at KFC",
+"category": "Food & Dining",
+"confidence": 0.9985,
+"message": null
+},
+{
+"text": "uber home",
+"corrected": "uber home",
+"category": "Transportation",
+"confidence": 0.9903,
+"message": null
+}
+]
+},
+{
+"text": "bought coffee and took a taxi, then paid electrcity bill",
+"expenses": [
+{
+"text": "bought coffee",
+"corrected": "bought coffee",
+"category": "Food & Dining",
+"confidence": 0.9314,
+"message": null
+},
+{
+"text": "took a taxi",
+"corrected": "took a taxi",
+"category": "Transportation",
+"confidence": 0.9967,
+"message": null
+},
+{
+"text": "paid electrcity bill",
+"corrected": "paid electricity bill",
+"category": "Utilities & Services",
+"confidence": 0.9993,
+"message": null
+}
+]
+},
+{
+"text": "paid 1,000 for rent",
+"expenses": [
+{
+"text": "paid 1,000 for rent",
+"corrected": "paid 1,000 for rent",
+"category": "Utilities & Services",
+"confidence": 0.6475,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت خضار ودفعت فاتورة الكهرباء",
+"expenses": [
+{
+"text": "اشتريت خضار",
+"corrected": "اشتريت خضار",
+"category": "Food & Dining",
+"confidence": 0.9559,
+"message": null
+},
+{
+"text": "دفعت فاتورة الكهرباء",
+"corrected": "دفعت فاتورة الكهرباء",
+"category": "Utilities & Services",
+"confidence": 0.9999,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت وجبة من ماك ودفعت فاتورة النت",
+"expenses": [
+{
+"text": "اشتريت وجبة من ماك",
+"corrected": "اشتريت وجبة من ماك",
+"category": "Food & Dining",
+"confidence": 0.9499,
+"message": null
+},
+{
+"text": "دفعت فاتورة النت",
+"corrected": "دفعت فاتورة النت",
+"category": "Utilities & Services",
+"confidence": 0.9998,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت حاجة ودفعت فاتورة الكهرباء وركبت اوبر",
+"expenses": [
+{
+"text": "اشتريت حاجة ودفعت فاتورة الكهرباء",
+"corrected": "اشتريت حاجة ودفعت فاتورة الكهرباء",
+"category": "Utilities & Services",
+"confidence": 0.9999,
+"message": null
+},
+{
+"text": "ركبت اوبر",
+"corrected": "ركبت اوبر",
+"category": "Transportation",
+"confidence": 0.9998,
+"message": null
+}
+]
+},
+{
+"text": "دفعت KFC وبعدين ركبت Uber",
+"expenses": [
+{
+"text": "دفعت KFC",
+"corrected": "دفعت KFC",
+"category": "Food & Dining",
+"confidence": 0.9805,
+"message": null
+},
+{
+"text": "ركبت Uber",
+"corrected": "ركبت Uber",
+"category": "Transportation",
+"confidence": 0.9996,
+"message": null
+}
+]
+},
+{
+"text": "دفعت وقود للعربية",
+"expenses": [
+{
+"text": "دفعت وقود للعربية",
+"corrected": "دفعت وقود للعربية",
+"category": "Transportation",
+"confidence": 0.9969,
+"message": null
+}
+]
+},
+{
+"text": "اشتريت فاكهة وخضار",
+"expenses": [
+{
+"text": "اشتريت فاكهة وخضار",
+"corrected": "اشتريت فاكهة وخضار",
+"category": "Food & Dining",
+"confidence": 0.9702,
+"message": null
+}
+]
+},
+{
+"text": "dinner with mom and dad",
+"expenses": [
+{
+"text": "dinner with mom and dad",
+"corrected": "dinner with mom and dad",
+"category": "Shopping & Retail",
+"confidence": 0.3924,
+"message": null
+}
+]
+},
+{
+"text": "paid 200",
+"expenses": [
+{
+"text": "paid 200",
+"corrected": "paid 200",
+"category": null,
+"confidence": 0.2948,
+"message": "We could not tell what this expense was for. Please add more details, such as the item, shop or service. Example: \"Paid 200 for the electricity bill\"."
+}
+]
+},
+{
+"text": "hello",
+"expenses": [
+{
+"text": "hello",
+"corrected": "hello",
+"category": null,
+"confidence": 0.2378,
+"message": "We could not tell what this expense was for. Please add more details, such as the item, shop or service. Example: \"Paid 200 for the electricity bill\"."
+}
+]
+},
+{
+"text": "123",
+"expenses": [
+{
+"text": "123",
+"corrected": "123",
+"category": null,
+"confidence": 0.4453,
+"message": "We could not tell what this expense was for. Please add more details, such as the item, shop or service. Example: \"Paid 200 for the electricity bill\"."
+}
+]
+},
+{
+"text": "???",
+"expenses": [
+{
+"text": "!",
+"corrected": "!",
+"category": null,
+"confidence": 0.255,
+"message": "We could not tell what this expense was for. Please add more details, such as the item, shop or service. Example: \"Paid 200 for the electricity bill\"."
+}
+]
+},
+{
+"text": "asdfgh",
+"expenses": [
+{
+"text": "asdfgh",
+"corrected": "asdfgh",
+"category": null,
+"confidence": 0.353,
+"message": "We could not tell what this expense was for. Please add more details, such as the item, shop or service. Example: \"Paid 200 for the electricity bill\"."
+}
+]
+},
+{
+"text": "I bought something",
+"expenses": [
+{
+"text": "I bought something",
+"corrected": "I bought something",
+"category": null,
+"confidence": 0.6154,
+"message": "We could not tell what this expense was for. Please add more details, such as the item, shop or service. Example: \"Paid 200 for the electricity bill\"."
+}
+]
+},
+{
+"text": "دفعت 200",
+"expenses": [
+{
+"text": "دفعت 200",
+"corrected": "دفعت 200",
+"category": null,
+"confidence": 0.479,
+"message": "لم نتمكن من تحديد نوع هذا المصروف. من فضلك أضف تفاصيل أكثر، مثل اسم السلعة أو المتجر أو الخدمة. مثال: «دفعت 200 جنيه لفاتورة الكهرباء»."
+}
+]
+},
+{
+"text": "اشتريت حاجة",
+"expenses": [
+{
+"text": "اشتريت حاجة",
+"corrected": "اشتريت حاجة",
+"category": null,
+"confidence": 0.8683,
+"message": "لم نتمكن من تحديد نوع هذا المصروف. من فضلك أضف تفاصيل أكثر، مثل اسم السلعة أو المتجر أو الخدمة. مثال: «دفعت 200 جنيه لفاتورة الكهرباء»."
+}
+]
+},
+{
+"text": "coffee!!! and   tea",
+"expenses": [
+{
+"text": "coffee! and tea",
+"corrected": "coffee! and tea",
+"category": "Food & Dining",
+"confidence": 0.9415,
+"message": null
+}
+]
+}
+]

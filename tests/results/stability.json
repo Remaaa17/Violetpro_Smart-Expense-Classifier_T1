@@ -1,0 +1,35 @@
+{
+  "blind_199": {
+    "mean": 94.4,
+    "std": 0.2,
+    "lowest": 94.0
+  },
+  "handwritten_all": {
+    "mean": 97.4,
+    "std": 0.0,
+    "lowest": 97.4
+  },
+  "everyday_100": {
+    "mean": 98.0,
+    "std": 0.0,
+    "lowest": 98.0
+  },
+  "one_typo_per_sentence": {
+    "mean": 89.9,
+    "std": 1.5,
+    "lowest": 87.9
+  },
+  "never_seen_source": {
+    "diverse_expenses.csv": 50.8,
+    "realistic_conversational_dataset.csv": 92.8,
+    "arabic_only_transactions.csv": 79.3,
+    "universal_dataset_v3.csv": 56.5
+  },
+  "hidden_things": 75.1,
+  "confidence": {
+    "sure_above": 0.7,
+    "answers_kept": "161/199",
+    "accuracy_when_sure": 98.8,
+    "mistakes_sent_to_fallback": "8/10"
+  }
+}

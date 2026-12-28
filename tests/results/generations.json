@@ -1,0 +1,44 @@
+[
+  {
+    "name": "English, 12-model winner",
+    "generated": 98.4,
+    "blind": 27.6,
+    "handwritten": 34.5,
+    "everyday": 29.0
+  },
+  {
+    "name": "Code-switched, Naive Bayes",
+    "generated": 83.2,
+    "blind": 20.1,
+    "handwritten": 37.5,
+    "everyday": 30.0
+  },
+  {
+    "name": "First universal model",
+    "generated": 99.9,
+    "blind": 30.7,
+    "handwritten": 48.7,
+    "everyday": 49.0
+  },
+  {
+    "name": "Conversational model",
+    "generated": 100.0,
+    "blind": 39.7,
+    "handwritten": 69.8,
+    "everyday": 50.0
+  },
+  {
+    "name": "Model of 15 December",
+    "generated": 99.8,
+    "blind": 64.8,
+    "handwritten": 88.8,
+    "everyday": 80.0
+  },
+  {
+    "name": "Final model",
+    "generated": 99.7,
+    "blind": 95.0,
+    "handwritten": 97.4,
+    "everyday": 98.0
+  }
+]

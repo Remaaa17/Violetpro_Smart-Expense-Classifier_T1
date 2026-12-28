@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Integration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a3460;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .test-section.pass {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        .test-section.fail {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+        .test-section.pending {
+            border-color: #f59e0b;
+            background: #fef3c7;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+        .result.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .result.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .status {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .status.pass { color: #10b981; }
+        .status.fail { color: #ef4444; }
+        .status.pending { color: #f59e0b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Dashboard Integration Test</h1>
+        <p>Verify all components are working before demo</p>
+
+        <!-- Test 1: Backend API -->
+        <div class="test-section pending" id="test-backend">
+            <h3>1. Backend API Connection</h3>
+            <p>Testing: <code>GET http://localhost:8000/api/v1/health</code></p>
+            <button class="btn-primary" onclick="testBackend()">Run Test</button>
+            <div class="result" id="result-backend" style="display:none;"></div>
+        </div>
+
+        <!-- Test 2: Classification -->
+        <div class="test-section pending" id="test-classify">
+            <h3>2. Classification Endpoint</h3>
+            <p>Testing: <code>POST http://localhost:8000/api/v1/predict</code></p>
+            <button class="btn-primary" onclick="testClassify()">Run Test</button>
+            <div class="result" id="result-classify" style="display:none;"></div>
+        </div>
+
+        <!-- Test 3: Voice Recognition -->
+        <div class="test-section pending" id="test-voice">
+            <h3>3. Voice Recognition (Browser)</h3>
+            <p>Testing: Web Speech API availability</p>
+            <button class="btn-primary" onclick="testVoice()">Run Test</button>
+            <div class="result" id="result-voice" style="display:none;"></div>
+        </div>
+
+        <!-- Test 4: Dashboard Proxy -->
+        <div class="test-section pending" id="test-proxy">
+            <h3>4. Dashboard Proxy (via /api)</h3>
+            <p>Testing: Vite proxy forwarding to backend</p>
+            <button class="btn-primary" onclick="testProxy()">Run Test</button>
+            <div class="result" id="result-proxy" style="display:none;"></div>
+        </div>
+
+        <!-- Summary -->
+        <div style="margin-top: 30px; padding: 20px; background: #edf2f7; border-radius: 8px;">
+            <h3>Test Summary</h3>
+            <p><span class="status" id="summary-status">PENDING</span></p>
+            <p id="summary-text">Click "Run All Tests" to begin</p>
+            <button class="btn-primary" onclick="runAllTests()">▶ Run All Tests</button>
+        </div>
+    </div>
+
+    <script>
+        let testResults = {
+            backend: null,
+            classify: null,
+            voice: null,
+            proxy: null
+        };
+
+        async function testBackend() {
+            const section = document.getElementById('test-backend');
+            const result = document.getElementById('result-backend');
+            result.style.display = 'block';
+            result.className = 'result';
+            result.textContent = 'Testing...';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/health');
+                const data = await response.json();
+
+                if (data.status === 'healthy') {
+                    section.className = 'test-section pass';
+                    result.className = 'result success';
+                    result.textContent = `✓ PASS\n\nStatus: ${data.status}\nModels Loaded: ${data.models_loaded}\nUptime: ${data.uptime_seconds}s\nTotal Requests: ${data.total_requests}`;
+                    testResults.backend = true;
+                } else {
+                    throw new Error('Status not healthy');
+                }
+            } catch (error) {
+                section.className = 'test-section fail';
+                result.className = 'result error';
+                result.textContent = `✗ FAIL\n\nError: ${error.message}\n\nMake sure backend is running:\npython -m uvicorn api.main:app --reload --port 8000`;
+                testResults.backend = false;
+            }
+
+            updateSummary();
+        }
+
+        async function testClassify() {
+            const section = document.getElementById('test-classify');
+            const result = document.getElementById('result-classify');
+            result.style.display = 'block';
+            result.className = 'result';
+            result.textContent = 'Testing...';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: 'دفعت 100 جنيه في Starbucks',
+                        enable_spelling_correction: true
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.data) {
+                    section.className = 'test-section pass';
+                    result.className = 'result success';
+                    result.textContent = `✓ PASS\n\nCategory: ${data.data.category}\nConfidence: ${(data.data.confidence * 100).toFixed(1)}%\nLanguage: ${data.data.language || 'N/A'}\nResponse Time: ${data.data.processing_time_ms.toFixed(2)}ms`;
+                    testResults.classify = true;
+                } else {
+                    throw new Error('Invalid response format');
+                }
+            } catch (error) {
+                section.className = 'test-section fail';
+                result.className = 'result error';
+                result.textContent = `✗ FAIL\n\nError: ${error.message}\n\nCheck:\n1. Backend is running\n2. Models are loaded in models/universal_final/\n3. Pipeline is initialized`;
+                testResults.classify = false;
+            }
+
+            updateSummary();
+        }
+
+        function testVoice() {
+            const section = document.getElementById('test-voice');
+            const result = document.getElementById('result-voice');
+            result.style.display = 'block';
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (SpeechRecognition) {
+                section.className = 'test-section pass';
+                result.className = 'result success';
+                result.textContent = `✓ PASS\n\nWeb Speech API is supported!\nBrowser: ${navigator.userAgent.includes('Chrome') ? 'Chrome' : navigator.userAgent.includes('Edge') ? 'Edge' : navigator.userAgent.includes('Safari') ? 'Safari' : 'Other'}\n\nVoice input will work in the dashboard.`;
+                testResults.voice = true;
+            } else {
+                section.className = 'test-section fail';
+                result.className = 'result error';
+                result.textContent = `✗ FAIL\n\nWeb Speech API not supported in this browser.\n\nSupported browsers:\n✓ Chrome\n✓ Edge\n✓ Safari (partial)\n✗ Firefox (requires flag)\n\nPlease use Chrome or Edge for voice input.`;
+                testResults.voice = false;
+            }
+
+            updateSummary();
+        }
+
+        async function testProxy() {
+            const section = document.getElementById('test-proxy');
+            const result = document.getElementById('result-proxy');
+            result.style.display = 'block';
+            result.className = 'result';
+            result.textContent = 'Testing...';
+
+            try {
+                // Try to access via proxy (dashboard should be running)
+                const response = await fetch('/api/v1/health');
+                const data = await response.json();
+
+                if (data.status === 'healthy') {
+                    section.className = 'test-section pass';
+                    result.className = 'result success';
+                    result.textContent = `✓ PASS\n\nProxy is working correctly!\nRequests from dashboard will reach backend at /api/*\n\nDashboard Status: Running\nProxy: http://localhost:3002/api → http://localhost:8000/api`;
+                    testResults.proxy = true;
+                } else {
+                    throw new Error('Proxy returned unexpected data');
+                }
+            } catch (error) {
+                section.className = 'test-section fail';
+                result.className = 'result error';
+                result.textContent = `✗ FAIL\n\nError: ${error.message}\n\nThis test requires dashboard to be running:\ncd dashboard\nnpm run dev\n\nNote: This test only works when opened from http://localhost:3002/test-integration.html`;
+                testResults.proxy = false;
+            }
+
+            updateSummary();
+        }
+
+        async function runAllTests() {
+            await testBackend();
+            await new Promise(r => setTimeout(r, 500));
+            await testClassify();
+            await new Promise(r => setTimeout(r, 500));
+            testVoice();
+            await new Promise(r => setTimeout(r, 500));
+            await testProxy();
+        }
+
+        function updateSummary() {
+            const status = document.getElementById('summary-status');
+            const text = document.getElementById('summary-text');
+
+            const results = Object.values(testResults);
+            const completed = results.filter(r => r !== null).length;
+            const passed = results.filter(r => r === true).length;
+            const failed = results.filter(r => r === false).length;
+
+            if (completed === 0) {
+                status.textContent = 'PENDING';
+                status.className = 'status pending';
+                text.textContent = 'No tests run yet';
+            } else if (completed < 4) {
+                status.textContent = 'IN PROGRESS';
+                status.className = 'status pending';
+                text.textContent = `${completed}/4 tests completed`;
+            } else if (failed === 0) {
+                status.textContent = '✓ ALL TESTS PASSED';
+                status.className = 'status pass';
+                text.textContent = `${passed}/4 tests passed. Dashboard is ready for demo! 🎉`;
+            } else {
+                status.textContent = '✗ SOME TESTS FAILED';
+                status.className = 'status fail';
+                text.textContent = `${passed}/4 passed, ${failed}/4 failed. Fix failures before demo.`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Everything: API, training, notebooks, demo and tests (Python 3.12 or newer)
+-r api/requirements.txt
+pandas>=2.1
+matplotlib>=3.7
+seaborn>=0.12
+lightgbm>=4.0
+imbalanced-learn>=0.12
+streamlit>=1.28
+jupyter>=1.0
+pytest>=8.0
+httpx>=0.27
+huggingface_hub>=0.25

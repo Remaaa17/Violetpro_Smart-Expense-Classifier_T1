@@ -1,0 +1,8 @@
+{
+  "lr_test_acc": 100.0,
+  "lr_macro_f1": 100.0,
+  "lr_realworld": 89.41,
+  "lgbm_test_acc": 99.91,
+  "lgbm_macro_f1": 99.89,
+  "lgbm_realworld": 74.12
+}

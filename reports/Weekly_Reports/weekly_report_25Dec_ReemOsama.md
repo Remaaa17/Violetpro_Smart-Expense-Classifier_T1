@@ -41,7 +41,7 @@ The 6 tasks planned in the December 18 report: LLM usage on the server, research
 
 ### Task 4 — Review My Implementation
 - Goal: check which parts of the project need improvement or updates
-- Status: Review done (Dec 20), fixes not started
+- Status: Review done (Dec 20); problems 1, 2 (daily budget) and 3 fixed the same day, 54 tests pass
 - Checked: the API, the pipeline, the LLM code, the tests, Docker, the Hugging Face Space, the dashboard and the phone app
 - Tests: all 53 pass (`python -m pytest tests/test_project.py`, 87 s)
 
@@ -58,6 +58,12 @@ The 6 tasks planned in the December 18 report: LLM usage on the server, research
 | 1 | The newest code is not in git: `src/llm.py`, `classifiers.py`, `text.py`, `spelling.py`, `usage.py` and `tests/test_project.py` are new files that were never committed (364 changed files in total) | GitHub still has the old version. A lost laptop would lose a week of work | Check the changes and commit them |
 | 2 | Nothing protects the Groq quota on the public Space: the API is open, and the dashboard, the phone app and the Gradio page always ask for the LLM | Anyone can use the 100 calls a day (see Task 1), and then nobody gets LLM help | A daily LLM budget on the server (stop calling Groq a little before the limit), and a limit per user |
 | 3 | `/predict/batch` with `use_llm` has no limit: 100 expenses can make up to 200 Groq calls, one after another | One request can use 2 days of quota and take minutes | The same limit as `/predict/multi` (LLM for 10 expenses at most) |
+
+**Fixed on Dec 20**
+- Problem 1: all the work is committed (`28303fb`, 432 files) on the branch `feat/phone-app-dashboard-parity`. Still to do: push it to GitHub
+- Problem 2: a daily budget per Groq model, `GROQ_DAILY_LIMIT` (default 90 of the 100 calls Groq allows). Past it the server does not call Groq and answers with our own models, as when Groq is down. `/api/v1/usage` shows the limit and the calls it stopped (`over_budget`). Still to do: a limit per user, so one person cannot use the whole budget
+- Problem 3: `/predict/batch` uses the LLM only for 10 transactions or fewer, the same rule as `/predict/multi`
+- 2 new tests check both fixes
 
 **Needs fixing — medium**
 

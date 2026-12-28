@@ -20,7 +20,7 @@ from api.models import (
     BatchRequest, BatchResponse, Health, MultiResponse, PredictRequest, PredictResponse,
 )
 from src import usage
-from src.pipeline import MODEL_DIR, ExpenseClassifierPipeline
+from src.pipeline import MAX_LLM_EXPENSES, MODEL_DIR, ExpenseClassifierPipeline
 
 
 @asynccontextmanager
@@ -87,8 +87,9 @@ def predict_multi(body: PredictRequest, model=Depends(pipeline)):
 
 @predict_routes.post("/batch", response_model=BatchResponse)
 def predict_batch(body: BatchRequest, model=Depends(pipeline)):
-    """Classify up to 100 separate expenses."""
-    results = [{"id": item.id, **model.predict(item.text, body.use_llm)} for item in body.transactions]
+    """Classify up to 100 separate expenses. With more than 10, the LLMs are not used."""
+    ask = body.use_llm and len(body.transactions) <= MAX_LLM_EXPENSES
+    results = [{"id": item.id, **model.predict(item.text, ask)} for item in body.transactions]
     return {"count": len(results), "results": results}
 
 
@@ -104,8 +105,11 @@ def health(request: Request, model=Depends(pipeline)):
 
 @app.get("/api/v1/usage", tags=["Information"])
 def llm_usage():
-    """Groq calls per day (UTC) and model since the server started, with the limits left after the last call."""
-    return {"days": usage.report()}
+    """Groq calls per day (UTC) and model since the server started, with the limits left after the last call.
+
+    over_budget counts the calls our daily limit stopped (GROQ_DAILY_LIMIT, 0 means no limit).
+    """
+    return {"daily_limit_per_model": usage.DAILY_LIMIT, "days": usage.report()}
 
 
 @app.get("/api/v1/categories", tags=["Information"])

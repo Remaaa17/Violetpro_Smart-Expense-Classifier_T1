@@ -272,7 +272,18 @@ def test_api(monkeypatch):
         assert api.post("/api/v1/predict", json={"text": CLEAR}, headers={"X-API-Key": "secret"}).status_code == 200
 
 
-def test_groq_calls_are_counted():
+def test_a_big_batch_does_not_use_the_llm(monkeypatch):
+    monkeypatch.setattr(config, "GROQ_API_KEY", None)
+    with TestClient(app) as api:
+        calls = fake_llm(app.state.pipeline, {"category": RIGHT, "corrected_text": UNCLEAR})
+        batch = lambda n: {"use_llm": True, "transactions": [{"text": UNCLEAR}] * n}
+        assert api.post("/api/v1/predict/batch", json=batch(11)).status_code == 200
+        assert calls == []
+        api.post("/api/v1/predict/batch", json=batch(2))
+        assert len(calls) == 2
+
+
+def test_groq_calls_are_counted(monkeypatch):
     from src import usage
 
     class Raw:
@@ -301,3 +312,14 @@ def test_groq_calls_are_counted():
     (today,) = usage.report().values()
     assert today["m"] == {"calls": 2, "answered": 1, "rate_limited": 1, "failed": 0, "tokens": 120,
                           "requests_left_today": 0, "tokens_left_this_minute": 7500}
+
+    # The daily budget: past it, Groq is not called at all
+    monkeypatch.setattr(usage, "DAILY_LIMIT", 3)
+    usage.create(Client(), model="m")
+    with pytest.raises(usage.BudgetReached):
+        usage.create(Client(RuntimeError("Groq must not be called")), model="m")
+    (today,) = usage.report().values()
+    assert today["m"]["calls"] == 3 and today["m"]["over_budget"] == 1
+    usage.create(Client(), model="other")  # each model has its own budget
+    monkeypatch.setattr(usage, "DAILY_LIMIT", 0)  # 0 means no limit
+    usage.create(Client(), model="m")

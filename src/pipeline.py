@@ -30,6 +30,9 @@ MODEL_DIR = MODELS_DIR / "universal_final"
 # and 8 of its 10 mistakes are below it (see tests/evaluate_stability.py).
 SURE = 0.70
 
+# One request asks the LLMs for 10 expenses at most, so it cannot use up the daily Groq quota.
+MAX_LLM_EXPENSES = 10
+
 ASK_FOR_DETAILS = {
     "english": "We could not tell what this expense was for. Please add more details, "
                "such as the item, shop or service. Example: \"Paid 200 for the electricity bill\".",
@@ -132,7 +135,7 @@ class ExpenseClassifierPipeline:
         """
         text = clean(text)
         parts = split_expenses(text)
-        ask = use_llm and len(parts) <= 10  # protects the Groq quota
+        ask = use_llm and len(parts) <= MAX_LLM_EXPENSES
         if len(parts) > 1:
             # Together, so several LLM answers take as long as one
             with ThreadPoolExecutor(max_workers=5) as pool:

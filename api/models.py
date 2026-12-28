@@ -22,7 +22,7 @@ class BatchItem(BaseModel):
 
 class BatchRequest(BaseModel):
     transactions: List[BatchItem] = Field(min_length=1, max_length=100)
-    use_llm: bool = False
+    use_llm: bool = Field(False, description="Ask the LLM when our model is not sure. Only for 10 transactions or fewer")
 
 
 class CategoryScore(BaseModel):

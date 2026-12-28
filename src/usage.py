@@ -1,14 +1,24 @@
-"""Counts the calls to the Groq LLMs, per day and per model.
+"""Counts the calls to the Groq LLMs, per day and per model, and stops them at a daily budget.
 
 The counts live in memory, so they restart with the server. Each call is also printed as one
 "LLM_CALL" line, so the server logs keep the history.
+
+GROQ_DAILY_LIMIT (default 90, 0 = no limit) is the most calls per model per day (UTC). Groq's free
+plan allows 100; the rest is left for tests. Past the budget, create() raises BudgetReached and the
+pipeline answers without the LLM, as when Groq is down.
 """
 
 import json
+import os
 import threading
 from datetime import datetime, timezone
 
 DAYS_KEPT = 7
+DAILY_LIMIT = int(os.getenv("GROQ_DAILY_LIMIT", "90"))
+
+
+class BudgetReached(Exception):
+    """The model used its calls for today."""
 
 _lock = threading.Lock()
 _days: dict = {}  # "2026-12-20" -> model -> counts
@@ -49,9 +59,24 @@ def report() -> dict:
         return json.loads(json.dumps(_days))  # a copy
 
 
+def _within_budget(model: str) -> bool:
+    """True if the model may be called again today. Otherwise counts the skipped call."""
+    if DAILY_LIMIT <= 0:
+        return True
+    with _lock:
+        day = _days.setdefault(datetime.now(timezone.utc).date().isoformat(), {})
+        counts = day.get(model, {})
+        if counts.get("calls", 0) < DAILY_LIMIT:
+            return True
+        counts["over_budget"] = counts.get("over_budget", 0) + 1
+        return False
+
+
 def create(client, **request):
-    """client.chat.completions.create, counted."""
+    """client.chat.completions.create, counted, and refused past the daily budget."""
     model = request["model"]
+    if not _within_budget(model):
+        raise BudgetReached(f"{model} reached its {DAILY_LIMIT} calls for today")
     try:
         raw = client.chat.completions.with_raw_response.create(**request)
     except Exception as error:

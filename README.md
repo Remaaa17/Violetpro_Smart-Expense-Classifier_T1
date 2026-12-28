@@ -58,6 +58,16 @@ Voice input needs Chrome or Edge.
 
 The final internship presentation (28 December 2026): open `reports/My_AI_internship_at_VioletPro_Final_Presentation.html` in a browser. Use the arrow keys to move between slides.
 
+## Reports
+
+| Folder | What is in it |
+|---|---|
+| `reports/Weekly_Reports/` | Weekly intern reports, 13 November to 25 December |
+| `reports/Follow_up_Meetings/` | Slides for the weekly follow-up meetings |
+| `reports/Presentations/` | Earlier versions of the project presentation |
+| `reports/DIOS_Research/` | Research on Makkook's DIOS and the mini-DIOS prototype |
+| `docs/demo/` | A screen recording of the phone app |
+
 ## Deployment screenshots
 
 **Docker** (`docker compose up --build`): the dashboard and the API in one container, version 2.5.0.

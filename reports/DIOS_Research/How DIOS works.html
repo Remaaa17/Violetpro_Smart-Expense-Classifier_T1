@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How DIOS works</title>
+<meta name="claude:search" content="An interactive, step-by-step explainer of how a decision intelligence system like Makkook's DIOS plans a dairy factory's week, from reading company data to an approved plan, including the equations used and a live solver search. Each step has a live visual to play with (forecast slider, batch-size cost slider, manual vs optimized schedule, a break-the-line button), a plain explanation and presenter notes. Navy and gold presentation-style walkthrough, like a guided demo or slide stepper.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7fafc,#0a1222);--card:light-dark(#fff,#101a30);--ink:light-dark(#1a1f36,#e8ecf6);--mu:light-dark(#4a5568,#9fabc6);--line:light-dark(#cbd5e0,#2c3f66);--soft:light-dark(#f0f4fa,#16233f);--navy:#1a3460;--gold:#e8b923;--deep:#0f2142;--red:#e03b2f;--c1:#1a3460;--c2:#2f6fb5;--c3:#c99a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--c1:#5b82c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#5b82c9}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(135deg,#0f2142,#1a3460 70%,#2c4d8a);color:#fff;padding:18px max(4vw,16px) 14px}
+header h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:12px max(4vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
+.steps button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 12px 6px 6px;min-height:40px;font-size:13px}
+.steps button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:12px}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.steps button.on i{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.steps button.done i{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 90px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:22px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.txt h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.txt .kick{color:var(--mu);font-size:13px;font-weight:600;margin:0}
+.txt p{margin:8px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.math{background:var(--deep);color:#e6ecf9}.math b{color:#fae162}.math>b{display:block;font-size:12px;margin-bottom:4px}.math p{margin:6px 0 0;font-size:13.5px}.math .eq{font:17px/1.6 'Cambria Math','STIX Two Math','Times New Roman',serif;background:#ffffff14;border-radius:6px;padding:8px 10px;overflow-x:auto}
+.say{background:var(--soft);border-left:4px solid var(--gold)}.say b{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:420px}
+.stage h3{margin:0 0 10px;font-size:15px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 16px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav span{font-size:13px;color:var(--mu);min-width:70px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:3px 10px;font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--soft);border-radius:8px;padding:8px 12px}.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:12px;color:var(--mu)}
+.kpi.good b{color:#16834a}.kpi.bad b{color:var(--red)}
+label.sl{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input[type=range]{width:100%;accent-color:#1a3460;height:28px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fade{animation:fd .35s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+
+<header>
+  <h1>How DIOS works, step by step</h1>
+  <p>Follow one dairy's week from raw data to an approved plan. Use Next, the arrow keys, or click a step.</p>
+</header>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+<main>
+  <section class="txt" id="txt" aria-live="polite"></section>
+  <section class="stage" id="stage"></section>
+</main>
+<div class="nav">
+  <button class="btn" id="back">← Back</button>
+  <span id="pos"></span>
+  <button class="btn pri" id="next">Next →</button>
+</div>
+<p style="text-align:center;font-size:12px;color:var(--mu);margin:-70px 0 80px">Made-up example data. Plans come from running the mini-DIOS prototype (OR-Tools CP-SAT and HiGHS).</p>
+
+<script>
+// mini-DIOS planning core for the browser: same model as the Python prototype
+// (each order once, allowed lines, no overlap, changeovers, line downtime),
+// solved with a fast local search instead of CP-SAT.
+const SCHED = (() => {
+  const LINES = {
+    L1: { rate: 12, fams: ['white_1L', 'white_500g'] },
+    L2: { rate: 9, fams: ['white_1L', 'white_500g'] },
+    L3: { rate: 6, fams: ['tub', 'white_500g'] },
+  };
+  const LIDS = Object.keys(LINES);
+  const co = (a, b) => (!a ? 0 : a === b ? 10 : (a === 'tub' || b === 'tub') ? 90 : 45);
+  const dur = (o, l) => Math.ceil(o.qty / LINES[l].rate);
+
+  // Push a start time past any downtime window it would overlap.
+  function fit(start, d, downs) {
+    let s = start, moved = true;
+    while (moved) {
+      moved = false;
+      for (const [a, b] of downs) if (s < b && s + d > a) { s = b; moved = true; }
+    }
+    return s;
+  }
+
+  // ctx: { now, orders:{id->order}, fam:{sku->family}, lineState:{L:{free, lastFam}}, downs:{L:[[a,b]]} }
+  // seq: {L:[orderIds]} for orders not yet started
+  function evaluate(seq, ctx, wLate, wCo) {
+    let late = 0, ch = 0;
+    const rows = [];
+    for (const l of LIDS) {
+      let t = Math.max(ctx.now, ctx.lineState[l].free), last = ctx.lineState[l].lastFam;
+      for (const id of seq[l]) {
+        const o = ctx.orders[id], f = ctx.fam[o.sku], c = co(last, f), d = dur(o, l);
+        const s = fit(t + c, d, ctx.downs[l] || []);
+        const e = s + d;
+        ch += c;
+        late += Math.max(0, e - o.due);
+        rows.push({ id, sku: o.sku, line: l, start: s, end: e, co: c });
+        t = e; last = f;
+      }
+    }
+    return { cost: wLate * late + wCo * ch, late, ch, rows };
+  }
+
+  const allowed = (o, l, fam) => LINES[l].fams.includes(fam[o.sku]);
+
+  // Manual rule: earliest due date first, each order to the line that finishes it soonest.
+  function manual(ids, ctx) {
+    const seq = Object.fromEntries(LIDS.map(l => [l, []]));
+    const st = Object.fromEntries(LIDS.map(l => [l, { t: Math.max(ctx.now, ctx.lineState[l].free), last: ctx.lineState[l].lastFam }]));
+    const sorted = [...ids].sort((a, b) => ctx.orders[a].due - ctx.orders[b].due || (a < b ? -1 : 1));
+    for (const id of sorted) {
+      const o = ctx.orders[id], f = ctx.fam[o.sku];
+      let best = null;
+      for (const l of LIDS) {
+        if (!allowed(o, l, ctx.fam)) continue;
+        const d = dur(o, l), s = fit(st[l].t + co(st[l].last, f), d, ctx.downs[l] || []), e = s + d;
+        if (!best || e < best.e) best = { l, e };
+      }
+      seq[best.l].push(id);
+      st[best.l].t = best.e; st[best.l].last = f;
+    }
+    return seq;
+  }
+
+  function rng(seed) { let x = seed >>> 0 || 1; return () => ((x ^= x << 13, x ^= x >>> 17, x ^= x << 5) >>> 0) / 4294967296; }
+
+  // Local search (simulated annealing) over move / swap of orders between and within lines.
+  function optimize(ids, ctx, opts = {}) {
+    // a few independent runs (warm start, manual start, different seeds); keep the best
+    const starts = [opts.hint ? repair(opts.hint, ids, ctx) : null, manual(ids, ctx)].filter(Boolean);
+    let best = null, bestC = Infinity;
+    const runs = opts.runs ?? 4;
+    for (let r = 0; r < runs; r++) {
+      const sol = anneal(ids, ctx, { ...opts, seed: (opts.seed ?? 7) + r * 101, start: starts[r % starts.length] });
+      const c = evaluate(sol, ctx, opts.wLate ?? 10, opts.wCo ?? 1).cost;
+      if (c < bestC) { best = sol; bestC = c; }
+    }
+    return best;
+  }
+
+  function anneal(ids, ctx, opts) {
+    const wLate = opts.wLate ?? 10, wCo = opts.wCo ?? 1, iters = opts.iters ?? 40000, rand = rng(opts.seed ?? 7);
+    const start = opts.start;
+    let cur = clone(start), curE = evaluate(cur, ctx, wLate, wCo), best = clone(cur), bestE = curE;
+    let T = 200;
+    const ok = Object.fromEntries(ids.map(id => [id, LIDS.filter(l => allowed(ctx.orders[id], l, ctx.fam))]));
+    for (let k = 0; k < iters; k++) {
+      const nxt = clone(cur);
+      const lines = LIDS.filter(l => nxt[l].length);
+      if (!lines.length) break;
+      const la = lines[Math.floor(rand() * lines.length)], ia = Math.floor(rand() * nxt[la].length), id = nxt[la][ia];
+      if (rand() < 0.5) {
+        // move one order to a random allowed line and position
+        nxt[la].splice(ia, 1);
+        const lb = ok[id][Math.floor(rand() * ok[id].length)];
+        nxt[lb].splice(Math.floor(rand() * (nxt[lb].length + 1)), 0, id);
+      } else {
+        // swap with another order if both lines allow it
+        const lb = lines[Math.floor(rand() * lines.length)], ib = Math.floor(rand() * nxt[lb].length), id2 = nxt[lb][ib];
+        if (!ok[id].includes(lb) || !ok[id2].includes(la)) continue;
+        nxt[la][ia] = id2; nxt[lb][ib] = id;
+      }
+      const e = evaluate(nxt, ctx, wLate, wCo);
+      if (e.cost <= curE.cost || rand() < Math.exp((curE.cost - e.cost) / T)) {
+        cur = nxt; curE = e;
+        if (e.cost < bestE.cost) { best = clone(nxt); bestE = e; if (opts.trace) opts.trace.push({ k, cost: e.cost, late: e.late, ch: e.ch, seq: clone(nxt) }); }
+      }
+      if (opts.sample && (k < 400 || k % 250 === 0)) opts.sample.push({ k, cur: curE.cost, best: bestE.cost });
+      T = Math.max(0.5, T * 0.9997);
+    }
+    return best;
+  }
+
+  // Keep the previous order of a plan (warm start), drop finished orders, append new ones.
+  function repair(hint, ids, ctx) {
+    const set = new Set(ids), seq = {};
+    for (const l of LIDS) seq[l] = (hint[l] || []).filter(id => set.has(id) && allowed(ctx.orders[id], l, ctx.fam));
+    const placed = new Set(LIDS.flatMap(l => seq[l]));
+    const rest = ids.filter(id => !placed.has(id));
+    if (rest.length) {
+      const extra = manual(rest, ctx);
+      for (const l of LIDS) seq[l].push(...extra[l]);
+    }
+    return seq;
+  }
+
+  const clone = s => Object.fromEntries(LIDS.map(l => [l, s[l].slice()]));
+  return { LINES, LIDS, co, dur, evaluate, manual, optimize, repair, anneal };
+})();
+if (typeof module !== 'undefined') module.exports = SCHED;
+
+const D={"orders":[{"so_id":"SO1001","client_name":"Hyper B","sku_id":"WC500","qty":6000,"ship_day":1},{"so_id":"SO1002","client_name":"Hyper A","sku_id":"WC1L","qty":5500,"ship_day":1},{"so_id":"SO1003","client_name":"Hyper B","sku_id":"TUB250","qty":3000,"ship_day":1},{"so_id":"SO1004","client_name":"Distributor D","sku_id":"WC500-LF","qty":3500,"ship_day":2},{"so_id":"SO1005","client_name":"Distributor D","sku_id":"WC1L","qty":3000,"ship_day":1},{"so_id":"SO1006","client_name":"Hyper A","sku_id":"WC1L-LF","qty":7500,"ship_day":4},{"so_id":"SO1007","client_name":"Hyper B","sku_id":"WC1L","qty":3000,"ship_day":2},{"so_id":"SO1008","client_name":"Distributor D","sku_id":"WC500","qty":4000,"ship_day":1},{"so_id":"SO1009","client_name":"Market C","sku_id":"TUB250","qty":7000,"ship_day":2},{"so_id":"SO1010","client_name":"Hyper B","sku_id":"WC1L","qty":5500,"ship_day":1},{"so_id":"SO1011","client_name":"Hyper A","sku_id":"TUB250","qty":7500,"ship_day":1},{"so_id":"SO1012","client_name":"Hyper B","sku_id":"TUB250","qty":6500,"ship_day":4},{"so_id":"SO1013","client_name":"Distributor D","sku_id":"WC500","qty":7500,"ship_day":4},{"so_id":"SO1014","client_name":"Market C","sku_id":"WC500","qty":4500,"ship_day":2}],"skus":[{"id":"WC1L","fam":"white_1L","hold":0.4},{"id":"WC1L-LF","fam":"white_1L","hold":0.4},{"id":"WC500","fam":"white_500g","hold":0.3},{"id":"WC500-LF","fam":"white_500g","hold":0.3},{"id":"TUB250","fam":"tub","hold":0.5},{"id":"TUB500","fam":"tub","hold":0.5}],"forecast":{"TUB250":[10562,10562,13731,13731],"TUB500":[10442,10442,13575,13575],"WC1L":[12249,12249,15924,15924],"WC1L-LF":[10471,10471,13612,13612],"WC500":[10454,10454,13590,13590],"WC500-LF":[12538,12538,16299,16299]},"hist":[13726,9999,8670,12705,10459,12302,12055,10813,13975,11676,10358,12988],"s0":[{"so_id":"SO1001","sku":"WC500","line":"L1","start":0,"end":500},{"so_id":"SO1002","sku":"WC1L","line":"L2","start":0,"end":612},{"so_id":"SO1003","sku":"TUB250","line":"L3","start":0,"end":500},{"so_id":"SO1005","sku":"WC1L","line":"L1","start":545,"end":795},{"so_id":"SO1008","sku":"WC500","line":"L2","start":657,"end":1102},{"so_id":"SO1010","sku":"WC1L","line":"L1","start":805,"end":1264},{"so_id":"SO1011","sku":"TUB250","line":"L3","start":510,"end":1760},{"so_id":"SO1004","sku":"WC500-LF","line":"L2","start":1112,"end":1501},{"so_id":"SO1009","sku":"TUB250","line":"L3","start":1770,"end":2937},{"so_id":"SO1007","sku":"WC1L","line":"L1","start":1274,"end":1524},{"so_id":"SO1014","sku":"WC500","line":"L1","start":1569,"end":1944},{"so_id":"SO1006","sku":"WC1L-LF","line":"L2","start":1546,"end":2380},{"so_id":"SO1012","sku":"TUB250","line":"L3","start":2947,"end":4031},{"so_id":"SO1013","sku":"WC500","line":"L1","start":1954,"end":2579}],"s1":[{"so_id":"SO1002","sku":"WC1L","line":"L1","start":0,"end":459},{"so_id":"SO1005","sku":"WC1L","line":"L1","start":469,"end":719},{"so_id":"SO1010","sku":"WC1L","line":"L1","start":729,"end":1188},{"so_id":"SO1007","sku":"WC1L","line":"L1","start":1198,"end":1448},{"so_id":"SO1006","sku":"WC1L-LF","line":"L1","start":1458,"end":2083},{"so_id":"SO1008","sku":"WC500","line":"L2","start":0,"end":445},{"so_id":"SO1001","sku":"WC500","line":"L2","start":455,"end":1122},{"so_id":"SO1014","sku":"WC500","line":"L2","start":1132,"end":1632},{"so_id":"SO1004","sku":"WC500-LF","line":"L2","start":1642,"end":2031},{"so_id":"SO1013","sku":"WC500","line":"L2","start":2041,"end":2875},{"so_id":"SO1011","sku":"TUB250","line":"L3","start":0,"end":1250},{"so_id":"SO1003","sku":"TUB250","line":"L3","start":1260,"end":1760},{"so_id":"SO1009","sku":"TUB250","line":"L3","start":1770,"end":2937},{"so_id":"SO1012","sku":"TUB250","line":"L3","start":2947,"end":4031}],"s2":[{"so_id":"SO1001","sku":"WC500","line":"L1","start":480,"end":980},{"so_id":"SO1002","sku":"WC1L","line":"L1","start":1025,"end":1484},{"so_id":"SO1007","sku":"WC1L","line":"L1","start":1508,"end":1758},{"so_id":"SO1006","sku":"WC1L-LF","line":"L1","start":1768,"end":2393},{"so_id":"SO1010","sku":"WC1L","line":"L2","start":0,"end":612},{"so_id":"SO1005","sku":"WC1L","line":"L2","start":622,"end":956},{"so_id":"SO1008","sku":"WC500","line":"L2","start":1001,"end":1446},{"so_id":"SO1014","sku":"WC500","line":"L2","start":1456,"end":1956},{"so_id":"SO1004","sku":"WC500-LF","line":"L2","start":1966,"end":2355},{"so_id":"SO1013","sku":"WC500","line":"L2","start":4926,"end":5760},{"so_id":"SO1003","sku":"TUB250","line":"L3","start":0,"end":500},{"so_id":"SO1011","sku":"TUB250","line":"L3","start":510,"end":1760},{"so_id":"SO1009","sku":"TUB250","line":"L3","start":1770,"end":2937},{"so_id":"SO1012","sku":"TUB250","line":"L3","start":3003,"end":4087}]};
+{
+const $=id=>document.getElementById(id);
+const FAM={};D.skus.forEach(s=>FAM[s.id]=s.fam);
+const HOLD={};D.skus.forEach(s=>HOLD[s.id]=s.hold);
+const COL={white_1L:'var(--c1)',white_500g:'var(--c2)',tub:'var(--c3)'};
+const NAME={WC1L:'White 1 L','WC1L-LF':'White 1 L light',WC500:'White 500 g','WC500-LF':'White 500 g light',TUB250:'Tub 250 g',TUB500:'Tub 500 g'};
+const DUE={};D.orders.forEach(o=>DUE[o.so_id]=o.ship_day*1440);
+const H=4*1440, LINES=['L1','L2','L3'];
+const co=(a,b)=>a===b?10:(a==='tub'||b==='tub')?90:45;
+function kpi(rows){let late=0,ch=0,n=0;for(const r of rows){const l=r.end-DUE[r.so_id];if(l>0){late+=l;n++}}
+  for(const L of LINES){const rs=rows.filter(r=>r.line===L).sort((a,b)=>a.start-b.start);for(let i=1;i<rs.length;i++)ch+=co(FAM[rs[i-1].sku],FAM[rs[i].sku])}
+  return{late,ch,n}}
+const legend='<div class="lg"><span><i style="background:var(--c1)"></i>White cheese 1 L</span><span><i style="background:var(--c2)"></i>White cheese 500 g</span><span><i style="background:var(--c3)"></i>Tub cheese</span><span><i style="background:var(--red)"></i>Late order</span></div>';
+
+/* ---------- Gantt that animates bars between plans ---------- */
+function ganttShell(id){return `<div class="gt" id="${id}"><div class="gax">${[0,1,2,3].map(k=>`<i style="left:${k*25}%">Day ${k+1}</i>`).join('')}</div><div class="gbody">${LINES.map((L,i)=>`<div class="glab" style="top:${i*40}px">${L}</div><div class="glane" style="top:${i*40}px"></div>`).join('')}<div class="gdown" style="display:none"></div></div></div>`}
+function ganttDraw(id,rows,opts={}){const g=$(id);if(!g)return;const body=g.querySelector('.gbody');
+  const dn=body.querySelector('.gdown');if(opts.down){dn.style.display='block';dn.style.width=(opts.down/H*100)+'%'}else dn.style.display='none';
+  const seen=new Set();
+  for(const r of rows){seen.add(r.so_id);let b=body.querySelector(`[data-o="${r.so_id}"]`);
+    if(!b){b=document.createElement('b');b.dataset.o=r.so_id;b.className='gbar';body.appendChild(b)}
+    b.textContent=r.so_id.slice(2);b.title=`${r.so_id} · ${NAME[r.sku]} · ${r.line}`;
+    b.style.left=(r.start/H*100)+'%';b.style.width=((r.end-r.start)/H*100)+'%';b.style.top=(LINES.indexOf(r.line)*40+5)+'px';
+    b.style.background=COL[FAM[r.sku]];b.classList.toggle('late',r.end>DUE[r.so_id]);
+    b.classList.toggle('mv',!!(opts.from&&opts.from[r.so_id]&&opts.from[r.so_id]!==r.line))}
+  body.querySelectorAll('.gbar').forEach(b=>{if(!seen.has(b.dataset.o))b.remove()})}
+const ROWLINE=rows=>Object.fromEntries(rows.map(r=>[r.so_id,r.line]));
+
+/* ---------- Lot sizing: exact dynamic programme (Wagner-Whitin) per product ---------- */
+function lots(dem,S,h){const T=dem.length,F=[0],pick=[];for(let t=1;t<=T;t++){let best=Infinity,bj=0;
+  for(let j=1;j<=t;j++){let c=F[j-1]+S;for(let k=j;k<=t;k++)c+=h*(k-j)*dem[k-1];if(c<best){best=c;bj=j}}F[t]=best;pick[t]=bj}
+  const plan=new Array(T).fill(0);let t=T;while(t>0){const j=pick[t];let q=0;for(let k=j;k<=t;k++)q+=dem[k-1];plan[j-1]=q;t=j-1}
+  return{plan,cost:F[T]}}
+
+/* ---------- state ---------- */
+const st={step:0,boost:30,setup:6000,plan:'dios',broken:false,decided:null,names:'company'};
+let seenMax=0;
+
+/* ---------- steps ---------- */
+const STEPS=[
+{t:'The problem',k:'Start here',
+ txt:()=>`<p>A dairy has <b>3 lines</b>, <b>6 products</b> and <b>14 orders</b> due in 4 days.</p><p>Someone must decide what to make, on which line, in what order, and what to do when a machine breaks.</p>`,
+ math:'No maths yet. Just a very big puzzle.',
+ say:'This is one small dairy. Even here, there are billions of possible plans, and today a person picks one by hand.',
+ vis:()=>`<h3>The factory</h3>
+ <div class="lines">${[['L1','12 units/min','White 1 L · White 500 g'],['L2','9 units/min','White 1 L · White 500 g'],['L3','6 units/min','Tub · White 500 g']].map(([l,r,a])=>`<div class="ln"><b>${l}</b><span>${r}</span><small>Can make: ${a}</small></div>`).join('')}</div>
+ <h3 style="margin-top:16px">The 14 orders</h3><div class="ords">${D.orders.map(o=>`<span style="border-left-color:${COL[FAM[o.sku_id]]}"><b>${o.so_id}</b>${NAME[o.sku_id]}<small>${o.qty.toLocaleString()} units · due day ${o.ship_day}</small></span>`).join('')}</div>${legend.replace('<span><i style="background:var(--red)"></i>Late order</span>','')}`},
+{t:'Connect',k:'Step 1 · Sense',
+ txt:()=>`<p>DIOS plugs into the systems the company already has, like SAP.</p><p>It only <b>reads</b>. Nothing is changed or replaced.</p>`,
+ math:'No maths here. This step collects the facts the maths will need.',
+ say:'DIOS reads the company\'s data, like reading a book without writing in it.',
+ vis:()=>`<h3>Data flowing in</h3><svg viewBox="0 0 560 260" class="flow" role="img" aria-label="Five company systems send data through read-only connectors to DIOS">
+ ${['ERP · orders, stock','MES · factory floor','CRM · customers','SCADA · machines','Files · history'].map((s,i)=>`<rect x="6" y="${8+i*50}" width="170" height="38" rx="7" class="sys"/><text x="91" y="${32+i*50}" text-anchor="middle">${s}</text><path id="p${i}" d="M176 ${27+i*50} C 260 ${27+i*50}, 270 130, 340 130" class="wire"/><circle r="5" class="dot"><animateMotion dur="${1.6+i*.25}s" repeatCount="indefinite"><mpath href="#p${i}"/></animateMotion></circle>`).join('')}
+ <rect x="340" y="104" width="60" height="52" rx="7" class="con"/><text x="370" y="127" text-anchor="middle" class="conT">read</text><text x="370" y="143" text-anchor="middle" class="conT">only</text>
+ <path d="M400 130H436" class="wire" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8ba3cc"/></marker></defs>
+ <rect x="438" y="92" width="116" height="76" rx="9" class="dios"/><text x="496" y="126" text-anchor="middle" class="diosT">DIOS</text><text x="496" y="146" text-anchor="middle" class="diosS">reads everything</text></svg>
+ <div class="kpis"><div class="kpi"><b>14</b><span>orders</span></div><div class="kpi"><b>6</b><span>products</span></div><div class="kpi"><b>3</b><span>lines</span></div><div class="kpi"><b>12 weeks</b><span>of sales history</span></div></div>`},
+{t:'Translate & check',k:'Step 2 · Sense',
+ txt:()=>`<p>DIOS renames everything into its own standard words, then checks for mistakes.</p><p>One order asks for a product that does not exist, so it is <b>blocked</b>.</p>`,
+ math:'Simple yes/no rules: is the product real? Is the quantity above zero? Can some line make it?',
+ say:'Bad data is caught here, before it reaches the factory floor.',
+ vis:()=>{const F=[['SalesOrderNo','so_id'],['CustomerName','client_name'],['MaterialCode','sku_id'],['OrderQty','qty'],['RequestedShipDate','ship_day']];
+  return `<h3>Translation</h3><div class="row" style="margin-bottom:10px"><button class="btn ${st.names==='company'?'pri':''}" data-act="names" data-v="company">Company names</button><button class="btn ${st.names==='dios'?'pri':''}" data-act="names" data-v="dios">DIOS names</button></div>
+  <div class="map">${F.map(([a,b])=>`<div><span class="${st.names==='dios'?'off':''}">${a}</span><em>→</em><span class="${st.names==='dios'?'':'off'}">${b}</span></div>`).join('')}</div>
+  <h3 style="margin-top:16px">Checks</h3><div class="checks"><div class="ok">✓ 14 orders point to real products</div><div class="ok">✓ All quantities are positive</div><div class="ok">✓ Every product has a line that can make it</div><div class="no">✕ SO9999 asks for product “WC2L”, which does not exist → blocked</div></div>`}},
+{t:'Predict',k:'Step 3 · Predict',
+ txt:()=>`<p><b>What is predicted:</b> how many cartons of each product customers will buy in each of the next 4 weeks.</p><p>Weeks 3 and 4 are Ramadan. Move the slider to boost them.</p>`,
+ eq:'F<sub>w</sub> = ( D<sub>−1</sub> + D<sub>−2</sub> + D<sub>−3</sub> + D<sub>−4</sub> ) ÷ 4 × s<sub>w</sub>',
+ math:'Forecast for week w = average of the last 4 weeks\' sales D, times a season factor s (1 normally, higher in Ramadan). <b>Role:</b> this number becomes the demand the next step must meet.',
+ say:'The prediction answers one question: how much will customers want? Everything after this uses that number.',
+ vis:()=>`<h3>White 1 L: 12 weeks of sales, then 4 weeks predicted</h3><div class="fc" id="fc"></div>
+ <label class="sl" for="boost">Ramadan boost for weeks 3–4: <span id="bv">${st.boost}%</span></label><input type="range" id="boost" min="0" max="60" step="5" value="${st.boost}">
+ <div class="lg"><span><i style="background:var(--mu)"></i>Past sales</span><span><i style="background:var(--c1)"></i>Prediction</span><span><i style="background:var(--gold)"></i>Ramadan prediction</span></div>`,
+ after:drawFc},
+{t:'Batch sizes',k:'Step 4 · Optimize (1)',
+ txt:()=>`<p>How much to make each week? Each run costs a <b>setup</b>; each unit kept costs <b>storage</b>.</p><p>Move the setup cost and watch the cheapest plan change.</p>`,
+ eq:'min Σ<sub>w</sub> ( S · y<sub>w</sub> + h · I<sub>w</sub> )<br>I<sub>w</sub> = I<sub>w−1</sub> + x<sub>w</sub> − F<sub>w</sub> &nbsp;·&nbsp; x<sub>w</sub> ≤ M · y<sub>w</sub>',
+ math:'x = units made, y = run or not (1/0), I = stock left, F = the prediction. Pay S for every run and h for every unit stored, and never run out. <b>Type:</b> mixed-integer program, solved by HiGHS.',
+ say:'Cheap setups: make every week. Expensive setups: make bigger batches less often. The maths finds the cheapest mix by itself.',
+ vis:()=>`<h3>Units to make each week</h3><div id="lot"></div>
+ <label class="sl" for="setup">Cost of one setup: <span id="sv">EGP ${st.setup.toLocaleString()}</span></label><input type="range" id="setup" min="500" max="20000" step="500" value="${st.setup}">
+ <div class="kpis" id="lotk"></div>`,
+ after:drawLot},
+{t:'Schedule',k:'Step 5 · Optimize (2)',
+ txt:()=>`<p>Which order goes on which line, and in what order?</p><p>Switching products costs time, so DIOS groups similar products. Compare it with the manual plan.</p>`,
+ eq:'min 10 · Σ<sub>o</sub> late<sub>o</sub> + Σ changeover<br>late<sub>o</sub> = max(0, end<sub>o</sub> − due<sub>o</sub>) &nbsp;·&nbsp; start<sub>next</sub> ≥ end + changeover',
+ math:'Rules: every order runs once, only on a line that can make it, runs never overlap. Goal: lateness counts 10×, then wasted switching time. <b>Type:</b> constraint program, solved by CP-SAT.',
+ say:'Same orders, same lines. The manual plan wastes 250 minutes switching; DIOS wastes 110. The two late orders cannot be saved by any plan.',
+ vis:()=>`<div class="row" style="margin-bottom:10px"><button class="btn ${st.plan==='manual'?'pri':''}" data-act="plan" data-v="manual">Manual plan</button><button class="btn ${st.plan==='dios'?'pri':''}" data-act="plan" data-v="dios">DIOS plan</button></div>${ganttShell('g1')}${legend}<div class="kpis" id="k1"></div>`,
+ after:()=>{const rows=st.plan==='manual'?D.s0:D.s1;ganttDraw('g1',rows,{});drawK('k1',rows,st.plan==='manual'?null:D.s0)}},
+{t:'How the solver searches',k:'Step 6 · Optimize: how',
+ txt:()=>`<p>There are more than <b>87 billion</b> ways just to order 14 jobs on one line. No computer checks them all.</p><p>The solver starts from a plan, keeps changing it, and keeps the best one. Press <b>Run</b> and watch the cost fall.</p>`,
+ eq:'cost = 10 × lateness + changeover &nbsp;→&nbsp; as small as possible',
+ math:'<b>How:</b> try a small change (move or swap an order), keep it if the cost goes down, sometimes accept a worse one to escape dead ends. <b>Why a solver:</b> a person can test a few plans; a solver tests thousands per second. CP-SAT goes further and <b>proves</b> no better plan exists.',
+ say:'This is the optimization itself. It starts from a bad random plan and improves it thousands of times a second until nothing better can be found.',
+ vis:()=>`<div class="row" style="margin-bottom:10px"><button class="btn gold" data-act="solve">▶ Run the solver</button><span class="chip" id="sv1">Plans tried: 0</span><span class="chip" id="sv2">Best cost: –</span></div>
+ <svg class="curve" id="curve" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Cost of the plan falling as the solver searches"></svg>
+ <div class="lg" style="margin-bottom:8px"><span>Across: plans tried (1, 10, 100…)</span><span>Up: cost</span><span><i style="background:var(--mu)"></i>Plan being tried</span><span><i style="background:var(--gold)"></i>Best plan so far</span></div>
+ ${ganttShell('g3')}<div class="kpis" id="k3"></div>`,
+ after:()=>{drawCurve(0);showSolve(null)}},
+{t:'Something breaks',k:'Step 7 · Re-plan',
+ txt:()=>`<p>Monday 8 a.m.: <b>line L1 breaks for 8 hours</b>.</p><p>Press the button. DIOS adds one rule and solves again from the last plan.</p>`,
+ eq:'start<sub>o</sub> ≥ 8 h &nbsp;for every order on L1',
+ math:'Same model, one new rule. Starting from the last plan (a <b>warm start</b>) makes the new answer come back in about 4.5 s.',
+ say:'A line breaks, one button, a few seconds: three orders move, everything else stays.',
+ vis:()=>`<div class="row" style="margin-bottom:10px"><button class="btn ${st.broken?'':'gold'}" data-act="break">${st.broken?'↺ Undo breakdown':'⚡ Break line L1 for 8 hours'}</button></div>${ganttShell('g2')}${legend}<div class="kpis" id="k2"></div>`,
+ after:()=>{const rows=st.broken?D.s2:D.s1;ganttDraw('g2',rows,{down:st.broken?480:0,from:st.broken?ROWLINE(D.s1):null});drawK('k2',rows,st.broken?D.s1:null)}},
+{t:'Ask a person',k:'Step 8 · Act',
+ txt:()=>`<p>Risky choices go to a person as <b>one clear question</b>.</p><p>Once approved, the plan goes out and the loop starts again.</p>`,
+ math:'Rule: if any order will be late, a person must approve.',
+ say:'DIOS does the heavy maths in seconds, but the planner makes the final call.',
+ vis:()=>{const lt=D.s2.map(r=>[r.so_id,r.end-DUE[r.so_id]]).filter(x=>x[1]>0),tot=lt.reduce((a,b)=>a+b[1],0),mx=lt.reduce((a,b)=>b[1]>a[1]?b:a);
+  return `<div class="ask"><b>Approval needed</b><p>Line L1 was down for 8 hours. <b>${lt.length} orders</b> will be late, <b>${tot} minutes</b> in total. The longest delay is ${mx[0]} (${Math.floor(mx[1]/60)} h ${mx[1]%60} min).</p>
+  <div class="row"><button class="btn pri" data-act="decide" data-v="approve">Approve plan</button><button class="btn" data-act="decide" data-v="overtime">Add overtime</button></div>
+  ${st.decided?`<p class="res fade">${st.decided==='approve'?'✓ Plan sent to lines L1, L2 and L3. Customers with late orders are notified.':'✓ Overtime request sent to the shift manager. DIOS will re-plan with the extra hours once it is confirmed.'}</p>`:''}</div>
+  <div class="loop"><span>Sense</span>→<span>Predict</span>→<span>Optimize</span>→<span>Act</span>→<span class="again">and again</span></div>`}},
+];
+
+/* ---------- live solver (same model, fast local search) ---------- */
+const SOLVE={run:0,timer:null,trace:[],sample:[],start:null,startE:null};
+const ORD={};D.orders.forEach(o=>ORD[o.so_id]={id:o.so_id,sku:o.sku_id,qty:o.qty,due:o.ship_day*1440});
+const CTX={now:0,orders:ORD,fam:FAM,lineState:{L1:{free:0,lastFam:null},L2:{free:0,lastFam:null},L3:{free:0,lastFam:null}},downs:{}};
+function seqRows(seq){return SCHED.evaluate(seq,CTX,10,1).rows.map(r=>({so_id:r.id,sku:r.sku,line:r.line,start:r.start,end:r.end}))}
+function randomStart(seed){let x=seed;const r=()=>((x=(x*1664525+1013904223)>>>0)/4294967296);const seq={L1:[],L2:[],L3:[]};
+  const ids=Object.keys(ORD).sort(()=>r()-.5);for(const id of ids){const ok=SCHED.LIDS.filter(l=>SCHED.LINES[l].fams.includes(FAM[ORD[id].sku]));seq[ok[Math.floor(r()*ok.length)]].push(id)}return seq}
+function drawCurve(upto){const svg=$('curve');if(!svg)return;const sm=SOLVE.sample;if(!sm.length){svg.innerHTML='<text x="300" y="90" text-anchor="middle" class="ct">Press “Run the solver” to start the search</text>';return}
+  const mx=sm[0].cur,mn=3880*0.93,K=sm[sm.length-1].k;
+  const y=v=>158-(Math.log(v)-Math.log(mn))/(Math.log(mx)-Math.log(mn))*146,x=k=>Math.log10(k+1)/Math.log10(K+1)*600;
+  const pts=sm.filter(p=>p.k<=upto),pl=f=>pts.map(p=>`${x(p.k).toFixed(1)},${y(p[f]).toFixed(1)}`).join(' ');
+  const ticks=[1,10,100,1000,10000].map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="170" class="cg"/><text x="${x(t)+3}" y="166" class="ct">${t.toLocaleString()}</text>`).join('');
+  svg.innerHTML=`${ticks}<line x1="0" x2="600" y1="${y(3880)}" y2="${y(3880)}" class="cbest"/><text x="596" y="${y(3880)-5}" text-anchor="end" class="ct">best possible: 3,880</text><text x="6" y="30" class="ct">cost of start plan: ${mx.toLocaleString()}</text>
+  <polyline points="${pl('cur')}" class="ccur"/><polyline points="${pl('best')}" class="cbst"/>`}
+function showSolve(step){const rows=step?seqRows(step.seq):null;
+  if(!rows){ganttDraw('g3',seqRows(SOLVE.start||SCHED.manual(Object.keys(ORD),CTX)),{});$('k3').innerHTML='';return}
+  ganttDraw('g3',rows,{});drawK('k3',rows,null)}
+function runSolver(){clearInterval(SOLVE.timer);SOLVE.run++;const ids=Object.keys(ORD);
+  SOLVE.start=randomStart(SOLVE.run*7+3);SOLVE.trace=[];SOLVE.sample=[];
+  SCHED.anneal(ids,CTX,{start:SOLVE.start,trace:SOLVE.trace,sample:SOLVE.sample,seed:7,iters:40000});
+  const e0=SCHED.evaluate(SOLVE.start,CTX,10,1);SOLVE.trace.unshift({k:0,cost:e0.cost,late:e0.late,ch:e0.ch,seq:SOLVE.start});SOLVE.sample.unshift({k:0,cur:e0.cost,best:e0.cost});
+  const K=SOLVE.sample[SOLVE.sample.length-1].k,dur=4000,t0=performance.now();let shown=-1;
+  showSolve(SOLVE.trace[0]);
+  SOLVE.timer=setInterval(()=>{const f=Math.min(1,(performance.now()-t0)/dur),k=Math.round(Math.pow(K+1,f)-1);
+    drawCurve(k);let i=0;while(i+1<SOLVE.trace.length&&SOLVE.trace[i+1].k<=k)i++;
+    if(i!==shown){shown=i;showSolve(SOLVE.trace[i])}
+    if($('sv1'))$('sv1').textContent='Plans tried: '+k.toLocaleString();if($('sv2'))$('sv2').textContent='Best cost: '+SOLVE.trace[i].cost.toLocaleString();
+    if(f>=1)clearInterval(SOLVE.timer)},50)}
+
+/* ---------- step visuals ---------- */
+function drawFc(){const el=$('fc');if(!el)return;const h=D.hist,b=st.boost/100,base=Math.round((h.slice(-4).reduce((a,c)=>a+c,0))/4);
+  const fc=[base,base,Math.round(base*(1+b)),Math.round(base*(1+b))],all=[...h,...fc],mx=Math.max(...all)*1.05;
+  el.innerHTML=all.map((v,i)=>{const f=i>=12,r=f&&i>=14;return`<div><b style="height:${v/mx*100}%;background:${!f?'var(--mu)':r?'var(--gold)':'var(--c1)'}"></b>${f?`<span>${(v/1000).toFixed(1)}k</span>`:''}<small>${f?'F'+(i-11):(i+1)}</small></div>`}).join('');
+  $('bv').textContent=st.boost+'%'}
+function demand(){const b=st.boost/100;const out={};for(const k in D.forecast){const f=D.forecast[k];const base=f[0];out[k]=[base,base,Math.round(base*(1+b)),Math.round(base*(1+b))]}return out}
+function drawLot(){const el=$('lot');if(!el)return;const dm=demand();let tot=0,set=0,res={},mx=0;
+  for(const k in dm){const r=lots(dm[k],st.setup,HOLD[k]);res[k]=r.plan;tot+=r.cost;set+=r.plan.filter(x=>x>0).length;mx=Math.max(mx,...r.plan)}
+  el.innerHTML=`<div class="scroll"><table class="heat"><tr><th></th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr>${Object.keys(res).map(k=>`<tr><th>${NAME[k]}</th>${res[k].map(v=>`<td style="background:rgba(26,52,96,${(0.08+0.8*v/mx).toFixed(2)});color:${v/mx>.45?'#fff':'var(--ink)'}">${v?(v/1000).toFixed(1)+'k':'–'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  $('sv').textContent='EGP '+st.setup.toLocaleString();
+  $('lotk').innerHTML=`<div class="kpi"><b>${set}</b><span>production runs in 4 weeks</span></div><div class="kpi"><b>EGP ${Math.round(tot).toLocaleString()}</b><span>setup + storage cost</span></div>`}
+function drawK(id,rows,ref){const k=kpi(rows),r=ref?kpi(ref):null;const cls=(a,b)=>!r?'':a<b?'good':a>b?'bad':'';
+  $(id).innerHTML=`<div class="kpi ${cls(k.ch,r&&r.ch)}"><b>${k.ch} min</b><span>changeover time${r?` (was ${r.ch})`:''}</span></div><div class="kpi ${cls(k.late,r&&r.late)}"><b>${k.late} min</b><span>total lateness${r?` (was ${r.late})`:''}</span></div><div class="kpi"><b>${k.n}</b><span>late orders</span></div>`}
+
+/* ---------- render ---------- */
+function render(anim=true){const s=STEPS[st.step];seenMax=Math.max(seenMax,st.step);
+  $('steps').innerHTML=STEPS.map((x,i)=>`<button class="${i===st.step?'on':i<=seenMax?'done':''}" data-go="${i}" aria-current="${i===st.step?'step':'false'}"><i>${i}</i>${x.t}</button>`).join('');
+  $('txt').innerHTML=`<p class="kick">${s.k}</p><h2>${s.t}</h2>${s.txt()}<div class="box math"><b>The maths</b>${s.eq?`<div class="eq">${s.eq}</div>`:''}<p>${s.math}</p></div><div class="box say"><b>What to say</b>${s.say}</div>`;
+  $('stage').innerHTML=s.vis();if(s.after)s.after();
+  if(anim){for(const id of['txt','stage']){const e=$(id);e.classList.remove('fade');void e.offsetWidth;e.classList.add('fade')}}
+  $('back').disabled=st.step===0;$('next').textContent=st.step===STEPS.length-1?'Start again ↺':'Next →';$('pos').textContent=`${st.step+1} / ${STEPS.length}`;
+  $('steps').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'})}
+function go(i){clearInterval(SOLVE.timer);st.step=(i+STEPS.length)%STEPS.length;render()}
+$('next').onclick=()=>go(st.step===STEPS.length-1?0:st.step+1);
+$('back').onclick=()=>go(st.step-1);
+$('steps').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft'&&st.step>0)$('back').click()});
+$('stage').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='names'){st.names=b.dataset.v;render(false)}
+  if(a==='plan'){st.plan=b.dataset.v;$('stage').querySelectorAll('[data-act=plan]').forEach(x=>x.classList.toggle('pri',x.dataset.v===st.plan));STEPS[5].after()}
+  if(a==='break'){st.broken=!st.broken;b.textContent=st.broken?'↺ Undo breakdown':'⚡ Break line L1 for 8 hours';b.classList.toggle('gold',!st.broken);STEPS[7].after()}
+  if(a==='decide'){st.decided=b.dataset.v;render(false)}
+  if(a==='solve'){b.textContent='↺ Run again from a new random plan';runSolver()}});
+$('stage').addEventListener('input',e=>{if(e.target.id==='boost'){st.boost=+e.target.value;drawFc()}if(e.target.id==='setup'){st.setup=+e.target.value;drawLot()}});
+try{const h=location.hash.match(/^#step-(\d)$/);if(h)st.step=Math.min(+h[1],STEPS.length-1)}catch(e){}
+window.claude?.hot?.snapshot?.(()=>({step:st.step,boost:st.boost,setup:st.setup,plan:st.plan,broken:st.broken}));
+const boot=d=>{if(d&&typeof d.step==='number')Object.assign(st,d);render(false)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+<style>
+.curve{width:100%;height:170px;background:var(--soft);border-radius:8px;display:block}.curve .ccur{fill:none;stroke:var(--mu);stroke-width:1;opacity:.6;vector-effect:non-scaling-stroke}.curve .cbst{fill:none;stroke:var(--gold);stroke-width:3;vector-effect:non-scaling-stroke}.curve .cbest{stroke:#16834a;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}.curve .ct{font-size:11px;fill:var(--mu)}.curve .cg{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ln{background:var(--soft);border-radius:8px;padding:10px 12px;border-top:4px solid var(--navy)}.ln b{display:block;font-size:18px}.ln span{font-size:12.5px;color:var(--mu)}.ln small{display:block;font-size:12px;margin-top:4px}
+.ords{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.ords span{border:1px solid var(--line);border-left:5px solid;border-radius:6px;padding:5px 8px;font-size:12.5px;background:var(--card)}.ords b{display:block;font-size:12px}.ords small{display:block;color:var(--mu);font-size:11.5px}
+.flow{width:100%;height:auto}.flow .sys{fill:var(--soft);stroke:var(--navy);stroke-width:1.3}.flow text{font-size:13px;fill:var(--ink)}.flow .wire{fill:none;stroke:#8ba3cc;stroke-width:1.6}.flow .dot{fill:var(--gold)}
+.flow .con{fill:#0f2142}.flow .conT{fill:#fae162;font-size:12px;font-weight:700}.flow .dios{fill:#fef3c7;stroke:#e8b923;stroke-width:2.5}.flow .diosT{fill:#0f2142;font-size:18px;font-weight:800}.flow .diosS{fill:#0f2142;font-size:11.5px}
+.map{display:grid;gap:6px}.map div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:6px}.map span{font-family:Consolas,monospace;font-size:13px;padding:6px 10px;border-radius:6px;background:var(--navy);color:#fff;transition:opacity .4s,background .4s}.map span.off{opacity:.3;background:var(--soft);color:var(--ink)}.map em{font-style:normal;color:var(--gold);font-weight:700;text-align:center}
+.checks div{padding:7px 10px;border-radius:6px;margin-bottom:6px;font-size:13.5px}.checks .ok{background:light-dark(#e6f4ec,#12301f);color:light-dark(#165c34,#8fdcae)}.checks .no{background:light-dark(#fde2e1,#3b1513);color:light-dark(#8a1c14,#ffb3ad);font-weight:600}
+.fc{display:flex;gap:4px;align-items:flex-end;height:190px;border-bottom:1px solid var(--line)}.fc div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px}.fc b{width:80%;border-radius:3px 3px 0 0;transition:height .35s}.fc span{font-weight:700;font-size:11px}.fc small{color:var(--mu);font-size:10.5px}
+.heat{border-collapse:collapse;width:100%;font-size:13px}.heat th{text-align:left;padding:5px 6px;white-space:nowrap;font-weight:600}.heat td{text-align:center;padding:7px 4px;border:2px solid var(--card);transition:background .3s}
+.scroll{overflow-x:auto}
+.gt{font-size:11.5px;margin:6px 0}.gax{position:relative;height:18px;margin-left:30px;border-bottom:1px solid var(--line)}.gax i{position:absolute;font-style:normal;color:var(--mu)}
+.gbody{position:relative;height:120px;margin-left:30px;margin-top:4px}.glab{position:absolute;left:-30px;height:36px;line-height:36px;font-weight:700}.glane{position:absolute;left:0;right:0;height:36px;background:var(--soft);border-radius:5px}
+.gdown{position:absolute;top:0;left:0;height:36px;border-radius:5px;background:repeating-linear-gradient(45deg,#e03b2f30,#e03b2f30 5px,#e03b2f60 5px,#e03b2f60 10px);z-index:1}
+.gbar{position:absolute;height:26px;border-radius:4px;color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;z-index:2;transition:left .9s ease,top .9s ease,width .9s ease,box-shadow .3s}
+.gbar.late{box-shadow:inset 0 -5px 0 var(--red)}.gbar.mv{outline:3px solid var(--gold);outline-offset:-1px}
+.ask{border:2px solid var(--gold);border-radius:12px;padding:16px;background:var(--card)}.ask>b{font-size:17px}.ask p{margin:8px 0 12px}.ask .res{margin:12px 0 0;padding:8px 12px;border-radius:6px;background:light-dark(#e6f4ec,#12301f);color:light-dark(#165c34,#8fdcae)}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:24px;color:var(--mu)}.loop span{background:var(--navy);color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:13px}.loop .again{background:var(--gold);color:var(--deep)}
+@media(max-width:560px){.lines{grid-template-columns:minmax(0,1fr)}}
+</style>
+</body>
+</html>

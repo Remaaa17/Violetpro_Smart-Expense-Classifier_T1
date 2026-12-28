@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makkook DIOS research report</title>
+<meta name="claude:search" content="A research report written in a storytelling tone about the Egyptian startup Makkook AI and its DIOS decision intelligence platform, set as a navy and gold internship report sheet with numbered sections. It explains the company, how DIOS and its decision engine work, mathematical optimization, four industries and operations research, with tables, cards, a pipeline diagram, simple equations and an implementation guide with Python code for a small prototype. Also known as a company profile, technology explainer or case study.">
+<style>
+  :root{
+    --v900:#0f2142; --v800:#152b52; --v700:#1a3460; --v600:#243f73; --v500:#e8b923;
+    --v200:#8ba3cc; --v100:#d4dff2; --v50:#f0f4fa;
+    --ink:#1a1f36; --muted:#4a5568; --line:#cbd5e0; --bg:#ffffff; --page:#f7fafc;
+    --warn:#fef3c7; --warn-ink:#78350f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e8ecf6; --muted:#9fabc6; --line:#2c3f66; --bg:#101a30; --page:#0a1222;
+      --v50:#16233f; --v100:#1d2e52; --warn:#3a2f0a; --warn-ink:#ffd86b;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e8ecf6; --muted:#9fabc6; --line:#2c3f66; --bg:#101a30; --page:#0a1222;
+    --v50:#16233f; --v100:#1d2e52; --warn:#3a2f0a; --warn-ink:#ffd86b;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{margin:0;background:var(--page);color:var(--ink);overflow-x:clip;
+    font:15px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+  .sheet{max-width:860px;margin:24px auto;background:var(--bg);box-shadow:0 8px 40px rgba(15,33,66,.18);
+    border-radius:6px;overflow:hidden}
+
+  .hero{background:linear-gradient(135deg,var(--v900),var(--v700) 70%,#2c4d8a);color:#fff;padding:34px 44px 30px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:rgba(250,225,98,.12)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .brand b{display:block;font-size:16px;letter-spacing:.5px}
+  .brand span{font-size:12px;opacity:.8}
+  .tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    background:#fae162;color:#0f2142;font-weight:700;padding:4px 10px;border-radius:99px}
+  h1{margin:12px 0 6px;font-size:32px;line-height:1.2}
+  .hero p{margin:0;opacity:.85}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px;
+    border-top:1px solid rgba(255,255,255,.25);padding-top:16px;font-size:13px}
+  .meta small{display:block;opacity:.7;text-transform:uppercase;letter-spacing:1px;font-size:10px}
+
+  nav{display:flex;flex-wrap:wrap;gap:4px 14px;padding:12px 44px;background:var(--v50);border-bottom:1px solid var(--line);font-size:13px}
+  nav a{color:var(--v600);text-decoration:none;padding:6px 0}
+  nav a:hover,nav a:focus-visible{text-decoration:underline}
+
+  .body{padding:30px 44px 10px}
+  h2{color:var(--v700);font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:5px solid var(--v500)}
+  h2 .n{color:var(--v500);margin-right:6px}
+  h3{font-size:15px;color:var(--v800);margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:3px 0}
+  a{color:var(--v600)}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#fae162}
+  :root:not([data-theme="light"]) .card b{color:#fae162}:root:not([data-theme="light"]) a{color:#8ba3cc}}
+  :root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] .card b{color:#fae162}
+  :root[data-theme="dark"] a{color:#8ba3cc}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .card{background:var(--v50);border:1px solid var(--line);border-top:3px solid var(--v500);border-radius:8px;padding:12px 14px}
+  .card b{font-size:22px;color:var(--v700);display:block;line-height:1.25}
+  .card span{font-size:12px;color:var(--muted)}
+  .cards.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  .cards.wide .card b{font-size:16px}
+  .cards.wide .card p{font-size:14px;margin:6px 0 0}
+
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th{background:var(--v700);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:var(--v50)}
+  tr.best td{background:var(--v100);font-weight:600}
+  caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--ink);padding-top:6px;opacity:0.7}
+
+  .fig{border:2px dashed var(--v200);border-radius:8px;background:var(--v50);padding:20px;text-align:center;
+    color:var(--ink);font-size:13px;margin:12px 0}
+  .fig svg{width:100%;height:auto;max-width:720px}
+  .fill{background:var(--warn);color:var(--warn-ink);padding:0 5px;border-radius:3px;font-weight:600}
+  code,pre{font-family:Consolas,"Courier New",monospace;font-size:13px}
+  pre{background:var(--v900);color:#e6ecf9;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.5}
+  .eq{background:var(--v900);color:#e6ecf9;padding:12px 16px;border-radius:8px;overflow-x:auto;white-space:nowrap;
+    font:18px/1.5 "Cambria Math","STIX Two Math","Times New Roman",serif;margin:10px 0}
+  .callout{background:var(--v50);border-left:4px solid var(--v500);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .bar{display:block;height:10px;border-radius:3px;background:var(--v500);min-width:3px}
+
+  footer{margin-top:30px;background:var(--v900);color:#c5d0e8;padding:18px 44px;font-size:12px;
+    display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  footer b{color:#fff}
+
+  @media (max-width:600px){.hero,.body,footer,nav{padding-left:20px;padding-right:20px}h1{font-size:25px}.fig{padding:12px}
+    table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+    .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+    .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:600}
+    .stack td:empty{display:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}
+    nav{display:none}
+    h2,h3,table,.fig,.cards,.eq{break-inside:avoid}
+    .hero,th,footer,.eq,pre,tr.best td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .fill{background:none;color:inherit}
+  }
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="hero">
+    <div class="brand">
+      <div>
+        <b>VioletPro Internship</b>
+        <span>AI Research Track</span>
+      </div>
+    </div>
+    <div class="tag">Research Report</div>
+    <h1>Makkook AI &amp; DIOS: How It Works and How to Build One</h1>
+    <p>It starts with a familiar problem: too many decisions, too little time. This is the story of how an Egyptian startup teaches computers to make those decisions, and how we built a small version of it ourselves.</p>
+    <div class="meta">
+      <div><small>Report Date</small><b>December 23, 2026</b></div>
+      <div><small>Subject</small><b>Makkook AI (Cairo)</b></div>
+      <div><small>Focus</small><b>DIOS &amp; Optimization</b></div>
+      <div><small>Status</small><b>Completed</b></div>
+    </div>
+  </header>
+
+  <nav aria-label="Sections">
+    <a href="#s1">1. Summary</a><a href="#s2">2. The problem</a><a href="#s3">3. What DIOS is</a><a href="#s4">4. How it works</a><a href="#s5">5. The maths</a><a href="#s6">6. Use case</a><a href="#s7">7. Conclusion</a><a href="#s8">8. Glossary</a><a href="#s9">9. Sources</a>
+  </nav>
+
+  <div class="body">
+
+    <h2 id="s1"><span class="n">1.</span> Executive Summary</h2>
+    <p>Picture a factory planner on a busy morning. A line has stopped, a big order is due, and the warehouse is running low. She juggles spreadsheets and phone calls, and by lunchtime she has a plan that is good enough, not the best. This is the everyday problem that <strong>Makkook AI</strong>, a young company from Cairo, set out to solve. Its answer is <strong>DIOS</strong> (Decision Intelligence Operating System): software that sits on top of the systems a company already has and works out the best plan for production, stock, trucks and staff. It does not chat, and it is not just a dashboard. At its heart is <strong>mathematical optimization</strong>, the main tool of a field called <strong>operations research</strong>, guided by forecasts of what is likely to happen.</p>
+
+    <div class="callout">
+      <strong>The big idea:</strong> the maths DIOS uses has been proven for decades. What makes DIOS special is how quickly it puts that maths to work: it reads a company's data, builds the right model, checks it against the past, solves it in minutes, and re-plans in seconds when something goes wrong. And the story has a twist: we built a small version with free tools, and it cut wasted changeover time by 56% against a manual plan and re-planned a breakdown in about 4.5 seconds.
+    </div>
+
+
+    <h2 id="s2"><span class="n">2.</span> The Problem DIOS Solves</h2>
+    <p>Every company has software that remembers what happened. Many have software that guesses what will happen next. But when it is time to decide what to do, the work still lands on a person's desk. DIOS was built to take that last step: to choose the best action within every real limit, and send the plan out. Think of the map app on your phone: it does not just show the roads, it picks your route and re-routes you after an accident.</p>
+    <div class="fig">
+      <svg viewBox="0 96 720 308" role="img" aria-label="Five levels of computer help, from recording data to deciding what to do" font-family="Segoe UI,system-ui,sans-serif" font-size="11.5" fill="#1a1f36">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8b923"/></marker></defs>
+        <path d="M60 226L648 120" fill="none" stroke="#e8b923" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah2)"/>
+        <text x="330" y="160" font-size="12.5" font-weight="600" transform="rotate(-10 330 160)" style="fill:var(--muted)">More value: from knowing to deciding</text>
+        <rect x="10" y="246" width="132" height="150" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><text x="20" y="270" font-size="13.5" font-weight="700" fill="#1a3460">1. Record</text><text x="20" y="288" font-style="italic" fill="#4a5568">Like a notebook</text><text x="20" y="306" font-weight="600" fill="#243f73">ERP · MES · SCADA</text><text x="20" y="326">Stores orders and</text><text x="20" y="342">machine readings</text><text x="20" y="364" fill="#78350f">Stops: never says</text><text x="20" y="380" fill="#78350f">what to do</text><rect x="152" y="221" width="132" height="175" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><text x="162" y="245" font-size="13.5" font-weight="700" fill="#1a3460">2. Report</text><text x="162" y="263" font-style="italic" fill="#4a5568">Like a trip summary</text><text x="162" y="281" font-weight="600" fill="#243f73">Dashboards · BI</text><text x="162" y="301">Charts of what</text><text x="162" y="317">already happened</text><text x="162" y="339" fill="#78350f">Stops: a person</text><text x="162" y="355" fill="#78350f">still decides</text><rect x="294" y="196" width="132" height="200" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><text x="304" y="220" font-size="13.5" font-weight="700" fill="#1a3460">3. Forecast</text><text x="304" y="238" font-style="italic" fill="#4a5568">Like a weather app</text><text x="304" y="256" font-weight="600" fill="#243f73">Machine learning</text><text x="304" y="276">“Demand will</text><text x="304" y="292">probably rise”</text><text x="304" y="314" fill="#78350f">Stops: a guess,</text><text x="304" y="330" fill="#78350f">not a plan</text><rect x="436" y="171" width="132" height="225" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><text x="446" y="195" font-size="13.5" font-weight="700" fill="#1a3460">4. Fixed rules</text><text x="446" y="213" font-style="italic" fill="#4a5568">“If rain, take bus”</text><text x="446" y="231" font-weight="600" fill="#243f73">Rules engines</text><text x="446" y="251">If-this-then-that</text><text x="446" y="267">actions</text><text x="446" y="289" fill="#78350f">Stops: breaks when</text><text x="446" y="305" fill="#78350f">a lot changes</text><rect x="578" y="146" width="132" height="250" rx="8" fill="#fef3c7" stroke="#e8b923" stroke-width="2.5"/><text x="588" y="170" font-size="13.5" font-weight="700" fill="#1a3460">5. Decide: DIOS</text><text x="588" y="188" font-style="italic" fill="#4a5568">Like a map app</text><text x="588" y="206" font-weight="600" fill="#243f73">Optimization engine</text><text x="588" y="226">Best plan within</text><text x="588" y="242">every rule, updated</text><text x="588" y="264" fill="#78350f">Needs: good data</text><text x="588" y="280" fill="#78350f">and clear goals</text>
+      </svg>
+      <div>Figure 1. Five levels of computer help. Only level 5 turns data into a ready-to-use plan.</div>
+    </div>
+
+    <h2 id="s3"><span class="n">3.</span> What DIOS Is and Where It Is Used</h2>
+    <h3>3.1 The Core Loop: Sense, Predict, Plan, Act</h3>
+    <p>DIOS works like a loop that never really stops:</p>
+    <div class="cards">
+      <div class="card"><b>Sense</b><span>Reads live data from company systems and machine sensors</span></div>
+      <div class="card"><b>Predict</b><span>Forecasts demand, delays and machine failures</span></div>
+      <div class="card"><b>Plan</b><span>A solver searches millions of plans and picks the best that fits every rule</span></div>
+      <div class="card"><b>Act</b><span>Sends schedules out; flags big choices for a manager</span></div>
+    </div>
+    <p>The moment a machine breaks or a truck runs late, DIOS goes round again.</p>
+
+    <h3>3.2 Works with Any Company's Systems</h3>
+    <p>A company does not have to throw away its software to use DIOS. Makkook describes DIOS as a layer that sits on top of a company's existing systems, and says it integrates with ERP, MES, CRM, SCADA and any other system the company has. It connects to them, reads what they know, and returns its plans for people to approve.</p>
+    <div class="fig">
+      <svg viewBox="0 0 704 256" role="img" aria-label="DIOS sits on top of a company's existing systems and connects to all of them" font-family="Segoe UI,system-ui,sans-serif" font-size="12" fill="#1a1f36">
+        <defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8ba3cc"/></marker></defs>
+        <rect x="8" y="10" width="688" height="60" rx="8" fill="#fef3c7" stroke="#e8b923" stroke-width="2.5"/>
+        <text x="352" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#0f2142">DIOS: the decision layer</text>
+        <text x="352" y="56" text-anchor="middle">Reads from every system, plans, and returns plans for people to approve</text>
+        <path d="M352 104V74" stroke="#8ba3cc" stroke-width="1.6" marker-end="url(#ah6)"/>
+        <rect x="8" y="104" width="688" height="44" rx="8" fill="#0f2142"/>
+        <text x="352" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#fae162">Connectors</text>
+        <text x="352" y="140" text-anchor="middle" fill="#d4dff2">Read-only links, then translation into one standard language</text>
+        <rect x="8" y="178" width="128" height="66" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/><text x="72" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3460">ERP</text><text x="72" y="218" text-anchor="middle">Orders, stock, money</text><text x="72" y="234" text-anchor="middle" fill="#4a5568">e.g. SAP</text><path d="M72 176V150" stroke="#8ba3cc" stroke-width="1.6" marker-end="url(#ah6)"/><rect x="148" y="178" width="128" height="66" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/><text x="212" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3460">MES</text><text x="212" y="218" text-anchor="middle">Factory floor</text><text x="212" y="234" text-anchor="middle" fill="#4a5568">work tracking</text><path d="M212 176V150" stroke="#8ba3cc" stroke-width="1.6" marker-end="url(#ah6)"/><rect x="288" y="178" width="128" height="66" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/><text x="352" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3460">CRM</text><text x="352" y="218" text-anchor="middle">Customers</text><text x="352" y="234" text-anchor="middle" fill="#4a5568">and sales</text><path d="M352 176V150" stroke="#8ba3cc" stroke-width="1.6" marker-end="url(#ah6)"/><rect x="428" y="178" width="128" height="66" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/><text x="492" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3460">SCADA</text><text x="492" y="218" text-anchor="middle">Machines</text><text x="492" y="234" text-anchor="middle" fill="#4a5568">and sensors</text><path d="M492 176V150" stroke="#8ba3cc" stroke-width="1.6" marker-end="url(#ah6)"/><rect x="568" y="178" width="128" height="66" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/><text x="632" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3460">Any other</text><text x="632" y="218" text-anchor="middle">Databases</text><text x="632" y="234" text-anchor="middle" fill="#4a5568">and files</text><path d="M632 176V150" stroke="#8ba3cc" stroke-width="1.6" marker-end="url(#ah6)"/>
+      </svg>
+      <div>Figure 2. DIOS sits on top of the systems a company already has, without replacing them</div>
+    </div>
+    <p>Two things make this possible. First, DIOS connects in <strong>read-only</strong> mode, so it can look at the data but never damage it. Second, it <strong>translates</strong> each company's own names for things into one standard language (Section 4.2), so the same engines work for any company.</p>
+
+    <h3>3.3 One Shared Model Across the Company</h3>
+    <p>In most companies, every department tells its own story in its own spreadsheet. The shop sees demand rising, but the warehouse hears about it days later, and the factory keeps planning with old numbers. DIOS puts everyone on the same page, one shared model, so a single change travels through the whole company within seconds:</p>
+    <div class="fig">
+      <svg viewBox="0 0 720 220" role="img" aria-label="A change in retail demand flows through supply chain, manufacturing and logistics via one shared model" font-family="Segoe UI,system-ui,sans-serif" font-size="12" fill="#1a1f36">
+        <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8ba3cc"/></marker>
+        <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a3460"/></marker></defs>
+        <rect x="10" y="16" width="160" height="92" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><circle cx="30" cy="38" r="11" fill="#e8b923"/><text x="30" y="42" text-anchor="middle" font-weight="700" fill="#0f2142">1</text><text x="48" y="43" font-size="14" font-weight="700" fill="#1a3460">Retail</text><text x="22" y="72">Shop demand jumps</text><text x="22" y="90">(for example before Eid)</text><path d="M90 108V150" stroke="#8ba3cc" stroke-width="1.6" stroke-dasharray="4 4" marker-start="url(#ah3)" marker-end="url(#ah3)"/><path d="M170 62H186" stroke="#1a3460" stroke-width="1.8" marker-end="url(#ah4)"/><rect x="188" y="16" width="160" height="92" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><circle cx="208" cy="38" r="11" fill="#e8b923"/><text x="208" y="42" text-anchor="middle" font-weight="700" fill="#0f2142">2</text><text x="226" y="43" font-size="14" font-weight="700" fill="#1a3460">Supply Chain</text><text x="200" y="72">A restock order is</text><text x="200" y="90">raised automatically</text><path d="M268 108V150" stroke="#8ba3cc" stroke-width="1.6" stroke-dasharray="4 4" marker-start="url(#ah3)" marker-end="url(#ah3)"/><path d="M348 62H364" stroke="#1a3460" stroke-width="1.8" marker-end="url(#ah4)"/><rect x="366" y="16" width="160" height="92" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><circle cx="386" cy="38" r="11" fill="#e8b923"/><text x="386" y="42" text-anchor="middle" font-weight="700" fill="#0f2142">3</text><text x="404" y="43" font-size="14" font-weight="700" fill="#1a3460">Manufacturing</text><text x="378" y="72">Production plan and</text><text x="378" y="90">line schedule change</text><path d="M446 108V150" stroke="#8ba3cc" stroke-width="1.6" stroke-dasharray="4 4" marker-start="url(#ah3)" marker-end="url(#ah3)"/><path d="M526 62H542" stroke="#1a3460" stroke-width="1.8" marker-end="url(#ah4)"/><rect x="544" y="16" width="160" height="92" rx="8" fill="#ffffff" stroke="#1a3460" stroke-width="1.5"/><circle cx="564" cy="38" r="11" fill="#e8b923"/><text x="564" y="42" text-anchor="middle" font-weight="700" fill="#0f2142">4</text><text x="582" y="43" font-size="14" font-weight="700" fill="#1a3460">Logistics</text><text x="556" y="72">Truck dispatch and</text><text x="556" y="90">routes are updated</text><path d="M624 108V150" stroke="#8ba3cc" stroke-width="1.6" stroke-dasharray="4 4" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+        <rect x="10" y="152" width="694" height="56" rx="8" fill="#0f2142"/>
+        <text x="357" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#fae162">One shared model: the same orders, stock, lines and trucks</text>
+        <text x="357" y="196" text-anchor="middle" fill="#d4dff2">Every suite reads from it and writes to it, so a change in one suite reaches the others in seconds</text>
+      </svg>
+      <div>Figure 3. How one change ripples through the four DIOS suites</div>
+    </div>
+
+    <h3>3.4 Four Industries, One Kind of Problem</h3>
+    <p>A factory planner, a warehouse manager, a delivery dispatcher and a supermarket manager all live the same kind of day: many linked decisions, and far too many options to check by hand. That is why DIOS comes in four versions. Read down a column to follow one industry, or across a row to compare them:</p>
+    <style>
+      .ind{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:6px;margin:12px 0;font-size:13px;line-height:1.45}
+      .ind .hd{color:#fff;border-radius:8px 8px 0 0;padding:10px 10px 8px;display:flex;flex-direction:column;gap:4px}
+      .ind .hd b{font-size:14px}.ind .hd span{font-size:11.5px;opacity:.85}
+      .ind .rl{font-weight:700;color:var(--v700);padding:8px 4px;align-self:center}
+      .ind .c{background:var(--v50);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:8px 10px}
+      @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ind .rl{color:#fae162}}
+      :root[data-theme="dark"] .ind .rl{color:#fae162}
+      @media(max-width:700px){.ind{grid-template-columns:minmax(0,1fr)}.ind .rl,.ind .corner{display:none}.ind .hd{border-radius:8px;margin-top:10px}.ind .c::before{content:attr(data-l);display:block;font-weight:700;font-size:12px;color:var(--muted)}
+        .ind{display:flex;flex-direction:column}.ind>*{order:var(--o)}}
+    </style>
+    <div class="ind">
+      <div class="corner"></div><div class="hd" style="background:#1a3460;--o:0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V6h3l1 15z"/><path d="M8 17h2M13 17h2"/></svg><b>Manufacturing</b><span>Factories</span></div><div class="hd" style="background:#2f6fb5;--o:10"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Supply Chain</b><span>Stock and warehouses</span></div><div class="hd" style="background:#8a5a2b;--o:20"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Logistics</b><span>Trucks and delivery</span></div><div class="hd" style="background:#b8860b;--o:30"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M4 9h16v11H4zM9 20v-6h6v6"/></svg><b>Retail</b><span>Shops and hypermarkets</span></div><div class="rl">The daily headache</div><div class="c" data-l="The daily headache" style="--c:#1a3460;--o:1">Many products, few lines; switching products wastes time</div><div class="c" data-l="The daily headache" style="--c:#2f6fb5;--o:11">Too much stock ties up cash; too little loses sales</div><div class="c" data-l="The daily headache" style="--c:#8a5a2b;--o:21">Trucks, drivers and delivery windows that change all day</div><div class="c" data-l="The daily headache" style="--c:#b8860b;--o:31">Right staff, stock and prices in every store, every day</div><div class="rl">What it decides</div><div class="c" data-l="What it decides" style="--c:#1a3460;--o:2">Which product on which line, in what order; batch sizes; crews; when to do maintenance</div><div class="c" data-l="What it decides" style="--c:#2f6fb5;--o:12">How much stock, where; when to reorder; how to ship; safety stock</div><div class="c" data-l="What it decides" style="--c:#8a5a2b;--o:22">Which truck carries what; stop order; driver shifts; early delay warnings</div><div class="c" data-l="What it decides" style="--c:#b8860b;--o:32">Staff per shift; store orders; markdowns; promotions</div><div class="rl">Data it needs</div><div class="c" data-l="Data it needs" style="--c:#1a3460;--o:3">Orders and deadlines, machine speeds, changeover times, shifts, sensor readings</div><div class="c" data-l="Data it needs" style="--c:#2f6fb5;--o:13">Past sales, supplier lead times, storage and transport costs</div><div class="c" data-l="Data it needs" style="--c:#8a5a2b;--o:23">Addresses and time windows, truck sizes, road times, driver hours</div><div class="c" data-l="Data it needs" style="--c:#b8860b;--o:33">Sales per store per hour, stock and expiry dates, staff availability</div><div class="rl">Maths behind it</div><div class="c" data-l="Maths behind it" style="--c:#1a3460;--o:4">Scheduling with changeovers, lot sizing, maintenance planning</div><div class="c" data-l="Maths behind it" style="--c:#2f6fb5;--o:14">Order quantity, safety stock, multi-warehouse inventory, supplier selection</div><div class="c" data-l="Maths behind it" style="--c:#8a5a2b;--o:24">Vehicle routing with time windows, load and driver planning</div><div class="c" data-l="Maths behind it" style="--c:#b8860b;--o:34">Shift scheduling, newsvendor ordering, markdown planning</div>
+    </div>
+    <div class="callout"><strong>Good first fits in Egypt:</strong> food and dairy, textiles, glass and ceramics, plastics, pharmaceuticals and CNC workshops. All have several lines, many products and costly changeovers, which is where scheduling pays most.</div>
+
+    <h2 id="s4"><span class="n">4.</span> How DIOS Works, Step by Step</h2>
+    <p>Makkook's product demo shows the whole journey for a cheese maker with 3 plants and 38 production lines, from raw company data to a plan a manager can approve, in seven steps:</p>
+    <div class="fig">
+      <svg viewBox="0 0 720 330" role="img" aria-label="DIOS pipeline in seven steps from company data to decisions" font-family="Segoe UI,system-ui,sans-serif">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8ba3cc"/></marker></defs>
+        <g fill="none" stroke="#8ba3cc" stroke-width="1.6">
+          <path d="M168 70H184" marker-end="url(#ah)"/><path d="M344 70H360" marker-end="url(#ah)"/><path d="M520 70H536" marker-end="url(#ah)"/>
+          <path d="M616 116V170" marker-end="url(#ah)"/>
+          <path d="M536 216H520" marker-end="url(#ah)"/><path d="M360 216H344" marker-end="url(#ah)"/>
+          <path d="M264 262V296H440V264" marker-end="url(#ah)"/>
+        </g>
+        <g font-size="12" fill="#1a1f36">
+          <rect x="8" y="24" width="160" height="92" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/>
+          <text x="20" y="48" font-size="14" font-weight="700" fill="#1a3460">1. Connect</text><text x="20" y="70">Reads SAP read-only</text><text x="20" y="86">13 tables</text><text x="20" y="102">283,666 rows</text>
+          <rect x="184" y="24" width="160" height="92" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/>
+          <text x="196" y="48" font-size="14" font-weight="700" fill="#1a3460">2. Map and unify</text><text x="196" y="70">Company field names</text><text x="196" y="86">mapped into 12</text><text x="196" y="102">standard blocks</text>
+          <rect x="360" y="24" width="160" height="92" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/>
+          <text x="372" y="48" font-size="14" font-weight="700" fill="#1a3460">3. Pick engines</text><text x="372" y="70">14 of a library of 52</text><text x="372" y="86">chained: make,</text><text x="372" y="102">stock, ship</text>
+          <rect x="536" y="24" width="160" height="92" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/>
+          <text x="548" y="48" font-size="14" font-weight="700" fill="#1a3460">4. Build model</text><text x="548" y="70">1.28M decisions</text><text x="548" y="86">2.12M rules</text><text x="548" y="102">4 weighted goals</text>
+          <rect x="536" y="170" width="160" height="92" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/>
+          <text x="548" y="194" font-size="14" font-weight="700" fill="#1a3460">5. Check</text><text x="548" y="216">Units, no clashing</text><text x="548" y="232">rules, 36-month</text><text x="548" y="248">backtest (2.1%)</text>
+          <rect x="360" y="170" width="160" height="92" rx="8" fill="#fff" stroke="#1a3460" stroke-width="1.5"/>
+          <text x="372" y="194" font-size="14" font-weight="700" fill="#1a3460">6. Solve</text><text x="372" y="216">CP-SAT and HiGHS</text><text x="372" y="232">right solver per job</text><text x="372" y="248">9 s to 142 s</text>
+          <rect x="184" y="170" width="160" height="92" rx="8" fill="#fef3c7" stroke="#e8b923" stroke-width="2.5"/>
+          <text x="196" y="194" font-size="14" font-weight="700" fill="#0f2142">7. Decide</text><text x="196" y="216">Plans sent out</text><text x="196" y="232">14 decisions for a</text><text x="196" y="248">manager to approve</text>
+        </g>
+        <text x="352" y="318" font-size="12" fill="#4a5568" text-anchor="middle">Something changes: re-plan from the last plan (warm start) in about 18 s</text>
+      </svg>
+      <div>Figure 4. The seven steps of DIOS, as shown in Makkook's product demo for a cheese maker with 3 plants</div>
+    </div>
+
+    <h3>4.1 Read the Company's Data</h3>
+    <p>First, DIOS reads what the company already records in <strong>SAP</strong>, its main business software. It only reads; it never changes anything. In the demo that was about 284,000 records, and they answer four simple questions:</p>
+    <style>
+      .share{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:12px 0 10px}
+      .share span{display:block}
+      .q4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:12px}
+      .q4>div{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px 12px;background:var(--v50)}
+      .q4 b{font-size:24px;line-height:1.1;color:var(--ink)}
+      .q4 h4{margin:4px 0 2px;font-size:14px;color:var(--ink)}
+      .q4 span{font-size:13px;color:var(--muted)}
+    </style>
+    <div class="share" role="img" aria-label="Share of records: machines 75%, customers 14%, stock 8%, suppliers and trucks 2%">
+      <span style="width:75.2%;background:#1a3460"></span><span style="width:14.5%;background:#2f6fb5"></span><span style="width:8.4%;background:#c99a12"></span><span style="width:2%;background:#8a5a2b"></span>
+    </div>
+    <div class="q4"><div style="--c:#1a3460"><b>75%</b><h4>How do the machines run?</h4><span>Speeds, stops and breakdowns</span></div><div style="--c:#2f6fb5"><b>14%</b><h4>What do customers want?</h4><span>Orders, deliveries and due dates</span></div><div style="--c:#c99a12"><b>8%</b><h4>What is in stock?</h4><span>Products, batches and quality tests</span></div><div style="--c:#8a5a2b"><b>2%</b><h4>What comes in and goes out?</h4><span>Suppliers, purchases and trucks</span></div></div>
+    <div class="callout"><strong>What this tells us:</strong> three quarters of the data is about the machines themselves, so DIOS plans around how the lines really run, not just around a sales plan.</div>
+
+    <h3>4.2 Translate It into One Language</h3>
+    <p>There is one small problem before the real work starts: every company speaks its own language. One calls a product a <code>MaterialCode</code>, another an <code>ItemNo</code>. So DIOS acts as a translator, turning each company's names into its own standard words:</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Company field (SAP)</th><th>DIOS field</th><th>Company field (SAP)</th><th>DIOS field</th></tr></thead>
+      <tbody>
+        <tr><td><code>SalesOrderNo</code></td><td><code>so_id</code></td><td><code>RequestedShipDate</code></td><td><code>ship_date</code></td></tr>
+        <tr><td><code>CustomerName</code></td><td><code>client_name</code></td><td><code>ProdLine</code></td><td><code>line_id</code></td></tr>
+        <tr><td><code>MaterialCode</code></td><td><code>sku_id</code></td><td><code>Vendor</code></td><td><code>supplier</code></td></tr>
+        <tr><td><code>OrderQty</code></td><td><code>qty</code></td><td><code>ShelfLifeDays</code></td><td><code>shelf_life</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>DIOS also checks that every order points to a real product and customer, and keeps a link from every number back to its source record. This translation is what lets one set of engines serve many different companies.</p>
+
+    <h3>4.3 Pick the Right Engines</h3>
+    <p>Now the real work begins, behind the screen. DIOS does not write a new model from scratch for every company. It keeps a library of 52 ready-made engines, each one a maths model for one kind of decision, and picks the ones it needs, like choosing LEGO bricks. For the cheese maker it picked 14 and lined them up in a chain: <strong>production, then inventory, then distribution</strong>. Each hands its plan to the next, and a problem found further down the chain can send changes back.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Engine</th><th>What it decides</th><th>Classic maths problem behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Strategic production and capacity planning</td><td>How much each plant and line can make in the coming weeks</td><td>Capacity planning (LP/MIP)</td></tr>
+        <tr><td>Lot sizing and BOM planning</td><td>Batch sizes and the ingredients each needs</td><td>Capacitated lot sizing (MIP)</td></tr>
+        <tr><td>Production scheduling and sequencing</td><td>The exact order of runs on each line</td><td>Scheduling with changeovers (CP)</td></tr>
+        <tr><td>Campaign and product family planning</td><td>Grouping similar products to cut switching time</td><td>Sequencing by product family</td></tr>
+        <tr><td>Maintenance-aware production planning</td><td>Planning around servicing and likely breakdowns</td><td>Maintenance scheduling (MIP)</td></tr>
+        <tr><td>Quality-integrated planning</td><td>Building quality tests and holds into the plan</td><td>Extra rules in the plan</td></tr>
+        <tr><td>Material and perishables management</td><td>Using ingredients before they expire</td><td>Shelf-life rules, newsvendor</td></tr>
+        <tr><td>Energy optimization</td><td>Avoiding expensive peak-energy hours</td><td>Time-of-use scheduling</td></tr>
+        <tr><td>Multi-site coordination</td><td>Sharing work across the 3 plants</td><td>Network flow (LP)</td></tr>
+        <tr><td>Demand forecasting and sensing</td><td>Predicting what customers will order</td><td>Machine learning, feeds the others</td></tr>
+        <tr><td>Inventory optimization</td><td>How much finished stock to hold</td><td>Inventory control, safety stock</td></tr>
+        <tr><td>Procurement and supplier optimization</td><td>What to buy, from whom, and when</td><td>Supplier selection (MIP)</td></tr>
+        <tr><td>Distribution planning</td><td>What goes on which truck, and when</td><td>Transportation / routing (LP, CP)</td></tr>
+        <tr><td>Real-time re-optimization (MES layer)</td><td>Re-planning on the floor when something changes</td><td>Warm-start re-solve</td></tr>
+      </tbody>
+      <caption>The maths column is this report's reading of the engine names; Makkook has not published how each engine is built.</caption>
+    </table>
+    </div>
+
+    <h3>4.4 Set the Rules and Goals</h3>
+    <div class="cards wide">
+      <div class="card"><b>61 hard rules · 23 soft rules</b><p>Hard rules can never be broken: shelf life, cleaning (CIP) windows, which product can run on which line, the cold chain, labour limits. Soft rules are preferences that can bend if keeping them costs too much.</p></div>
+      <div class="card"><b>4 weighted goals</b><p>OTIF (on time, in full), fewer changeovers, lower inventory, higher margin. The weights are the "Strategy Control lever": a manager turns the dial and the whole plan changes, with no programming.</p></div>
+    </div>
+
+    <h3>4.5 Build the Model</h3>
+    <div class="cards">
+      <div class="card"><b>1,284,900</b><span>Decision variables</span></div>
+      <div class="card"><b>2,118,340</b><span>Constraints (rules)</span></div>
+      <div class="card"><b>4 weeks</b><span>Rolling horizon, 15-minute slots</span></div>
+    </div>
+    <p>Why so many? Cut four weeks into 15-minute slots and you get 2,688 slots. Multiply by 38 lines and there are already about 102,000 places to fill, before even asking which of 1,653 products should go in each one. No person could check them all; a solver can.</p>
+
+    <h3>4.6 Check Before Trusting</h3>
+    <p>Before anyone sees a plan, DIOS makes sure the model matches reality:</p>
+    <ul>
+      <li><strong>Units consistent:</strong> litres, kilograms, cartons and pallets never mixed up</li>
+      <li><strong>Feasibility proven:</strong> a simpler "relaxed" version is solved first to prove the rules don't clash</li>
+      <li><strong>Backtest on 36 months:</strong> the model rebuilds the company's real past plans to within 2.1%</li>
+      <li><strong>Data errors found:</strong> 9 errors in the company's data surfaced by the solver and fixed in SAP</li>
+    </ul>
+
+    <h3>4.7 Solve and Re-plan</h3>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Job</th><th>Solver</th><th>Time</th><th>Why this solver</th></tr></thead>
+      <tbody>
+        <tr><td>Weekly schedule, 38 lines × 4 weeks</td><td>CP-SAT</td><td>142 s</td><td>Built for order-and-timing puzzles</td></tr>
+        <tr><td>Lot sizing</td><td>HiGHS MIP</td><td>61 s</td><td>Mixes whole-number batches with amounts</td></tr>
+        <tr class="best"><td>Re-solve after a change (warm start)</td><td>CP-SAT</td><td>18 s</td><td>Starts from the last good plan, so it is fast</td></tr>
+        <tr><td>Distribution plan</td><td>HiGHS LP</td><td>9 s</td><td>Amounts only: the fastest kind of maths</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Here is a surprising part of the story: CP-SAT comes from Google's free OR-Tools, and HiGHS is free and open source. The engines behind DIOS appear to run on the same tools any student can download today.</p>
+
+    <h2 id="s5"><span class="n">5.</span> The Maths Behind It: Operations Research</h2>
+    <p>The maths inside DIOS has a long history. It was born during the Second World War to plan supplies and convoys, and it has been quietly running airlines, refineries and delivery companies ever since. Its name is <strong>operations research (OR)</strong>: using mathematical models to make better decisions about how to run things. If machine learning asks "what will happen?", OR asks "what should we do about it?".</p>
+
+    <h3>5.1 Every Decision Is a Small Maths Puzzle</h3>
+    <p>Every planning puzzle has the same three pieces: the <strong>choices</strong> the computer can make, the <strong>goal</strong> it is chasing (lowest cost, fewest late orders), and the <strong>rules</strong> it must never break. A solver then searches through the possibilities until it finds the best one. The puzzles come in four families:</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Family</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Linear programming (LP)</td><td>All choices are amounts that can be split (litres, tonnes); fastest to solve</td></tr>
+        <tr><td>Mixed-integer programming (MIP)</td><td>Some choices are whole numbers or yes/no; solved with branch and bound</td></tr>
+        <tr><td>Constraint programming (CP)</td><td>Order-and-timing puzzles: what goes first, what cannot overlap</td></tr>
+        <tr><td>Heuristics</td><td>Smart shortcuts that find a very good plan fast, without proof it is the best</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>5.2 Example Models</h3>
+
+    <p><strong>Factory: which job runs on which machine, and when.</strong> The choice <i>x</i> is 1 if job <i>j</i> runs on machine <i>m</i> at hour <i>t</i>, else 0.</p>
+    <div class="eq">min Σ<sub>j,m,t</sub> ( c<sub>j,m</sub> + λ · p̂<sub>m</sub> ) · x<sub>j,m,t</sub></div>
+    <div class="eq">Σ<sub>m,t</sub> x<sub>j,m,t</sub> = 1 &nbsp;(each job once) &nbsp;&nbsp;·&nbsp;&nbsp; Σ<sub>j</sub> x<sub>j,m,t</sub> ≤ 1 &nbsp;(one job per machine per hour)</div>
+    <p>c is the cost of a job on a machine, p̂ the forecast chance the machine fails (from machine learning), λ how much that risk matters.</p>
+
+    <p><strong>Stock: how much to order each time</strong> (Economic Order Quantity), and safety stock.</p>
+    <div class="eq">Q* = √( 2 · D · S / H ) &nbsp;&nbsp;&nbsp;&nbsp; SS = z · σ<sub>d</sub> · √L</div>
+    <p>With yearly demand D = 12,000, order cost S = EGP 500 and storage cost H = EGP 12: Q* = <strong>1,000 units per order</strong>. With daily variation σ = 20, lead time L = 9 days and z = 1.65 (about 95% cover): SS = <strong>99 units</strong>.</p>
+
+    <p><strong>Delivery: the shortest set of routes</strong> (Vehicle Routing Problem with Time Windows).</p>
+    <div class="eq">min Σ<sub>k</sub> Σ<sub>i,j</sub> d<sub>ij</sub> · x<sub>ijk</sub> &nbsp;&nbsp; with &nbsp; Σ q<sub>i</sub> ≤ Q<sub>k</sub> &nbsp;and&nbsp; a<sub>i</sub> ≤ t<sub>i</sub> ≤ b<sub>i</sub></div>
+    <p>Minimise total distance; no truck carries more than its capacity; every customer is reached within their time window. Delay forecasts change the road times.</p>
+
+    <p><strong>Retail: staff per shift, and fresh stock</strong> (newsvendor rule).</p>
+    <div class="eq">min Σ<sub>s</sub> w<sub>s</sub> n<sub>s</sub> &nbsp; with &nbsp; Σ n<sub>s</sub> ≥ ⌈ D̂<sub>h</sub> / r ⌉ &nbsp;&nbsp;&nbsp;&nbsp; critical ratio = (p − c) / (p − s)</div>
+    <p>180 customers forecast at 6 pm and 40 served per cashier an hour needs at least <strong>5 staff</strong>. Bread selling at EGP 10, costing 6, leftovers worth 2: ratio 0.5, so order a typical day's demand.</p>
+
+    <div class="callout"><strong>Predict, then optimize:</strong> in every model one number comes from a forecast (failure chance, road times, shop traffic). Machine learning supplies the inputs; optimization makes the decision.</div>
+
+    <h3>5.3 What Makkook Adds, and Proof It Works</h3>
+    <p>So if the maths is old, what is new? The answer is <strong>speed and ease</strong>. DIOS builds the models from a company's own data, lets managers change rules and priorities without calling a programmer, checks every plan against the past, and re-plans in moments when something changes.</p>
+    <p>We already know this kind of maths works at scale. The delivery company UPS uses it to decide the order of every driver's stops, and it saves an enormous amount of driving, fuel and money every year.</p>
+    <div class="callout"><strong>The lesson from UPS:</strong> the maths turned out to be the easy part. The hard part was getting people to trust the plans and use them, so every plan has to be easy to understand.</div>
+
+    <h2 id="s6"><span class="n">6.</span> One Use Case, Step by Step</h2>
+    <p>To see how DIOS works in detail, we took one real-world use case and ran it through our own small version, <strong>mini-DIOS</strong>, built with free tools. Every chart below is real output from that run on made-up data.</p>
+    <style>
+      .uc{background:var(--v900);color:#e6ecf9;border-radius:10px;padding:16px 18px;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+      .uc div b{display:block;font-size:22px;color:#fae162;line-height:1.2}.uc div span{font-size:12.5px;opacity:.85}
+      .st{display:grid;grid-template-columns:40px minmax(0,.8fr) minmax(0,1.6fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+      .st-n{width:34px;height:34px;border-radius:50%;background:var(--v500);color:#0f2142;font-weight:700;display:flex;align-items:center;justify-content:center}
+      .st-t h4{margin:4px 0 4px;font-size:15px;color:var(--ink)}.st-t p{font-size:13.5px;margin:0;color:var(--muted)}
+      .cap{font-size:12px;color:var(--muted);margin-top:6px}
+      .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--v50);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px}
+      .chips .bad{background:#fde2e1;border-color:#f3a5a0;color:#8a1c14}
+      .fc{display:flex;gap:10px;align-items:flex-end;height:130px}.fc div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px}
+      .fc b{display:block;width:70%;background:#1a3460;border-radius:4px 4px 0 0}.fc span{font-weight:600;margin-top:3px}.fc small{color:var(--muted)}
+      .heat{font-size:12.5px;margin:0}.heat th{background:none;color:var(--ink);padding:4px 6px;font-weight:600;white-space:nowrap}.heat td{text-align:center;padding:5px 6px;border:2px solid var(--bg)}
+      .gt{font-size:11px}.gt-ax,.gt-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center}
+      .gt-ax div{position:relative;height:16px;border-bottom:1px solid var(--line)}.gt-ax i{position:absolute;font-style:normal;color:var(--muted)}
+      .gt-row{margin-top:6px}.gt-row span{font-weight:700;color:var(--ink)}.gt-row>div{position:relative;height:26px;background:var(--v50);border-radius:4px}
+      .gt-row b{position:absolute;top:2px;bottom:2px;border-radius:3px;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+      .gt-row b.late{box-shadow:inset 0 -4px 0 #e03b2f}.gt-row b.mv{outline:2.5px solid #e8b923;outline-offset:-1px}
+      .gt-row b.dn{background:repeating-linear-gradient(45deg,#e03b2f33,#e03b2f33 4px,#e03b2f66 4px,#e03b2f66 8px);color:#8a1c14}
+      .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin:8px 0 0}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+      .ask{border:2px solid var(--v500);border-radius:10px;padding:12px 14px;background:var(--bg)}.ask b{color:var(--ink)}.ask p{font-size:13.5px;margin:6px 0 10px}
+      .ask div{display:flex;gap:8px}.ask span{padding:6px 12px;border-radius:6px;border:1px solid var(--line);font-size:13px}.ask .ok{background:var(--v700);color:#fff;border-color:var(--v700)}
+      .tl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 18px minmax(0,2fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+      .tl-l{font-weight:700;color:var(--ink)}.tl-p span{background:var(--v50);border:1px dashed var(--v200);border-radius:6px;padding:3px 8px;display:inline-block}
+      .tl-a{color:var(--v500);font-weight:700}.tl-x{display:flex;flex-wrap:wrap;gap:6px}.tl-x span{background:var(--v700);color:#fff;border-radius:6px;padding:3px 8px}
+      .tlh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 18px minmax(0,2fr);gap:10px;font-size:12px;color:var(--muted);font-weight:700}
+      @media(max-width:700px){.st{grid-template-columns:34px minmax(0,1fr)}.st-v{grid-column:1/-1}.tl,.tlh{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl-a,.tlh span:nth-child(3){display:none}.tl-x{grid-column:1/-1}}
+    </style>
+    <div class="uc">
+      <div><b>3 lines</b><span>L1, L2, L3</span></div>
+      <div><b>6 products</b><span>White cheese and tub cheese</span></div>
+      <div><b>14 orders</b><span>Due over the next 4 days</span></div>
+      <div><b>Monday 8 a.m.</b><span>Line L1 breaks for 8 hours</span></div>
+    </div>
+
+    <h3>6.1 The Use Case in Six Steps</h3>
+    <div class="st"><div class="st-n">1</div><div class="st-t"><h4>Read and check the data</h4><p>DIOS pulls orders, products, lines and 12 weeks of sales history. One order points to a product that does not exist, so it is stopped before it can spoil the plan.</p></div><div class="st-v"><div class="chips"><span>14 orders</span><span>6 products</span><span>3 lines</span><span>12 weeks of sales</span><span class="bad">SO9999: unknown product WC2L → blocked</span></div></div></div><div class="st"><div class="st-n">2</div><div class="st-t"><h4>Forecast demand</h4><p>The forecast engine predicts the next 4 weeks for every product. Weeks 3 and 4 fall in Ramadan, so demand is lifted by 30%.</p></div><div class="st-v"><div class="fc"><div><b style="height:77%;"></b><span>12,249</span><small>Week 1</small></div><div><b style="height:77%;"></b><span>12,249</span><small>Week 2</small></div><div><b style="height:100%;background:#e8b923"></b><span>15,924</span><small>Week 3</small></div><div><b style="height:100%;background:#e8b923"></b><span>15,924</span><small>Week 4</small></div></div><div class="cap">Forecast for White 1 L cartons · gold = Ramadan weeks</div></div></div><div class="st"><div class="st-n">3</div><div class="st-t"><h4>Decide batch sizes</h4><p>The lot-sizing engine (a MIP solved by HiGHS) decides how much of each product to make each week. Setting up a run is expensive, so it makes some products every other week in bigger batches and builds stock before Ramadan.</p></div><div class="st-v"><div class="scroll"><table class="heat"><tr><th></th><th>Wk 1</th><th>Wk 2</th><th>Wk 3</th><th>Wk 4</th></tr><tr><th>Tub 250 g</th><td style="background:rgba(26,52,96,0.34);color:var(--ink)">10.6k</td><td style="background:rgba(26,52,96,0.34);color:var(--ink)">10.6k</td><td style="background:rgba(26,52,96,0.42);color:var(--ink)">13.7k</td><td style="background:rgba(26,52,96,0.42);color:var(--ink)">13.7k</td></tr><tr><th>Tub 500 g</th><td style="background:rgba(26,52,96,0.34);color:var(--ink)">10.4k</td><td style="background:rgba(26,52,96,0.34);color:var(--ink)">10.4k</td><td style="background:rgba(26,52,96,0.41);color:var(--ink)">13.6k</td><td style="background:rgba(26,52,96,0.41);color:var(--ink)">13.6k</td></tr><tr><th>White 1 L</th><td style="background:rgba(26,52,96,0.38);color:var(--ink)">12.2k</td><td style="background:rgba(26,52,96,0.77);color:#fff">28.2k</td><td style="background:rgba(26,52,96,0.08);color:var(--ink)">–</td><td style="background:rgba(26,52,96,0.47);color:#fff">15.9k</td></tr><tr><th>White 1 L light</th><td style="background:rgba(26,52,96,0.34);color:var(--ink)">10.5k</td><td style="background:rgba(26,52,96,0.67);color:#fff">24.1k</td><td style="background:rgba(26,52,96,0.08);color:var(--ink)">–</td><td style="background:rgba(26,52,96,0.41);color:var(--ink)">13.6k</td></tr><tr><th>White 500 g</th><td style="background:rgba(26,52,96,0.59);color:#fff">20.9k</td><td style="background:rgba(26,52,96,0.08);color:var(--ink)">–</td><td style="background:rgba(26,52,96,0.75);color:#fff">27.2k</td><td style="background:rgba(26,52,96,0.08);color:var(--ink)">–</td></tr><tr><th>White 500 g light</th><td style="background:rgba(26,52,96,0.70);color:#fff">25.1k</td><td style="background:rgba(26,52,96,0.08);color:var(--ink)">–</td><td style="background:rgba(26,52,96,0.88);color:#fff">32.6k</td><td style="background:rgba(26,52,96,0.08);color:var(--ink)">–</td></tr></table></div><div class="cap">Units to make · darker = more · “–” = skip that week</div></div></div><div class="st"><div class="st-n">4</div><div class="st-t"><h4>Schedule the lines</h4><p>The scheduling engine (CP-SAT) puts every order on an allowed line and orders the runs so that similar products follow each other. Gaps between bars are changeovers.</p></div><div class="st-v"><div class="gt"><div class="gt-ax"><span></span><div><i style="left:0%">Day 1</i><i style="left:25%">Day 2</i><i style="left:50%">Day 3</i><i style="left:75%">Day 4</i></div></div><div class="gt-row"><span>L1</span><div><b class="br" style="left:0.00%;width:7.97%;background:#1a3460" title="SO1002 WC1L">1002</b><b class="br" style="left:8.14%;width:4.34%;background:#1a3460" title="SO1005 WC1L">1005</b><b class="br" style="left:12.66%;width:7.97%;background:#1a3460" title="SO1010 WC1L">1010</b><b class="br" style="left:20.80%;width:4.34%;background:#1a3460" title="SO1007 WC1L">1007</b><b class="br" style="left:25.31%;width:10.85%;background:#1a3460" title="SO1006 WC1L-LF">1006</b></div></div><div class="gt-row"><span>L2</span><div><b class="br" style="left:0.00%;width:7.73%;background:#2f6fb5" title="SO1008 WC500">1008</b><b class="br" style="left:7.90%;width:11.58%;background:#2f6fb5" title="SO1001 WC500">1001</b><b class="br" style="left:19.65%;width:8.68%;background:#2f6fb5" title="SO1014 WC500">1014</b><b class="br" style="left:28.51%;width:6.75%;background:#2f6fb5" title="SO1004 WC500-LF">1004</b><b class="br" style="left:35.43%;width:14.48%;background:#2f6fb5" title="SO1013 WC500">1013</b></div></div><div class="gt-row"><span>L3</span><div><b class="br" style="left:0.00%;width:21.70%;background:#c99a12" title="SO1011 TUB250">1011</b><b class="br late" style="left:21.88%;width:8.68%;background:#c99a12" title="SO1003 TUB250">1003</b><b class="br late" style="left:30.73%;width:20.26%;background:#c99a12" title="SO1009 TUB250">1009</b><b class="br" style="left:51.16%;width:18.82%;background:#c99a12" title="SO1012 TUB250">1012</b></div></div></div><div class="lg"><span><i style="background:#1a3460"></i>White cheese 1 L</span><span><i style="background:#2f6fb5"></i>White cheese 500 g</span><span><i style="background:#c99a12"></i>Tub cheese</span></div><div class="cap">Optimal plan found in 0.38 s · changeovers 110 min (manual plan: 250 min)</div></div></div><div class="st"><div class="st-n">5</div><div class="st-t"><h4>A line breaks: re-plan</h4><p>Monday 8 a.m.: line L1 is down for 8 hours. DIOS blocks that time and re-solves, starting from the last plan. Three orders swap lines; the rest stay where they were.</p></div><div class="st-v"><div class="gt"><div class="gt-ax"><span></span><div><i style="left:0%">Day 1</i><i style="left:25%">Day 2</i><i style="left:50%">Day 3</i><i style="left:75%">Day 4</i></div></div><div class="gt-row"><span>L1</span><div><b class="dn" style="left:0;width:8.33%" title="Line down">down</b><b class="br mv" style="left:8.33%;width:8.68%;background:#2f6fb5" title="SO1001 WC500">1001</b><b class="br late" style="left:17.80%;width:7.97%;background:#1a3460" title="SO1002 WC1L">1002</b><b class="br" style="left:26.18%;width:4.34%;background:#1a3460" title="SO1007 WC1L">1007</b><b class="br" style="left:30.69%;width:10.85%;background:#1a3460" title="SO1006 WC1L-LF">1006</b></div></div><div class="gt-row"><span>L2</span><div><b class="br mv" style="left:0.00%;width:10.62%;background:#1a3460" title="SO1010 WC1L">1010</b><b class="br mv" style="left:10.80%;width:5.80%;background:#1a3460" title="SO1005 WC1L">1005</b><b class="br late" style="left:17.38%;width:7.73%;background:#2f6fb5" title="SO1008 WC500">1008</b><b class="br" style="left:25.28%;width:8.68%;background:#2f6fb5" title="SO1014 WC500">1014</b><b class="br" style="left:34.13%;width:6.75%;background:#2f6fb5" title="SO1004 WC500-LF">1004</b><b class="br" style="left:85.52%;width:14.48%;background:#2f6fb5" title="SO1013 WC500">1013</b></div></div><div class="gt-row"><span>L3</span><div><b class="br" style="left:0.00%;width:8.68%;background:#c99a12" title="SO1003 TUB250">1003</b><b class="br late" style="left:8.85%;width:21.70%;background:#c99a12" title="SO1011 TUB250">1011</b><b class="br late" style="left:30.73%;width:20.26%;background:#c99a12" title="SO1009 TUB250">1009</b><b class="br" style="left:52.14%;width:18.82%;background:#c99a12" title="SO1012 TUB250">1012</b></div></div></div><div class="cap">New plan in about 4.5 s · outlined bars moved line · red edge = late</div></div></div><div class="st"><div class="st-n">6</div><div class="st-t"><h4>Ask a person</h4><p>Risky choices are not pushed out automatically. The planner gets one clear question and decides.</p></div><div class="st-v"><div class="ask"><b>Approval needed</b><p>Line L1 was down for 8 hours. 4 orders will be late, 427 minutes in total. The longest delay is order SO1011 (5 h 20 min).</p><div><span class="ok">Approve plan</span><span>Add overtime</span></div></div></div></div>
+
+    <h3>6.2 Recommended Tools for Production Scale</h3>
+    <p>The prototype uses the simplest free tools. A real system serving a factory every day needs sturdier ones for each part:</p>
+    <div class="tlh"><span>Part</span><span>In the prototype</span><span></span><span>Recommended for production</span></div>
+    <div class="tl"><div class="tl-l">Connect to company systems</div><div class="tl-p"><span>CSV files + pandas</span></div><div class="tl-a">→</div><div class="tl-x"><span>SAP OData / RFC connectors</span><span>Airbyte or Fivetran</span><span>Kafka + Debezium (live changes)</span></div></div><div class="tl"><div class="tl-l">Store and standardize data</div><div class="tl-p"><span>pandas tables</span></div><div class="tl-a">→</div><div class="tl-x"><span>PostgreSQL</span><span>TimescaleDB (machine data)</span><span>dbt (one standard model)</span></div></div><div class="tl"><div class="tl-l">Check data quality</div><div class="tl-p"><span>Python checks</span></div><div class="tl-a">→</div><div class="tl-x"><span>Great Expectations or Pandera</span></div></div><div class="tl"><div class="tl-l">Forecast</div><div class="tl-p"><span>4-week average</span></div><div class="tl-a">→</div><div class="tl-x"><span>LightGBM or XGBoost</span><span>StatsForecast</span><span>MLflow (track models)</span></div></div><div class="tl"><div class="tl-l">Optimize</div><div class="tl-p"><span>PuLP + HiGHS, CP-SAT</span></div><div class="tl-a">→</div><div class="tl-x"><span>OR-Tools CP-SAT</span><span>HiGHS</span><span>Pyomo (model layer)</span><span>Gurobi or CPLEX for very large MIPs</span></div></div><div class="tl"><div class="tl-l">Run and re-plan on events</div><div class="tl-p"><span>demo.py script</span></div><div class="tl-a">→</div><div class="tl-x"><span>Prefect, Airflow or Dagster</span><span>Kafka events trigger re-solve</span><span>Celery or RQ solver queue</span></div></div><div class="tl"><div class="tl-l">Serve and approve</div><div class="tl-p"><span>FastAPI</span></div><div class="tl-a">→</div><div class="tl-x"><span>FastAPI</span><span>React web app</span><span>Keycloak (sign-in and roles)</span><span>Audit log of approvals</span></div></div><div class="tl"><div class="tl-l">Deploy and monitor</div><div class="tl-p"><span>Laptop</span></div><div class="tl-a">→</div><div class="tl-x"><span>Docker + Kubernetes</span><span>Prometheus + Grafana</span></div></div>
+
+    <h2 id="s7"><span class="n">7.</span> Conclusion</h2>
+    <p>So what is DIOS, really? At its heart it is an operations research system with a modern delivery. The maths it relies on, for scheduling, batch sizes, stock, routes and staff, is decades old and proven at scale by companies like UPS. What Makkook brings is speed and reuse: one standard way to read data, a library of 52 engines put together for each client, rules and goals that managers set themselves, checks against years of history, and re-planning in seconds, with a person approving the big decisions.</p>
+    <p>And the most encouraging part of the story is that something similar can be built. Our mini-DIOS use case (Section 6) showed the whole chain working with free tools: it read and checked the data, forecast demand, sized the batches, scheduled the lines, flagged risky decisions for a person, and re-planned a breakdown in seconds. Turning that into a real product is mostly a matter of more engines, real data connections, testing against history and a friendly screen.</p>
+    <div class="callout">
+      <strong>Where the story goes next:</strong> the research is complete and a working prototype is ready (<code>mini-dios.zip</code>). The next chapter is to try it on one real factory's data. Until independent reports appear, Makkook's own results should be read as the company's claims.
+    </div>
+
+    <h2 id="s8"><span class="n">8.</span> Glossary</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Term</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Decision intelligence</td><td>Software that chooses and recommends actions, not just reports</td></tr>
+        <tr><td>Operations research (OR)</td><td>The science of using maths models to plan and run things well</td></tr>
+        <tr><td>Optimization</td><td>Finding the best option among very many</td></tr>
+        <tr><td>Solver</td><td>A ready-made maths engine that searches for the best plan</td></tr>
+        <tr><td>Constraint / objective</td><td>A rule the plan must obey / what "best" means</td></tr>
+        <tr><td>LP, MIP, CP</td><td>Linear, mixed-integer and constraint programming</td></tr>
+        <tr><td>Warm start</td><td>Re-planning from the last good plan, so it is faster</td></tr>
+        <tr><td>Backtest</td><td>Running the model on past data to see if it matches reality</td></tr>
+        <tr><td>OTIF</td><td>On time, in full</td></tr>
+        <tr><td>Changeover / CIP</td><td>Switching a line to another product / washing equipment in place</td></tr>
+        <tr><td>ERP, MES, SCADA, CRM</td><td>Business records, factory-floor tracking, machine control, customer records</td></tr>
+        <tr><td>SAP S/4HANA</td><td>A widely used ERP system</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="s9"><span class="n">9.</span> Sources</h2>
+    <ul>
+      <li><a href="https://makkook.ai">Makkook AI website</a></li>
+      <li><a href="https://developers.google.com/optimization">Google OR-Tools documentation</a> and <a href="https://highs.dev">HiGHS solver</a></li>
+      <li><a href="https://about.ups.com/gb/en/newsroom/press-releases/innovation-driven/ups-to-enhance-orion-with-continuous-delivery-route-optimization.html">UPS: ORION continuous delivery route optimisation</a></li>
+      <li><a href="https://ops.fhwa.dot.gov/publications/fhwahop19015/2018summary24.htm">US Federal Highway Administration: UPS ORION summary</a></li>
+      <li><a href="https://www.freightwaves.com/news/technology-ups-orion-defies-law-of-physics">FreightWaves: UPS' ORION software</a></li>
+      <li><a href="https://pubsonline.informs.org/do/10.1287/orms.2016.03.10/full/">INFORMS: ORION delivers success for UPS (Edelman Award, 2016)</a></li>
+      <li><a href="https://d3.harvard.edu/platform-digit/?p=5218">Harvard Digital Initiative: UPS, driving performance by optimizing driver behavior</a></li>
+      <li><a href="https://www.bsr.org/en/case-studies/center-for-technology-and-sustainability-orion-technology-ups">BSR: ORION technology adoption at UPS</a></li>
+      <li><a href="https://www2.deloitte.com/us/en/pages/operations/articles/predictive-maintenance-and-the-smart-factory.html">Deloitte: Predictive maintenance and the smart factory</a></li>
+    </ul>
+
+  </div>
+
+  <footer>
+    <div><b>Program</b><br>VioletPro Internship</div>
+    <div><b>Topic</b><br>Makkook AI &amp; DIOS</div>
+    <div><b>Deliverables</b><br>Report + mini-DIOS prototype</div>
+    <div><b>Report Date</b><br>December 23, 2026</div>
+  </footer>
+
+</div>
+</body>
+</html>

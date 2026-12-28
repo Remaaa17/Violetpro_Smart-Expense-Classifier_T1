@@ -17,14 +17,14 @@ function ConfidenceSlider() {
       </label>
       <div className="squares" role="img" aria-label={`${right} right answers, ${missed} wrong answers, ${asked} sent to the LLM, ${caught} of them mistakes`}>
         {Array.from({ length: TOTAL.sentences }, (_, i) => (
-          <i key={i} className={i < right ? 'ok' : i < kept ? 'bad' : i < kept + caught ? 'caught' : 'ask'} />
+          <i key={i} className={i < right ? 'ok' : i < kept ? 'bad' : i < kept + caught ? 'caught' : 'checked'} />
         ))}
       </div>
       <div className="legend">
         <span><i className="ok" />{right} answered, right</span>
         <span><i className="bad" />{missed} answered, wrong</span>
         <span><i className="caught" />{caught} mistakes stopped in time</span>
-        <span><i className="ask" />{asked - caught} right, but checked anyway</span>
+        <span><i className="checked" />{asked - caught} right, but checked anyway</span>
       </div>
       <p className="note">
         {limit === 70

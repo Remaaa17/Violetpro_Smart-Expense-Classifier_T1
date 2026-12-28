@@ -133,11 +133,11 @@ h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); line-height: 1.05; }
 .slider b { color: var(--gold2); font-size: 1.3rem; }
 .slider input { width: 100%; margin: .6rem 0 1rem; accent-color: var(--gold); cursor: pointer; }
 .squares { display: grid; grid-template-columns: repeat(29, 1fr); gap: 3px; margin-bottom: 1rem; }
-.squares i { aspect-ratio: 1; border-radius: 2px; transition: background .3s; }
+.squares i { min-width: 0; aspect-ratio: 1; border-radius: 2px; transition: background .3s; }
 i.ok { background: var(--green); }
 i.bad { background: var(--red); }
 i.caught { background: var(--gold); }
-i.ask { background: #5a6d96; }
+i.checked { background: #5a6d96; }
 
 /* ---------- Try it ---------- */
 .live form { display: flex; gap: .7rem; align-items: stretch; }
@@ -260,3 +260,34 @@ i.ask { background: #5a6d96; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; transition-delay: 0s !important; }
 }
+
+/* ---------- Architecture ---------- */
+.arch-grid { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 2.2rem; align-items: start; }
+.arch-col { position: relative; display: grid; gap: .7rem; }
+.arch-col h3 { margin: 0 0 .2rem; font-size: 1.05rem; color: var(--gold2); }
+.arch-col:not(:last-child)::after { content: "→"; position: absolute; top: 45%; right: -1.75rem; color: var(--gold); font-size: 1.4rem; font-weight: 700; }
+.arch-card { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.arch-card b, .arch-steps b { display: block; }
+.arch-card span, .arch-steps span { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.arch-main { padding: 1.1rem; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 12px; background: var(--deep); }
+.arch-steps { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.arch-steps li { position: relative; padding: .65rem .9rem .65rem 2.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); counter-increment: step; }
+.arch-steps li::before { content: counter(step); position: absolute; left: .8rem; top: .7rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--gold); color: var(--v900, #0f2142); font-weight: 700; font-size: .85rem; }
+.arch-branch { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: .55rem; padding-top: .9rem; border-top: 2px dashed var(--line); }
+.arch-branch .yes { border-left: 4px solid var(--green); }
+.arch-branch .no { border-left: 4px solid var(--gold); }
+.arch-branch .back { border-left: 4px solid #5b82c6; }
+.arch-branch .unclear { border-left: 4px solid var(--muted); }
+.arch-guard { margin: .8rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.arch code { color: var(--gold2); font-size: .85em; overflow-wrap: anywhere; }
+.arch-measured { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.6rem; }
+.arch-measured > div { padding: .8rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; background: var(--card); }
+.arch-measured b { display: block; color: var(--gold2); font-size: 1.7rem; line-height: 1.1; }
+.arch-measured span { color: var(--muted); font-size: .88rem; }
+.arch-measured p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .82rem; }
+@media (max-width: 900px) {
+  .arch-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .arch-col:not(:last-child)::after { content: "↓"; top: auto; bottom: -1.5rem; right: 50%; }
+  .arch-measured { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) { .arch-branch { grid-template-columns: 1fr; } }

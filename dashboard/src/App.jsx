@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Chapter from './components/Chapter'
+import Architecture from './components/Architecture'
 import ConfidenceSlider from './components/ConfidenceSlider'
 import DataExplorer from './components/DataExplorer'
 import Hero from './components/Hero'
@@ -14,7 +15,7 @@ import './App.css'
 
 const CHAPTERS = [
   ['start', 'Start'], ['journey', 'Journey'], ['data', 'Data'], ['models', 'Models'], ['truth', 'The truth'],
-  ['final', 'Final model'], ['live', 'Try it'], ['products', 'Products'], ['lessons', 'Lessons']
+  ['final', 'Final model'], ['live', 'Try it'], ['arch', 'Architecture'], ['products', 'Products'], ['lessons', 'Lessons']
 ]
 
 const go = (index) => document.getElementById(CHAPTERS[index]?.[0])?.scrollIntoView()
@@ -83,6 +84,10 @@ function App() {
 
         <Chapter id="live" tag="Live" title="Watch one sentence go through" text="Type it, say it, or choose an example. Qwen checks the spelling of unknown words, our model chooses the category, and a second LLM helps only when the model is less than 70% sure.">
           <LivePipeline />
+        </Chapter>
+
+        <Chapter id="arch" tag="Architecture" title="How the system fits together" text="One API and one model behind every product. The LLMs only help where our model is unsure.">
+          <Architecture />
         </Chapter>
 
         <Chapter id="products" tag="The products" title="One model, five ways to use it">

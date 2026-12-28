@@ -323,3 +323,38 @@ def test_groq_calls_are_counted(monkeypatch):
     usage.create(Client(), model="other")  # each model has its own budget
     monkeypatch.setattr(usage, "DAILY_LIMIT", 0)  # 0 means no limit
     usage.create(Client(), model="m")
+
+
+def test_money_questions(monkeypatch):
+    from types import SimpleNamespace
+
+    from src import llm
+
+    sent = {}
+
+    def fake_create(client, **request):
+        sent.update(request)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=" Yes, it fits. "))])
+
+    monkeypatch.setattr(llm.usage, "create", fake_create)
+    facts = {"spent_this_month": 1700, "budgets": [{"name": "Monthly budget", "left": 800}]}
+    assert llm.MoneyAdvisor("gsk_test").ask("Can I afford 600 EGP?", facts) == "Yes, it fits."
+    assert json.loads(sent["messages"][1]["content"]) == {"question": "Can I afford 600 EGP?", "facts": facts}
+    assert llm.MoneyAdvisor(None).ask("Can I afford 600 EGP?", facts) is None
+
+    def broken(client, **request):
+        raise llm.usage.BudgetReached("no calls left today")
+
+    monkeypatch.setattr(llm.usage, "create", broken)
+    assert llm.MoneyAdvisor("gsk_test").ask("Can I afford 600 EGP?", facts) is None
+
+
+def test_ask_api(monkeypatch):
+    monkeypatch.setattr(config, "GROQ_API_KEY", None)
+    with TestClient(app) as api:
+        reply = api.post("/api/v1/ask", json={"question": "Can I afford 600 EGP?", "facts": {"spent_this_month": 1700}})
+        assert reply.status_code == 200 and reply.json() == {"success": True, "answer": None, "status": "unavailable"}
+        api.app.state.advisor.ask = lambda question, facts: "Yes."
+        assert api.post("/api/v1/ask", json={"question": "x", "facts": {}}).json()["answer"] == "Yes."
+        assert api.post("/api/v1/ask", json={"question": "x", "facts": {"a": "b" * 6000}}).status_code == 422
+        assert api.post("/api/v1/ask", json={"question": "", "facts": {}}).status_code == 422

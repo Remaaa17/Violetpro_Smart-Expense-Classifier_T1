@@ -96,9 +96,13 @@ class _VoiceButtonState extends State<VoiceButton> {
           tooltip: _listening ? 'Stop' : 'Speak',
           iconSize: 24,
           style: IconButton.styleFrom(
-            minimumSize: const Size(48, 48),
-            backgroundColor: _listening ? Brand.red : Brand.navyLight,
-            foregroundColor: Brand.ink,
+            minimumSize: const Size(52, 52),
+            backgroundColor: _listening ? Brand.redText : Brand.card,
+            foregroundColor: _listening ? Colors.white : Brand.navy,
+            side: BorderSide(
+              width: 2,
+              color: _listening ? Brand.redText : Brand.navy,
+            ),
           ),
           icon: Icon(_listening ? Icons.stop : Icons.mic),
           onPressed: _toggle,

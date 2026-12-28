@@ -10,6 +10,9 @@ enum Help {
   unclear,
   unavailable,
   disabled,
+
+  /// The user chose this category for the same sentence before. Only in the app.
+  user,
 }
 
 /// The answer for one expense.
@@ -64,6 +67,24 @@ class Prediction {
   final bool onServer;
 
   bool get isSure => category != null && confidence >= sure;
+
+  /// The same answer with the category the user chose before.
+  Prediction chosenByUser(String userCategory) => Prediction(
+        text: text,
+        correctedText: correctedText,
+        corrections: corrections,
+        category: userCategory,
+        message: message,
+        confidence: confidence,
+        language: language,
+        top3: top3,
+        keyWords: keyWords,
+        milliseconds: milliseconds,
+        modelCategory: modelCategory,
+        help: Help.user,
+        spelledByLlm: spelledByLlm,
+        onServer: onServer,
+      );
 
   Prediction withText(
     String text,

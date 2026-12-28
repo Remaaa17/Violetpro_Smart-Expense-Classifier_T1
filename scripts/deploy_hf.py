@@ -5,7 +5,8 @@ Publish the project to a Hugging Face Space: the API and the dashboard, as in Do
   hf auth login                                       # token with "write" access
   python -m scripts.deploy_hf YOUR_NAME/smart-expense-classifier
 
-Then add GROQ_API_KEY in the Space: Settings > Variables and secrets > New secret.
+The Groq key in .env is saved in the Space as a private secret, never uploaded as a file.
+Without a key there, add GROQ_API_KEY in the Space: Settings > Variables and secrets > New secret.
 
 Docker Spaces need a paid account, so this uses Gradio with the free ZeroGPU hardware (huggingface/app.py).
 With a paid account, add --docker to upload the Dockerfile instead.
@@ -66,6 +67,16 @@ def main():
     elif not api.repo_exists(repo, repo_type="space"):
         api.create_repo(repo, repo_type="space", space_sdk="gradio", space_hardware="zero-a10g")
     api.upload_folder(repo_id=repo, repo_type="space", folder_path=UPLOAD, commit_message="Update the project")
+    import os
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
+    key = os.getenv("GROQ_API_KEY", "").strip()
+    if key:
+        api.add_space_secret(repo, "GROQ_API_KEY", key)  # private: only the Space can read it
+        print("GROQ_API_KEY saved as a secret in the Space.")
+    else:
+        print("No GROQ_API_KEY in .env: the Space runs without the LLMs.")
     print(f"Uploaded. Watch the build at https://huggingface.co/spaces/{repo}")
 
 

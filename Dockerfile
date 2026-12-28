@@ -15,10 +15,14 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 
+# Security fixes for the Debian system packages of the base image.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 COPY api/requirements.txt ./
+# setuptools 78.1.1 or newer fixes CVE-2025-47273 found by Docker Scout.
 # For slow connections: the newer pip resumes a broken download, and the cache keeps finished files.
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install --timeout 120 --retries 20 "pip>=25.2" && \
+    pip install --timeout 120 --retries 20 "pip>=25.2" "setuptools>=78.1.1" && \
     pip install --timeout 120 --resume-retries 50 -r requirements.txt
 
 COPY api/ ./api/

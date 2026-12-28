@@ -17,9 +17,10 @@ from fastapi.staticfiles import StaticFiles
 
 from api import config
 from api.models import (
-    BatchRequest, BatchResponse, Health, MultiResponse, PredictRequest, PredictResponse,
+    AskRequest, AskResponse, BatchRequest, BatchResponse, Health, MultiResponse, PredictRequest, PredictResponse,
 )
 from src import usage
+from src.llm import MoneyAdvisor
 from src.pipeline import MAX_LLM_EXPENSES, MODEL_DIR, ExpenseClassifierPipeline
 
 
@@ -27,6 +28,7 @@ from src.pipeline import MAX_LLM_EXPENSES, MODEL_DIR, ExpenseClassifierPipeline
 async def lifespan(app: FastAPI):
     app.state.pipeline = ExpenseClassifierPipeline(config.GROQ_API_KEY)
     app.state.pipeline.predict("paid for coffee")  # stop here if the models cannot predict
+    app.state.advisor = MoneyAdvisor(config.GROQ_API_KEY)
     app.state.started = time.time()
     if not app.state.pipeline.llm.available:
         print("No GROQ_API_KEY: the LLM fallback is off, language models are used instead.")
@@ -94,6 +96,18 @@ def predict_batch(body: BatchRequest, model=Depends(pipeline)):
 
 
 app.include_router(predict_routes)
+
+
+@app.post("/api/v1/ask", response_model=AskResponse, tags=["Money questions"], dependencies=[Depends(check_api_key)])
+def ask(body: AskRequest, request: Request):
+    """
+    Answer a question about the user's money, such as "Can I afford a 900 EGP jacket?", in plain words.
+
+    The app sends only this month's totals and budgets, never the texts of the expenses. Uses gpt-oss-120b,
+    counted in /api/v1/usage and stopped by the daily limit like the other LLM calls.
+    """
+    answer = request.app.state.advisor.ask(body.question, body.facts)
+    return {"answer": answer, "status": "answered" if answer else "unavailable"}
 
 
 @app.get("/health", include_in_schema=False)

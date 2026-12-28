@@ -39,7 +39,7 @@ set /a tries=0
 set /a tries+=1
 echo       Try %tries% of 10
 echo --- build try %tries% >> "%LOG%"
-docker compose --progress plain build >> "%LOG%" 2>&1
+docker compose --progress plain build --pull >> "%LOG%" 2>&1
 if not errorlevel 1 goto run
 if %tries% lss 10 goto build_again
 set "MSG=Build failed"

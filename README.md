@@ -49,10 +49,35 @@ copy .env.example .env        # optional: put your GROQ_API_KEY in it
 | API only | `python -m uvicorn api.main:app --port 8000` | http://localhost:8000/docs |
 | Streamlit demo | `streamlit run app/streamlit_app.py` | http://localhost:8501 |
 | Docker | `docker compose up --build` | http://localhost:8000/dashboard/ |
-| Phone app | `cd flutter_expense_app`, then `flutter run` | |
+| Phone app | `RUN_APP.bat` (runs the tests, then the app) | http://localhost:5050 |
 | One prediction | `python -m src.predict "Uber ride to airport"` | |
 
 Voice input needs Chrome or Edge.
+
+## Deployment screenshots
+
+**Docker** (`docker compose up --build`): the dashboard and the API in one container, version 2.5.0.
+
+![Dashboard in Docker](docs/screenshots/01_docker_dashboard.jpg)
+
+A live run in the dashboard: our model is only 36.2% sure, so the LLM corrects the answer to Utilities & Services.
+
+![Live classification with the LLM](docs/screenshots/02_docker_dashboard_live_llm.jpg)
+
+**FastAPI**: every endpoint, documented at `/docs`.
+
+![API docs](docs/screenshots/03_fastapi_docs.jpg)
+
+**Hugging Face Space** (free ZeroGPU): the same dashboard and API, public.
+https://reemaieng-smart-expense-classifie-ai-intern.hf.space
+
+![Hugging Face Space](docs/screenshots/04_huggingface_space.jpg)
+
+**Phone app** (Flutter): classifies offline with its own 0.97 MB model, saves expenses, tracks budgets and answers "Can I afford it?".
+
+| Classify | History | Summary | Ask |
+|---|---|---|---|
+| ![Classify](docs/screenshots/05_phone_app_classify.jpg) | ![History](docs/screenshots/06_phone_app_history.jpg) | ![Summary](docs/screenshots/07_phone_app_summary.jpg) | ![Ask](docs/screenshots/08_phone_app_ask.jpg) |
 
 ## Project structure
 

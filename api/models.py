@@ -1,8 +1,9 @@
 """Request and response shapes."""
 
-from typing import Annotated, List, Literal, Optional
+import json
+from typing import Annotated, Any, Dict, List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from src.text import MAX_LENGTH
 
@@ -67,6 +68,25 @@ class BatchResponse(BaseModel):
     success: bool = True
     count: int
     results: List[BatchResult]
+
+
+class AskRequest(BaseModel):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)] = Field(
+        examples=["Can I afford a 900 EGP jacket?"])
+    facts: Dict[str, Any] = Field(description="This month's totals from the app. Never the texts of the expenses")
+
+    @field_validator("facts")
+    @classmethod
+    def small(cls, facts):
+        if len(json.dumps(facts)) > 5000:
+            raise ValueError("too large")
+        return facts
+
+
+class AskResponse(BaseModel):
+    success: bool = True
+    answer: Optional[str] = Field(description="The LLM's answer, or null when it is not available")
+    status: Literal["answered", "unavailable"]
 
 
 class Health(BaseModel):

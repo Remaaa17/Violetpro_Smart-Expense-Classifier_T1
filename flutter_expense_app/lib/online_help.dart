@@ -77,3 +77,29 @@ Prediction _read(Map<String, dynamic> e) {
     milliseconds: (e['processing_time_ms'] as num).toDouble(),
   );
 }
+
+/// Explains a money question in plain words. Null: no answer from the server.
+typedef AskAdvice = Future<String?> Function(
+  String question,
+  Map<String, dynamic> facts,
+);
+
+/// Sends the question and this month's totals, never the expense texts.
+Future<String?> askAdviceApi(
+  String question,
+  Map<String, dynamic> facts,
+) async {
+  try {
+    final response = await http
+        .post(
+          Uri.parse('$_api/api/v1/ask'),
+          headers: {'Content-Type': 'application/json'},
+          body: json.encode({'question': question, 'facts': facts}),
+        )
+        .timeout(const Duration(seconds: 20));
+    if (response.statusCode != 200) return null;
+    return json.decode(utf8.decode(response.bodyBytes))['answer'] as String?;
+  } catch (_) {
+    return null; // the numbers from the phone are still shown
+  }
+}

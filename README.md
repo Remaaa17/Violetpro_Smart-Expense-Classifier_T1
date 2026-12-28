@@ -54,6 +54,10 @@ copy .env.example .env        # optional: put your GROQ_API_KEY in it
 
 Voice input needs Chrome or Edge.
 
+## Final presentation
+
+The final internship presentation (28 December 2026): open `reports/My_AI_internship_at_VioletPro_Final_Presentation.html` in a browser. Use the arrow keys to move between slides.
+
 ## Deployment screenshots
 
 **Docker** (`docker compose up --build`): the dashboard and the API in one container, version 2.5.0.

@@ -4,13 +4,19 @@ Reads an expense written in **Arabic, English or both**, typed or spoken, and pr
 
 `دفعت 100 جنيه في Starbucks` → **Food & Dining**
 
-VioletPro AI & ML internship, 2026 · Reem Osama Said · [Final report](docs/REPORT.md)
+VioletPro AI & ML internship, 2026 · Reem Osama Said
+
+**Try it live:** https://reemaieng-smart-expense-classifie-ai-intern.hf.space · [Final report](docs/REPORT.md) · [Final presentation](reports/My_AI_internship_at_VioletPro_Final_Presentation.html)
+
+![A live run: our model is unsure, so the LLM corrects the category](docs/screenshots/02_docker_dashboard_live_llm.jpg)
+
+**Built with:** Python, scikit-learn (TF-IDF + Logistic Regression), FastAPI, React, Flutter, Docker, Hugging Face Spaces and Groq LLMs (Qwen for spelling, gpt-oss-120b when our model is unsure).
 
 ## Results
 
 | Test | Accuracy |
 |---|---|
-| 199 new handwritten sentences, locked before the final training | **94%** (never below 94% over 5 retrainings) |
+| 199 new real test sentences, written and locked before the final training | **94%** (never below 94% over 5 retrainings) |
 | Everyday things hidden from the training on purpose | **75%** |
 | The 199 sentences with one typo in each | 90% |
 | When the model is at least 70% sure (4 of 5 sentences) | 99% |
@@ -57,16 +63,6 @@ Voice input needs Chrome or Edge.
 ## Final presentation
 
 The final internship presentation (28 December 2026): open `reports/My_AI_internship_at_VioletPro_Final_Presentation.html` in a browser. Use the arrow keys to move between slides.
-
-## Reports
-
-| Folder | What is in it |
-|---|---|
-| `reports/Weekly_Reports/` | Weekly intern reports, 13 November to 25 December |
-| `reports/Follow_up_Meetings/` | Slides for the weekly follow-up meetings |
-| `reports/Presentations/` | Earlier versions of the project presentation |
-| `reports/DIOS_Research/` | Research on Makkook's DIOS and the mini-DIOS prototype |
-| `docs/demo/` | A screen recording of the phone app |
 
 ## Deployment screenshots
 

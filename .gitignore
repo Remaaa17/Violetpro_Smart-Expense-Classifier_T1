@@ -74,3 +74,18 @@ archive/models/backup_filtered/full_dataset_soft_voting_classifier.joblib
 
 # Built by scripts/deploy_hf.py
 huggingface/upload/
+
+# Kept off the public repo
+reports/Follow_up_Meetings/
+reports/Presentations/
+reports/DIOS_Research/
+reports/Weekly_Reports/
+reports/Weekly_Report_*.docx
+reports/*Weekly_Follow_up*.html
+docs/demo/
+reports/Kraken*
+SLEEP_LAPTOP.bat
+PUSH_*.bat
+PUBLISH_CLEAN.bat
+tree_output.txt
+*.log
